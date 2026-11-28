@@ -317,7 +317,8 @@
     ],
     "rules": "Mise à disposition : le Razorback devient jouable dans l'Hérésie lors des parties suivantes. Le plan joint est son cahier des charges.",
     "nature": "Monde féodal (type μ)",
-    "teaser": "UNICORNIS : COUVERTURE FÉODALE ET CHÂSSIS RAZORBACK\nUnicornis cache une population féodale autour de ses forges secrètes — et une chaîne d'assemblage de Razorbacks."
+    "teaser": "UNICORNIS : COUVERTURE FÉODALE ET CHÂSSIS RAZORBACK\nUnicornis cache une population féodale autour de ses forges secrètes — et une chaîne d'assemblage de Razorbacks.",
+    "prize": "Un Razorback (lot pour un seul joueur du camp vainqueur, tiré au sort)"
    },
    {
     "id": "unicornis-3",
@@ -339,7 +340,8 @@
     "images": [],
     "rules": "Gain : le plan du Land Raider Redeemer.",
     "nature": "",
-    "teaser": "UNICORNIS : UN LAND RAIDER D'ASSAUT\nLe dernier complexe renfermait une variante du Land Raider conçue pour l'assaut : le Redeemer."
+    "teaser": "UNICORNIS : UN LAND RAIDER D'ASSAUT\nLe dernier complexe renfermait une variante du Land Raider conçue pour l'assaut : le Redeemer.",
+    "prize": "Un Land Raider Redeemer (lot pour un seul joueur du camp vainqueur, tiré au sort)"
    }
   ],
   "lbl": "up"

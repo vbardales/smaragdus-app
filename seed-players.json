@@ -7,7 +7,7 @@
   "factionId": "loyalist",
   "army": "Militia Imperialis",
   "code": "posteterra1",
-  "points": 0,
+  "points": 21,
   "alloc": {},
   "abilityUsed": false,
   "discord": "pretorien"
@@ -44,7 +44,7 @@
   "factionId": "neutral",
   "army": "Ultramarines",
   "code": "sanscodex13",
-  "points": 0,
+  "points": 29,
   "alloc": {},
   "abilityUsed": false,
   "discord": "Okinawak"
@@ -57,7 +57,7 @@
   "factionId": "worldeaters",
   "army": "World Eaters",
   "code": "fauxperty12",
-  "points": 0,
+  "points": 3,
   "alloc": {},
   "abilityUsed": false,
   "discord": "antimite9"
@@ -70,7 +70,7 @@
   "factionId": "loyalist",
   "army": "Dark Angels",
   "code": "rienvulod1",
-  "points": 0,
+  "points": 52,
   "alloc": {},
   "abilityUsed": false,
   "discord": "Lod"
@@ -83,7 +83,7 @@
   "factionId": "renegade",
   "army": "Night Lords",
   "code": "drekpeau08",
-  "points": 0,
+  "points": 8,
   "alloc": {},
   "abilityUsed": false,
   "discord": "drekknar"
@@ -109,7 +109,7 @@
   "factionId": "loyalist",
   "army": "Dark Angels",
   "code": "castelchut5",
-  "points": 0,
+  "points": 23,
   "alloc": {},
   "abilityUsed": false
  },
@@ -121,7 +121,7 @@
   "factionId": "renegade",
   "army": "Word Bearers",
   "code": "castelfeu17",
-  "points": 0,
+  "points": 27,
   "alloc": {},
   "abilityUsed": false,
   "discord": "Lorenzo / Sidonia"
@@ -147,7 +147,7 @@
   "factionId": "renegade",
   "army": "Night Lords",
   "code": "murgenbat8",
-  "points": 0,
+  "points": 86,
   "alloc": {},
   "abilityUsed": false,
   "discord": "Murgen"
@@ -185,7 +185,7 @@
   "factionId": "renegade",
   "army": "Solar Auxilia",
   "code": "serdaigle30",
-  "points": 0,
+  "points": 54,
   "alloc": {},
   "abilityUsed": false,
   "discord": "Ravenclaws"
@@ -198,7 +198,7 @@
   "factionId": "loyalist",
   "army": "Ultramarines",
   "code": "pashorus13",
-  "points": 0,
+  "points": 27,
   "alloc": {},
   "abilityUsed": false,
   "discord": "SerToothless"
@@ -224,7 +224,7 @@
   "factionId": "loyalist",
   "army": "Ultramarines",
   "code": "excelspy13",
-  "points": 0,
+  "points": 131,
   "alloc": {},
   "abilityUsed": false,
   "discord": "fredo"
@@ -237,7 +237,7 @@
   "factionId": "neutral",
   "army": "White Scars",
   "code": "pereturbo05",
-  "points": 0,
+  "points": 64,
   "alloc": {},
   "abilityUsed": false
  },
@@ -249,7 +249,7 @@
   "factionId": "neutral",
   "army": "Death Guard",
   "code": "doucheok14",
-  "points": 0,
+  "points": 7,
   "alloc": {},
   "abilityUsed": false,
   "discord": "ALI2915"
@@ -262,7 +262,7 @@
   "factionId": "renegade",
   "army": "Thousand Sons",
   "code": "rienfait15",
-  "points": 0,
+  "points": 12,
   "alloc": {},
   "abilityUsed": false,
   "discord": "fargus0328"
@@ -275,7 +275,7 @@
   "factionId": "renegade",
   "army": "Taghmata Omnissiah",
   "code": "toastinox01",
-  "points": 0,
+  "points": 36,
   "alloc": {},
   "abilityUsed": false,
   "discord": "Alliage"
@@ -301,7 +301,7 @@
   "factionId": "alpha",
   "army": "Alpha Legion",
   "code": "fauxmdp20",
-  "points": 0,
+  "points": 67,
   "alloc": {},
   "abilityUsed": false,
   "discord": "Skyrundas"
@@ -314,7 +314,7 @@
   "factionId": "renegade",
   "army": "Iron Warriors",
   "code": "cyberpelle4",
-  "points": 0,
+  "points": 19,
   "alloc": {},
   "abilityUsed": false,
   "discord": "Tebos"
@@ -327,7 +327,7 @@
   "factionId": "renegade",
   "army": "Chevaliers Questoris",
   "code": "pimpknight1",
-  "points": 0,
+  "points": 92,
   "alloc": {},
   "abilityUsed": false,
   "discord": "Scharossar - Custom Wargame"
@@ -353,9 +353,61 @@
   "factionId": "renegade",
   "army": "Taghmata Omnissiah",
   "code": "bugirae83",
-  "points": 0,
+  "points": 86,
   "alloc": {},
   "abilityUsed": false,
   "discord": "Irae"
+ },
+ {
+  "id": "2cc8b348-0ee0-421f-bf55-217fa43bc96c",
+  "name": "Thibault Bardales",
+  "fluffName": "",
+  "email": "thibault_bardales@yahoo.fr",
+  "factionId": "loyalist",
+  "army": "Dark Angels",
+  "code": "furiusda14",
+  "points": 62,
+  "alloc": {},
+  "abilityUsed": false,
+  "discord": "Sgt Furius"
+ },
+ {
+  "id": "119d05a9-a30c-44a0-a652-7253ee2e3338",
+  "name": "Noé Peri",
+  "fluffName": "",
+  "email": "",
+  "factionId": "loyalist",
+  "army": "Raven Guard",
+  "code": "corbeaurg30",
+  "points": 70,
+  "alloc": {},
+  "abilityUsed": false,
+  "discord": ""
+ },
+ {
+  "id": "4a0633af-9652-483c-b716-2c20881976bc",
+  "name": "Nicolas Strek",
+  "fluffName": "",
+  "email": "nicstrek@gmail.com",
+  "factionId": "neutral",
+  "army": "Blood Angels",
+  "code": "valladarba9",
+  "points": 65,
+  "alloc": {},
+  "abilityUsed": false,
+  "discord": "Valladar"
+ },
+ {
+  "id": "2e7a0514-3b1f-4d5f-9ac9-c69be33af616",
+  "name": "Frédéric Brisson",
+  "fluffName": "",
+  "email": "fbrisson92@gmail.com",
+  "factionId": "loyalist",
+  "army": "Death Guard",
+  "code": "vardekpeste6",
+  "points": 0,
+  "alloc": {},
+  "abilityUsed": false,
+  "discord": "Vardek"
  }
 ]

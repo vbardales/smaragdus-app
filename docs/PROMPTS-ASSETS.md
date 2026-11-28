@@ -94,11 +94,11 @@ Make 3 variants by changing the first words: "a small imperial frigate", "a smal
 ### Renegade ships (red)
 
 ```
-Top-down silhouette of a small renegade warship, pointing right, jagged asymmetrical hull with a bladed prow, spiked ridges along the flanks, a notched stern with twin engine nozzles, corrupted and aggressive profile. Grimdark Horus Heresy traitor legion style, Warhammer 30,000 naval vessel. Solid flat single-colour silhouette (red #e0452f), bold shapes, no internal detail lines thinner than 3 pixels, no gradient, no shading, transparent background, 128x128.
+Top-down silhouette of a small renegade warship, pointing right, the same clean gothic hull as an Imperial ship, repainted, with a pointed ram prow and a stepped stern. 31st millennium, no spikes and no corruption. Solid flat single-colour silhouette (red #e0452f), bold shapes, no internal detail lines thinner than 3 pixels, no gradient, no shading, transparent background, 128x128.
 Negative: text, markings, shadow, 3D render, multiple colours, background, star field.
 ```
 
-Variants: "a small renegade frigate with a hooked prow", "a small renegade cruiser covered in spikes", "a small renegade raider with forward-swept blades".
+Variants: "a small renegade frigate with a ram prow", "a small renegade cruiser with a long dorsal spine", "a small renegade battleship with a broad armoured prow".
 
 ### Ships in transit (neutral, for the players who still hold points to invest)
 
@@ -122,7 +122,7 @@ Negative: text, letters, shadow, 3D, multiple colours, background, ground.
 ### Renegade banner
 
 ```
-A small renegade war banner on a slim spiked pole, planted upright, the cloth is a ragged torn vertical pennant with a jagged bottom edge, waving to the right, a tiny stylised eye emblem on the cloth, a bladed finial at the top of the pole. Grimdark Horus Heresy traitor legion style, Warhammer 30,000. Solid flat single-colour silhouette (red #e0452f) with the eye emblem cut out of the cloth, bold shapes, no gradient, no shading, transparent background, 128x128.
+A small renegade war banner on a slim plain pole, planted upright, the cloth is an intact vertical pennant with a swallow-tail bottom edge, waving to the right, a tiny stylised eye emblem on the cloth, a small finial at the top of the pole. 31st millennium, no spikes and no tears. Solid flat single-colour silhouette (red #e0452f) with the eye emblem cut out of the cloth, bold shapes, no gradient, no shading, transparent background, 128x128.
 Negative: text, letters, shadow, 3D, multiple colours, background, ground.
 ```
 
@@ -194,9 +194,9 @@ Negative: text, letters, logo, border, frame, scenery, star field, multiple obje
 ```
 
 Subjects:
-- Ships (top-down, nose right): `an Imperial Navy gothic frigate` / `an Imperial Navy cruiser with a long dorsal spine` / `an Imperial Navy battleship with a huge armoured prow`; renegade: `a renegade corrupted frigate with a hooked bladed prow` / `... cruiser covered in spikes` / `... battleship with a jagged cathedral hull`.
-- Pods: `a Space Marine drop pod, five-sided, falling nose down, with a thin trail of fire` (loyalist livery) / `a Dreadclaw assault pod with clawed petals and a thin trail of fire` (renegade livery).
-- Banners: `a tall planted Space Marine legion banner, long gold-fringed pennant with an eagle` / `a ragged planted renegade banner with a staring eye, spiked pole`.
-- Tanks: `a Land Raider` / `a Land Raider Proteus with renegade spikes and a skull on the prow`.
-- Flyers: `a Storm Eagle gunship in flight` / `a Thunderhawk gunship in flight with renegade spikes and skulls`.
-- Titans: `an Imperial Warhound Titan, bipedal, front view` / `a renegade Warlord Titan with spiked shoulders, front view`.
+- Ships (top-down, nose right): `an Imperial Navy gothic frigate` / `an Imperial Navy cruiser with a long dorsal spine` / `an Imperial Navy battleship with a huge armoured prow`; renegade: the same three hulls, repainted, clean metal, no spikes.
+- Pods: `a Space Marine drop pod, five-sided, falling nose down, with a thin trail of fire` (loyalist livery) / `a Dreadclaw assault pod with smooth metal petals and a thin trail of fire` (renegade livery, no spikes).
+- Banners: `a tall planted Space Marine legion banner, long gold-fringed pennant with an eagle` / `an intact planted renegade banner with a clean eye emblem and a plain pole`.
+- Tanks: `a Land Raider` / `a Land Raider Proteus in renegade colours, clean armour, no spikes and no skull`.
+- Flyers: `a Storm Eagle gunship in flight` / `a Thunderhawk gunship in flight, renegade colours, clean metal, no spikes and no skulls`.
+- Titans: `an Imperial Warhound Titan, bipedal, front view` / `a Warlord Titan in renegade colours, front view, clean armour, no spikes`.

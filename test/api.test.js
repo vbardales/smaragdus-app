@@ -23,6 +23,8 @@ before(async () => {
     proc.on('exit', (code) => reject(new Error(`server exited with ${code}`)));
     setTimeout(() => reject(new Error('server did not start')), 8000);
   });
+  // the seed roster carries the real current points: the tests start from zero
+  for (const p of roster) await api(ADMIN, 'POST', '/api/admin/set-points', { playerId: p.id, points: 0 });
 });
 after(() => proc?.kill());
 
@@ -89,7 +91,7 @@ test('spectator view: no player data, no report text', async () => {
   const txt = JSON.stringify((await api('', 'GET', '/api/public')).json);
   for (const p of roster) {
     assert.ok(!txt.includes(p.code), 'a code leaks');
-    assert.ok(!txt.includes(p.email), 'an email leaks');
+    assert.ok(!p.email || !txt.includes(p.email), 'an email leaks');
   }
   for (const word of ['fluff', 'prize', 'inbox', 'alloc', 'rules']) assert.ok(!txt.includes(word), `${word} leaks`);
 });
@@ -415,7 +417,7 @@ test('visitor subjects: camps and legions without any figure or player, and a li
   assert.equal(pub.camps.length, 2);
   assert.ok(pub.legions.length > 5, 'the legions of the roster');
   const txt = JSON.stringify([pub.camps, pub.legions]);
-  for (const p of roster) { assert.ok(!txt.includes(p.code), 'a code leaks'); assert.ok(!txt.includes(p.email), 'an email leaks'); }
+  for (const p of roster) { assert.ok(!txt.includes(p.code), 'a code leaks'); assert.ok(!p.email || !txt.includes(p.email), 'an email leaks'); }
   for (const l of pub.legions) for (const pl of l.planets) assert.ok(pl.level >= 1 && pl.level <= 3);
   const ask = (key) => fetch(base + '/api/public/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ key }) });
   assert.equal((await ask('legion:nulle-part')).status, 404);

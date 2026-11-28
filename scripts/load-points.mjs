@@ -2,8 +2,9 @@
 // Dry run by default. Usage:
 //   ADMIN_PASSWORD=... node scripts/load-points.mjs https://smaragdus.antredudragon.fr          (shows what would change)
 //   ADMIN_PASSWORD=... node scripts/load-points.mjs https://smaragdus.antredudragon.fr --apply  (does it)
+//   add --zero-others to put at 0 the players that are not in the file
 import fs from 'node:fs';
-const [base, flag] = [process.argv[2], process.argv[3]];
+const base = process.argv[2], flags = process.argv.slice(3), apply = flags.includes('--apply'), zeroOthers = flags.includes('--zero-others'); // --zero-others: the players of the file's absentees start at 0
 const pw = process.env.ADMIN_PASSWORD;
 if (!base || !pw) { console.error('Usage: ADMIN_PASSWORD=... node scripts/load-points.mjs <site url> [--apply]'); process.exit(1); }
 const norm = (s) => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
@@ -22,7 +23,15 @@ for (const [pasted, name, pts] of rows) {
   const n = Number(pts);
   if (p.points === n) { console.log(`same     ${p.name}: ${n}`); continue; }
   todo++;
-  if (flag !== '--apply') { console.log(`would set ${p.name}: ${p.points} -> ${n}`); continue; }
+  if (!apply) { console.log(`would set ${p.name}: ${p.points} -> ${n}`); continue; }
   try { await call('POST', '/api/admin/set-points', { playerId: p.id, points: n }); console.log(`set      ${p.name}: ${p.points} -> ${n}`); } catch (e) { console.log(`REFUSED  ${p.name}: ${e.message}`); }
 }
-console.log(flag === '--apply' ? 'Done.' : `Dry run: ${todo} change(s). Add --apply to do it.`);
+if (zeroOthers) {
+  const listed = new Set(rows.map(([, name]) => norm(name.replace(/ (new)$/, ''))));
+  for (const p of players.filter((q) => !listed.has(norm(q.name)) && q.points !== 0)) {
+    todo++;
+    if (!apply) { console.log(`would set ${p.name}: ${p.points} -> 0`); continue; }
+    try { await call('POST', '/api/admin/set-points', { playerId: p.id, points: 0 }); console.log(`set      ${p.name}: ${p.points} -> 0`); } catch (e) { console.log(`REFUSED  ${p.name}: ${e.message}`); }
+  }
+}
+console.log(apply ? 'Done.' : `Dry run: ${todo} change(s). Add --apply to do it.`);

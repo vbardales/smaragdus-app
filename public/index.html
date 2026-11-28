@@ -1636,7 +1636,7 @@ function setOptions(sel, items, first) { // refresh a select's options without l
 // @ autocomplete in a textarea: players (by the first part of their fluff name), legions, factions and camps.
 // Arrows and Enter or Tab pick, Escape closes. The @ stays in the note (the server drops it before it reaches the scribes).
 const norm = (t) => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-// the planet a text is about: the first one mentioned with @ (the longest names first, so "Scorpius IV" wins over a shorter one)
+// the planet a text is about: the first one mentioned with @ (the longest names first, so a longer name wins over a shorter one)
 function planetFromText(text) {
   let best = null;
   for (const t of (state.targets || []).filter((x) => x.kind === 'planet').sort((a, b) => b.name.length - a.name.length)) {

@@ -147,7 +147,7 @@
  },
  {
   "id": "scorpius",
-  "name": "Scorpius IV",
+  "name": "Scorpius",
   "specialty": "Espionnage",
   "x": 66.6,
   "y": 47.1,
@@ -427,7 +427,7 @@
  },
  {
   "id": "leo",
-  "name": "Leo I",
+  "name": "Leo",
   "specialty": "Arsenal",
   "x": 30,
   "y": 52.6,

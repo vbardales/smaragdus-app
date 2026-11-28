@@ -80,7 +80,6 @@ Last update: 2026-11-28.
 - [x] Draco 30 Chœur Astropathique (set in the Illumination chambers, the old chamber report is folded into it), 40 Archives stay as a story tier.
 - [ ] New reports written by me to proof-read: Cancer Stormraven, Cancer Tempest (hangar), Unicornis Anachronisme and Redeemer (from the owner's texts, lightly adapted), Draco Chœur, Scorpius cache.
 - [x] Unicornis 30 Razorback: the reward is the right to field a Razorback in Heresy games from now on. The spec sheets (Razorback, Redeemer) are NOT published: they are handed over in person to the winner of each lot (owner's rule).
-- [ ] The Razorback spec sheet was pushed to the public repo by mistake (commit 7174e0e, removed since): it stays in git history; purge the history if it must stay secret.
 - [x] Prize draws on Unicornis Razorback (30) and Redeemer (50): the lot is the model itself, for one player of the winning camp (weighted draw by points invested). Confirmed by the owner for both.
 - [x] Redeemer (Unicornis 50): same as the Razorback, playable in later games (rules text updated).
 - [?] Same wording ("jouable dans l'Hérésie lors des parties suivantes") for the other unit rewards (Repulsor, Tempest, Stormraven, Redeemer) and their spec sheets?

@@ -100,7 +100,8 @@
     "title": "Un slot d'Apothicaire gratuit dans le Détachement Principal",
     "fluff": "PIÈCE JOINTE : requête du Maître Apothicaire Asclépios au commandement.\n\nJe demande l'autorisation de mobiliser un Apothicaire pour rechercher un laboratoire génétique sur Phoenix. Un environnement aussi peu pollué permettrait d'étudier les implants transhumains sans les variables propres aux mondes industriels. Les coordonnées du site restent à établir ; je requiers l'appui de confrères spécialisés.",
     "images": [
-     "/img/phoenix-apothecary.jpg"
+     "/img/phoenix-apothecary.jpg",
+     "/img/evidence/phoenix-fabius-bile-heresy-report-01.jpg"
     ],
     "rules": "Votre Détachement Principal gagne un Choix de Support. Ce Choix ne peut servir qu'à sélectionner une unité d'Apothicaire.",
     "nature": "",
@@ -184,9 +185,10 @@
     "title": "Cache d'armes prohibées par décret impérial (Grenade Vortex)",
     "fluff": "PIÈCE JOINTE : inventaire d'une cache découverte dans le basalte vitrifié.\n\nLes ogives ont été entreposées avant le dernier bombardement. Une caisse contient une grenade vortex, matériel dont la détention est proscrite par décret impérial. Les scellés ont été rompus de l'intérieur. Le Magos demande que l'arme soit isolée et que l'inventaire reste classifié.",
     "images": [],
-    "rules": "Gain : des Grenades Vortex.",
+    "rules": "Dotation : le gagnant du lot disposera de Grenades Vortex dans la suite de la campagne. Les détails lui sont remis en main propre par les organisateurs.",
     "nature": "Pas de tir d'artillerie impériale",
-    "teaser": "SCORPIUS IV : LE POLYGONE ET SA CACHE\nLes munitions exhumées portent les sceaux de l'Ordonnance Impériale. Une soute scellée contenait des armes prohibées."
+    "teaser": "SCORPIUS IV : LE POLYGONE ET SA CACHE\nLes munitions exhumées portent les sceaux de l'Ordonnance Impériale. Une soute scellée contenait des armes prohibées.",
+    "prize": "Des Grenades Vortex (lot pour un seul joueur, tiré au sort)"
    },
    {
     "id": "scorpius-4",
@@ -245,9 +247,10 @@
     "images": [
      "/img/unicornis-tempest.webp"
     ],
-    "rules": "Gain : le plan du Land Speeder Tempest.",
+    "rules": "Dotation : le gagnant du lot pourra jouer le Land Speeder Tempest dans la suite de la campagne. Les plans et détails lui sont remis en main propre par les organisateurs.",
     "nature": "",
-    "teaser": "CANCER : UN HANGAR ÉPARGNÉ\nDans les chantiers navals, un hangar de maintenance a livré les schémas d'un intercepteur antigrav blindé."
+    "teaser": "CANCER : UN HANGAR ÉPARGNÉ\nDans les chantiers navals, un hangar de maintenance a livré les schémas d'un intercepteur antigrav blindé.",
+    "prize": "Un Land Speeder Tempest (lot pour un seul joueur, tiré au sort)"
    },
    {
     "id": "cancer-3",
@@ -272,9 +275,10 @@
     "images": [
      "/img/evidence/cancer-stormraven-report-01.jpg"
     ],
-    "rules": "Gain : un Stormraven.",
+    "rules": "Dotation : le gagnant du lot pourra jouer le Stormraven dans la suite de la campagne. Les plans et détails lui sont remis en main propre par les organisateurs.",
     "nature": "",
-    "teaser": "CANCER : UN CANONNIÈRE DANS LA GLACE\nSous les décombres des cales sèches, une canonnière lourde attendait, intacte, moteurs en stase."
+    "teaser": "CANCER : UN CANONNIÈRE DANS LA GLACE\nSous les décombres des cales sèches, une canonnière lourde attendait, intacte, moteurs en stase.",
+    "prize": "Un Stormraven (lot pour un seul joueur, tiré au sort)"
    }
   ],
   "lbl": "up"
@@ -308,9 +312,10 @@
     "images": [
      "/img/unicornis-repulsor.jpg"
     ],
-    "rules": "",
+    "rules": "Dotation : le gagnant du lot pourra jouer le Repulsor dans la suite de la campagne. Les plans et détails lui sont remis en main propre par les organisateurs.",
     "nature": "",
-    "teaser": "UNICORNIS : PLANS D'UN CHÂSSIS ANTIGRAV\nLe Complexe Sud-03 a livré les schémas d'un blindé expérimental inconnu des arsenaux standards."
+    "teaser": "UNICORNIS : PLANS D'UN CHÂSSIS ANTIGRAV\nLe Complexe Sud-03 a livré les schémas d'un blindé expérimental inconnu des arsenaux standards.",
+    "prize": "Un Repulsor (lot pour un seul joueur, tiré au sort)"
    },
    {
     "id": "unicornis-2",
@@ -321,10 +326,10 @@
     "images": [
      "/img/unicornis-razorback.webp"
     ],
-    "rules": "Mise à disposition : le Razorback devient jouable dans l'Hérésie lors des parties suivantes. Son cahier des charges est remis en main propre au gagnant du lot.",
+    "rules": "Dotation : le gagnant du lot pourra jouer le Razorback dans la suite de la campagne. Les plans et détails lui sont remis en main propre par les organisateurs.",
     "nature": "Monde féodal (type μ)",
     "teaser": "UNICORNIS : COUVERTURE FÉODALE ET CHÂSSIS RAZORBACK\nUnicornis cache une population féodale autour de ses forges secrètes — et une chaîne d'assemblage de Razorbacks.",
-    "prize": "Un Razorback (lot pour un seul joueur du camp vainqueur, tiré au sort)"
+    "prize": "Un Razorback (lot pour un seul joueur, tiré au sort)"
    },
    {
     "id": "unicornis-3",
@@ -344,10 +349,10 @@
     "title": "Land Raider Redeemer",
     "fluff": "PIÈCE JOINTE : schémas et fiche technique du complexe sud-11.\n\nLe dossier décrit une variante d'assaut du Land Raider. Les concepteurs ont augmenté la capacité de transport en réduisant une partie de l'armement lourd ; des charges à fragmentation couvrent le débarquement par la trappe frontale. La fiche porte un sceau de validation, sans date de mise en service.",
     "images": [],
-    "rules": "Mise à disposition : le Land Raider Redeemer devient jouable dans l'Hérésie lors des parties suivantes. Son cahier des charges est remis en main propre au gagnant du lot.",
+    "rules": "Dotation : le gagnant du lot pourra jouer le Land Raider Redeemer dans la suite de la campagne. Les plans et détails lui sont remis en main propre par les organisateurs.",
     "nature": "",
     "teaser": "UNICORNIS : UN LAND RAIDER D'ASSAUT\nLe dernier complexe renfermait une variante du Land Raider conçue pour l'assaut : le Redeemer.",
-    "prize": "Un Land Raider Redeemer (lot pour un seul joueur du camp vainqueur, tiré au sort)"
+    "prize": "Un Land Raider Redeemer (lot pour un seul joueur, tiré au sort)"
    }
   ],
   "lbl": "up"
@@ -463,10 +468,10 @@
     "images": [
      "/img/leo-mk6.webp"
     ],
-    "rules": "",
+    "rules": "Dotation : le gagnant du lot pourra jouer l'armure Mk VI dans la suite de la campagne. Les plans et détails lui sont remis en main propre par les organisateurs.",
     "nature": "",
     "teaser": "LEO I : VESTIGES DU BARAQUEMENT-CHAPELLE\nUn abri Astartes effacé des registres a été dégagé sous la cendre. Des plans d'armure expérimentale y étaient scellés.",
-    "prize": "Le plan de l'armure Mk VI (lot pour un seul joueur du camp vainqueur, tiré au sort)"
+    "prize": "Le plan de l'armure Mk VI (lot pour un seul joueur, tiré au sort)"
    },
    {
     "id": "leo-2",
@@ -478,10 +483,10 @@
      "/img/leo-mk7.webp",
      "/img/leo-components.webp"
     ],
-    "rules": "",
+    "rules": "Dotation : le gagnant du lot pourra jouer l'armure Mk VII dans la suite de la campagne. Les plans et détails lui sont remis en main propre par les organisateurs.",
     "nature": "",
     "teaser": "LEO I : ARMURERIE ASTARTES EXHUMÉE\nUne armurerie souterraine a livré de nouveaux schémas d'armure énergétique d'une génération encore inconnue des Légions.",
-    "prize": "Le plan de l'armure Mk VII (lot pour un seul joueur du camp vainqueur, tiré au sort)"
+    "prize": "Le plan de l'armure Mk VII (lot pour un seul joueur, tiré au sort)"
    },
    {
     "id": "leo-3",

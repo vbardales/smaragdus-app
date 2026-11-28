@@ -150,7 +150,9 @@ function allocate(p, target, amount) {
   const m = prev && /^\+(\d+)(?: \(×(\d+)\))?$/.exec(prev.text.slice(head.length - 1));
   if (m) { prev.text = `${head}${Number(m[1]) + amount} (×${Number(m[2] || 1) + 1})`; prev.t = Date.now(); }
   else logEvt(`${head}${amount}`, p.id);
-  settle(planetOfGauge(target));
+  const planet = planetOfGauge(target);
+  passiveStrike(p, planet, amount);
+  settle(planet);
 }
 
 // Award every tier whose threshold a camp has reached (the first camp to reach it wins it for good), draw the prize of
@@ -221,23 +223,22 @@ const campScope = (sides) => (sides.length === 1 ? `camp:${sides[0]}` : 'public'
 const revealedNature = (planet, viewer) => planet.tiers.filter((pa) => pa.unlocked && pa.nature && (!viewer || servedBy(viewer, pa))).sort((a, b) => b.threshold - a.threshold)[0]?.nature || '';
 const natureOf = (planet, viewer) => revealedNature(planet, viewer) || planet.nature || '';
 
-// Legion power "strike", once per player: the points of the player become negative points on one camp's gauge of a planet.
-// They remove as many points (never more than the other players invested there), taken at random: every invested point has the same chance
-// to go, whoever owns it. The points are spent for good, and the victims' quota shrinks by what they lost. Tiers already won stay won.
-function strike(p, planet, amount) {
+// Legion power (World Eaters, Space Wolves, Collegia Titanica), passive and permanent: for every 2 points the player invests, 1 point is destroyed
+// on the enemy gauge of the same planet, taken at random among the points the other players invested there (every invested point has the same chance).
+// An odd point is carried over to the next investment on that planet. The victims' quota shrinks with it (their available points stay the same).
+// Tiers already won stay won. Returns the number of points destroyed.
+function passiveStrike(p, planet, amount) {
   const side = wipeSide(p);
-  if (!side) throw new Error('Ta légion n\'a pas ce pouvoir');
-  if (p.abilityUsed) throw new Error('Pouvoir déjà utilisé');
-  if (!Number.isInteger(amount) || amount <= 0) throw new Error('Montant invalide');
-  const avail = p.points - spent(p);
-  if (amount > avail) throw new Error(`Réserve insuffisante (${avail} point${avail > 1 ? 's' : ''} disponible${avail > 1 ? 's' : ''})`);
+  if (!side) return 0;
+  const carry = ((p.carry ??= {})[planet.id] || 0) + amount;
+  const hits = Math.floor(carry / 2);
+  p.carry[planet.id] = carry % 2;
+  if (!hits) return 0;
   const g = gaugeOf(planet, side);
-  if (!g) throw new Error('Jauge introuvable');
+  if (!g) return 0;
   const pool = Object.values(S.players).filter((q) => q !== p && (q.alloc[g.id] || 0) > 0);
   const sum = () => pool.reduce((n, q) => n + (q.alloc[g.id] || 0), 0);
-  const total = sum();
-  if (!total) throw new Error('Aucun point adverse à détruire ici');
-  const used = Math.min(amount, total), lost = new Map();
+  const used = Math.min(hits, sum()), lost = new Map();
   for (let i = 0; i < used; i++) {
     let r = crypto.randomInt(sum());
     const q = pool.find((x) => (r -= (x.alloc[g.id] || 0)) < 0);
@@ -245,9 +246,12 @@ function strike(p, planet, amount) {
     q.points--; // the victim's available points are unchanged: the invested point and the quota go together
     lost.set(q, (lost.get(q) || 0) + 1);
   }
-  p.points -= used; p.abilityUsed = true;
+  if (!used) return 0;
   for (const [q, n] of lost) logEvt(`Tes ${n} point${n > 1 ? 's' : ''} sur ${planet.name} ${n > 1 ? 'ont' : 'a'} été détruit${n > 1 ? 's' : ''} par ${p.name}`, q.id);
   logEvt(`${p.name} (${p.army}) détruit des points des ${SIDE_NAME[side]} sur ${planet.name} : ${used} points détruits`, 'public');
+  if (!(S.fx || []).some((x) => x.planetId === planet.id && Date.now() - x.t < 60_000)) (S.fx ??= []).push({ t: Date.now(), type: 'bomb', planetId: planet.id }); // one bomb per planet and minute
+  S.fx.splice(0, Math.max(0, S.fx.length - 20));
+  stimulate('power', { planet, side: fixedSide(p) });
   return used;
 }
 
@@ -255,7 +259,7 @@ function strike(p, planet, amount) {
 // A lot is a physical item for one player: every player who invested on the planet (either camp) is on the wheel, weighed by the points
 // invested; the players of the camp that did not win the tier weigh LOSER_WEIGHT as much. The admin launches the wheel; the server draws once
 // and the result never changes (even if the wheel is shown again) until the admin unlocks the lot.
-const LOSER_WEIGHT = 0.5;
+const LOSER_WEIGHT = 0.8;
 const shortName = (p) => String(p.fluffName || p.name).split(',')[0].trim();
 function wheelEntries(planet, pa) {
   const win = gaugeOf(planet, pa.winnerSide)?.id, lose = gaugeOf(planet, pa.winnerSide === 'loyalist' ? 'renegade' : 'loyalist')?.id;
@@ -302,7 +306,7 @@ function view(role, me) {
   const log = S.log.filter((l) => isAdmin || l.scope === 'public' || (me && l.scope === me.id) || campLog(l)).slice(0, isAdmin ? 200 : 40).map(({ n, t, text, scope }) => (isAdmin ? { n, t, text, scope } : { n, t, text })); // the admin also gets the kind of each line, to filter the log
   const out = { role, targets, log, factions: S.factions.map(({ id, name, gauge }) => ({ id, name, gauge })) };
   if (me) {
-    out.me = { id: me.id, name: me.name, fluffName: me.fluffName || null, factionId: me.factionId, points: me.points - spent(me), gauges: allowedGauges(me), army: me.army || null, wipe: !me.abilityUsed ? wipeSide(me) : null };
+    out.me = { id: me.id, name: me.name, fluffName: me.fluffName || null, factionId: me.factionId, points: me.points - spent(me), gauges: allowedGauges(me), army: me.army || null, wipe: wipeSide(me) };
     // inbox: reports are read live from the config, so an edit on the day also fixes reports already delivered
     out.inbox = me.inbox.map((m) => {
       const t = S.targets.find((x) => x.id === m.targetId), pa = t?.tiers.find((x) => x.id === m.tierId);
@@ -775,14 +779,6 @@ http.createServer(async (req, res) => {
         if (!t) throw new Error('Cible inconnue');
         allocate(p, t, int(b.amount));
         stimulate('invest', { planet: S.targets.find((x) => x.id === t.planetId) || t, side: t.side });
-      } else if (route === 'POST /api/ability') {
-        const p = a.role === 'admin' ? S.players[b.playerId] : a.me;
-        if (!p) throw new Error('Joueur inconnu');
-        const t = S.targets.find((x) => x.id === b.targetId);
-        if (!t || t.kind !== 'planet') throw new Error('Planète inconnue');
-        strike(p, t, Number(b.amount));
-        (S.fx ??= []).push({ t: Date.now(), type: 'bomb', planetId: t.id }); S.fx.splice(0, Math.max(0, S.fx.length - 20));
-        stimulate('power', { planet: t, side: fixedSide(p), force: true });
       } else if (a.role !== 'admin') {
         return send(res, 403, { error: 'Admin requis' });
       } else if (route === 'POST /api/admin/player') {

@@ -5,7 +5,7 @@ Last update: 2026-11-28.
 
 ## Decisions waiting
 
-- [?] Admin planet pop-in: choosing a player locks the camp, or the admin keeps a free camp choice?
+- [x] Admin planet card: the camp follows the chosen player and is locked, free for neutrals and the Alpha Legion.
 - [?] End of campaign: button to close it, final lottery (at the end, or at each tier unlock), narrative epilogue per planet. Rules to check by the owner.
 - [x] 4 players added to the seed with provisional codes: Thibault Bardales (furiusdodo), Noé Peri (corbeauninja, no e-mail yet), Nicolas Strek, two separate files with the same e-mail: "(samedi)" renegade 65 pts (sangtrahi) and "(dimanche)" loyalist 0 pt (sangfidele), Frédéric Brisson (vardekgoth). Codes can be changed in the admin.
 - [x] Noé Peri has no e-mail: no mail button for him until he gives it (button hidden, bulk mail skips him, server refuses; tested). Remember to give him his code another way.
@@ -36,13 +36,12 @@ Last update: 2026-11-28.
 ## Special powers (tests)
 
 - [x] NEW RULE of the destroy power (owner): once per player, whatever the number of points, the player chooses an amount of points that become negative points on the enemy gauge of a planet; they remove as many invested points, taken at random (never more than the enemy invested there). Spent for good; victims keep their available points. Done: server `strike()`, prompt on the planet card, tests, `lore.txt`.
-- [?] Assumption to confirm: the points are removed one by one at random over all the enemy points on the gauge (so a player with more points there loses more), not one random victim at a time.
 
 - [x] Wipe power refused to a legion without it; once per player; victims keep their available points; victim is told; public log line; bomb shown on the visitor map; visitor never learns who was hit (World Eaters).
 - [x] Collegia Titanica hits the camp opposed to the player.
 - [x] Unknown planet refused.
 - [x] Legion bonus +25 % only on the legion's planet (Dark Angels on Leo).
-- [ ] Alpha Legion: "pick the camp at each investment" works, but "steal the loyalists' bonus when a threshold is reached" (xlsx) is not implemented. Rule to confirm.
+- [x] Alpha Legion: nothing to code (owner): he invests on one camp or the other and benefits from the camp he chose for each tier; on the wheel his weight is 100 % / 80 %.
 - [ ] Space Wolves wipe (Traîtres): no player in the roster, not tested end to end.
 - [ ] Admin firing a power on behalf of a player, and the power button on the player page (UI): to test by hand on the live site.
 - [ ] (power rule changed, see above) Collegia Titanica wording in the xlsx changed ("détruire des points" without "adverses/négatifs"): confirm the rule.
@@ -77,11 +76,10 @@ Last update: 2026-11-28.
 
 - [x] Known lots: Leo 45 = Blueprint armure Mk VI, Leo 105 = Blueprint armure Mk VII, Unicornis 80 = Razorback, Unicornis 330 = Land Raider Redeemer. In `seed-planets.json` (`prize`).
 - [x] Vocabulary (owner): every cell of the rewards table is a "dotation" (what the camp gains at the tier); a "lot" is a physical item for one player of the winning camp, drawn on the wheel.
-- [?] Other lots than Mk6, Mk7, Razorback, Redeemer? (candidates: Repulsor, Tempest, Stormraven, Vortex grenade)
-- [?] What is the camp-wide dotation for the Mk6 and Mk7 blueprints (armour playable for the camp, blueprint handed to one player)?
+- [x] Lots (owner): Mk VI and Mk VII blueprints, Repulsor, Razorback, Redeemer, Tempest, Stormraven, Vortex grenades. A lot is for ONE player: he may play these models in the rest of the campaign. In `seed-planets.json`.
 - [x] Wheel of lots built: participants = everyone who invested on the planet (either camp), weight = points invested, half weight for the camp that did not win the tier (constant `LOSER_WEIGHT`); admin button "🎡 Lots" lists the lots, launches the wheel (server draws once, same result every time), shows it again, unlocks a lot to redraw; every signed-in screen sees the spin live; result = fluff name in big, real name in small, never what the lot is; the draw is no longer automatic. Tested.
-- [?] Is half weight the right discount for the losing camp? (0.5 today)
-- [?] Rate of the destroy power: 1 for 1, or double capped at 50 destroyed (25 spent).
+- [x] Wheel discount for the players of the camp that did not win the tier: 0.8 (owner). Alpha Legion: same formula, 100 % on the winning camp points and 80 % on the other camp.
+- [x] Destroy power is now PASSIVE and permanent (owner): for every 2 points invested on a planet, 1 enemy point is destroyed at random on that planet (odd point carried over). No button, no once-only. Server `passiveStrike()`, tests, UI texts, `lore.txt`.
 
 ## Tier content update (owner's new table and research texts)
 
@@ -101,13 +99,13 @@ Last update: 2026-11-28.
 ## Players data (second export: e-mails and Discord pseudos)
 
 - [x] Discord pseudos of 23 players added to `seed-players.json`; the player import now keeps the `discord` field (admin only, tested). Existing e-mails all match.
-- [?] E-mail of Sylvain Ceccacci ends in `hotmail.fe` (probably `.fr`), same typo in the roster and in the export: correct it?
+- [x] Sylvain Ceccacci is a forfeit: removed from the seed. Players without an e-mail get no mail.
 - [?] New in this export: Frédéric Brisson (Death Guard loyalist, fbrisson92@gmail.com, Vardek), Nicolas Strek (nicstrek@gmail.com, Valladar), Thibault Bardales (thibault_bardales@yahoo.fr, Sgt Furius), Julien Plat (julien.plat170@gmail.com; same person as Julien Marchina of the Collegia Titanica line?). Not in this export: Noé Peri, Mickaël Hamelet, Guillaume Le Flahec, Julien Marchina (no e-mail yet).
 - [ ] Apply the discord pseudos on the live site (admin Import of `seed-players.json`).
 
 ## Rules and editor
 
-- [?] Finalisation of the points calculation: what exactly? (owner mentioned it; to clarify: end-of-campaign total, tie-break between camps, bonuses and wipes in the final score, ranking of players)
+- [x] "Finalisation du calcul des points": the owner does not know what it was: dropped.
 
 - [ ] Per-tier points interval in the planet editor.
 - [x] New thresholds validated by the owner and applied in `seed-planets.json` (target total about 2800 effective points, 5 worlds out of 7 reach tier 5): Leo 45/105/235/430, Phoenix 40/95/210/380, Grus and Unicornis 35/80/180/330, Scorpius 70/155/280, Cancer 30/70/155/280, Draco 25/60/135/250. To recalibrate after tomorrow (titans, real total): scale all thresholds with one factor.
@@ -122,9 +120,9 @@ Last update: 2026-11-28.
 
 ## Deploy and ops (Azure)
 
-- [ ] `KEEP_STATE=1` when the game starts.
+- [x] No KEEP_STATE (owner): updates only by JSON import.
 - [ ] Admin Import of `seed-planets.json` to apply Phoenix `lbl: up` on the live site.
-- [ ] Delete unused GitHub secrets `AZURE_CLIENT_ID`, `AZURE_SUBSCRIPTION_ID` and the Entra app `smaragdus-github`.
+- [ ] (last, owner) Cleanup: unused GitHub secrets `AZURE_CLIENT_ID`, `AZURE_SUBSCRIPTION_ID` and the Entra app `smaragdus-github`; nothing that risks stability.
 - [ ] Check the themed mails in Gmail and Outlook.
 - [ ] Check the admin Chroniques panel on mobile.
 - [x] BUG fixed: in the player view the journal was moved with an insertBefore on a node that was no longer in the column (config panel moved under the map): an error toast at each refresh and a journal that never moved to the right column.

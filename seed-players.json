@@ -127,19 +127,6 @@
   "discord": "Lorenzo / Sidonia"
  },
  {
-  "id": "7f55438b-75c6-40f0-9490-7eb9202b407d",
-  "name": "Sylvain Ceccacci",
-  "fluffName": "Le Chef de Clan Sylvar « Garta l'Écharde », Reaver de la 12ème Compagnie des Sons of Horus",
-  "email": "sliver91200@hotmail.fe",
-  "factionId": "renegade",
-  "army": "Sons of Horus",
-  "code": "chauvesoh16",
-  "points": 0,
-  "alloc": {},
-  "abilityUsed": false,
-  "discord": "Garta"
- },
- {
   "id": "c64027dd-c488-4cff-9ef9-3c82033938f0",
   "name": "Yohan Cornet",
   "fluffName": "Le Héraut Porte-Étendard Yohann « Murgen », Sonneur d'Effroi de la 1ère Compagnie des Night Lords",

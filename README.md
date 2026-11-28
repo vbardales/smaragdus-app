@@ -46,7 +46,7 @@ Single instance only: state lives in memory and is written to `DATA_FILE`.
 - Thresholds and report content are edited live in the admin panel (or in the JSON). Lowering a threshold under a camp's score, or adding a prize to a won tier, takes effect when saved. Images go in `public/img/` and are referenced as `/img/name.webp`.
 - Planets, tiers and report texts come from `seed-planets.json` (used when no state file exists). A tier with `shared` is a first contact: no race, both camps get the report at the first points. A tier `nature` changes the planet's displayed nature once won.
 - Planet: free-text `specialty` plus a `multiplier` applied to points counted toward tiers. Default roster: `seed-players.json` (used when no state file exists).
-- Legions (`armies` in the config): a +25% bonus on one planet, and for some a `wipe` power, once per player: destroys the other players' points on one camp's gauge of a planet.
+- Legions (`armies` in the config): a +25% bonus on one planet, or a passive `wipe` power (World Eaters, Space Wolves, Collegia Titanica): for every 2 points the player invests on a planet, 1 enemy point is destroyed at random on the same planet's enemy gauge, every time, without any action.
 - The admin can invest on behalf of a player. Existing winners are kept by tier id when the config is saved.
 
 ## Deployment

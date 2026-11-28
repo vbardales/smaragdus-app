@@ -312,10 +312,9 @@
     "title": "Razorback",
     "fluff": "CLASSIFICATION : VERMILLON // RAPPORT DE RECONNAISSANCE & ARCHIVE — CONTINENT NORD ET COMPLEXE SUD-09\n\nDeux découvertes majeures marquent cette phase d'exploration. D'une part, nos chaînes de reconnaissance au nord ont révélé la véritable nature d'Unicornis : hors des enclaves fortifiées du Mechanicum, la planète est peuplée de clans humains vivant dans un archaïsme féodal strictement maintenu à l'écart des onze forges. Unicornis n'est pas un arsenal impérial classique, mais un monde féodal (type μ) servant de couverture discrète.\n\nD'autre part, le Complexe Sud-09 renfermait une ligne d'assemblage opérationnelle dédiée à une variante lourdement armée du châssis Rhino, équipée d'une tourelle jumelée automatisée : le Razorback (modèle Vortimer).",
     "images": [
-     "/img/unicornis-razorback.webp",
-     "/img/unicornis-razorback-plan.webp"
+     "/img/unicornis-razorback.webp"
     ],
-    "rules": "Mise à disposition : le Razorback devient jouable dans l'Hérésie lors des parties suivantes. Le plan joint est son cahier des charges.",
+    "rules": "Mise à disposition : le Razorback devient jouable dans l'Hérésie lors des parties suivantes. Son cahier des charges est remis en main propre au gagnant du lot.",
     "nature": "Monde féodal (type μ)",
     "teaser": "UNICORNIS : COUVERTURE FÉODALE ET CHÂSSIS RAZORBACK\nUnicornis cache une population féodale autour de ses forges secrètes — et une chaîne d'assemblage de Razorbacks.",
     "prize": "Un Razorback (lot pour un seul joueur du camp vainqueur, tiré au sort)"
@@ -338,7 +337,7 @@
     "title": "Land Raider Redeemer",
     "fluff": "CLASSIFICATION : ÉCARLATE // RAPPORT TECHNIQUE — COMPLEXE SUD-11\n\nVoici ce qui me semble être un développement intéressant. Nous sommes en présence d'une variante du Land Raider, conçue pour l'assaut et à destination des Legiones Astartes. Elle a fait l'objet de plusieurs modifications destinées à soutenir les guerriers qui lancent un assaut depuis sa trappe frontale.\n\nElle bénéficie par ailleurs d'une capacité de transport nettement accrue, rendue possible par le retrait d'une grande partie des générateurs d'énergie imposants nécessaires à l'alimentation des canons laser. Elle est en outre dotée de charges à fragmentation spéciales, capables de saturer l'espace devant elle de shrapnels mortels afin de couvrir les Space Marines lors de leur débarquement.",
     "images": [],
-    "rules": "Mise à disposition : le Land Raider Redeemer devient jouable dans l'Hérésie lors des parties suivantes. Son cahier des charges est le plan de l'Adeptus Mechanicus.",
+    "rules": "Mise à disposition : le Land Raider Redeemer devient jouable dans l'Hérésie lors des parties suivantes. Son cahier des charges est remis en main propre au gagnant du lot.",
     "nature": "",
     "teaser": "UNICORNIS : UN LAND RAIDER D'ASSAUT\nLe dernier complexe renfermait une variante du Land Raider conçue pour l'assaut : le Redeemer.",
     "prize": "Un Land Raider Redeemer (lot pour un seul joueur du camp vainqueur, tiré au sort)"

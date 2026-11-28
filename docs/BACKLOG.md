@@ -100,6 +100,8 @@ Last update: 2026-11-28.
 - [?] Finalisation of the points calculation: what exactly? (owner mentioned it; to clarify: end-of-campaign total, tie-break between camps, bonuses and wipes in the final score, ranking of players)
 
 - [ ] Per-tier points interval in the planet editor.
+- [x] New thresholds validated by the owner and applied in `seed-planets.json` (target total about 2800 effective points, 5 worlds out of 7 reach tier 5): Leo 45/105/235/430, Phoenix 40/95/210/380, Grus and Unicornis 35/80/180/330, Scorpius 70/155/280, Cancer 30/70/155/280, Draco 25/60/135/250. To recalibrate after tomorrow (titans, real total): scale all thresholds with one factor.
+- [ ] Load the new thresholds on the live site (admin Import of `seed-planets.json`).
 - [ ] Apply the `Répartition CdH21` xlsx changes (tiers, legion bonuses, Collegia Titanica power) if they are newer than `seed-planets.json`.
 - [ ] Hide legion presence for legions with fewer than 2 players (privacy).
 

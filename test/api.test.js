@@ -119,11 +119,13 @@ test('a player tied to a camp cannot invest in the other camp, nor on a planet d
 });
 
 // ---------- tiers: who learns what ----------
+const firstTier = (planetId) => JSON.parse(fs.readFileSync(path.join(root, 'seed-planets.json'), 'utf8')).find((p) => p.id === planetId).tiers.find((x) => !x.shared).threshold;
 test('the camp that reaches a threshold first wins the tier, the other camp learns nothing', async () => {
   const [lo] = byFaction('loyalist').slice(2), re = byFaction('renegade')[0];
-  await give(lo, 25); await give(re, 25);
+  const need = firstTier('leo') + 5;
+  await give(lo, need); await give(re, 25);
   await invest(re, 'leo-renegade', 3);
-  await invest(lo, 'leo-loyalist', 22); // first contact (1) and the tier at 20
+  await invest(lo, 'leo-loyalist', need); // first contact (1) and the first tier
   const loy = (await api(lo.code, 'GET', '/api/state')).json, ren = (await api(re.code, 'GET', '/api/state')).json;
   const tiers = (s) => s.targets.find((t) => t.id === 'leo').tiers;
   assert.ok(tiers(loy).some((t) => t.winnerSide === 'loyalist'), 'the winners see the tier');
@@ -137,8 +139,9 @@ test('the camp that reaches a threshold first wins the tier, the other camp lear
 
 test('players without a fixed camp get the notice of a won tier, not the full report', async () => {
   const free = byFaction('neutral')[0], lo = byFaction('loyalist')[4];
-  await give(lo, 25);
-  await invest(lo, 'phoenix-loyalist', 22); // a tier is won here, whatever the other tests did
+  const need = firstTier('phoenix') + 5;
+  await give(lo, need);
+  await invest(lo, 'phoenix-loyalist', need); // a tier is won here, whatever the other tests did
   const s = (await api(free.code, 'GET', '/api/state')).json;
   assert.ok(s.inbox.some((m) => m.teaser), 'a teaser is delivered');
   assert.ok(s.inbox.every((m) => m.teaser), 'and only teasers (the player has not invested)');

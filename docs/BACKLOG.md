@@ -128,6 +128,8 @@ Last update: 2026-11-28.
 - [ ] Delete unused GitHub secrets `AZURE_CLIENT_ID`, `AZURE_SUBSCRIPTION_ID` and the Entra app `smaragdus-github`.
 - [ ] Check the themed mails in Gmail and Outlook.
 - [ ] Check the admin Chroniques panel on mobile.
+- [x] BUG fixed: in the player view the journal was moved with an insertBefore on a node that was no longer in the column (config panel moved under the map): an error toast at each refresh and a journal that never moved to the right column.
+- [x] Visual charters of the reports, one per world (accent, border, glow, backdrop; Leo keeps its solar effect), with the "PIÈCE JOINTE" caption styled as the header of the attached document. Numa's images will come with the reports: they will slot into the existing `images` of each tier.
 - [x] Admin: configuration panel folded at every load (no memory of the open state).
 
 ## Cleanup

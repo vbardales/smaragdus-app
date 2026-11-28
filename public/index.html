@@ -340,6 +340,20 @@ dialog.reader{width:min(720px,94vw);max-height:88vh;overflow-x:hidden;overflow-y
 .reader img{max-width:100%;display:block;margin:8px 0;border:1px solid var(--line)}
 .reader .box{border:1px solid var(--gold);padding:6px 8px;margin:8px 0;font-size:14px}.reader .box b{color:var(--gold)}
 .camp-loyalist{color:#e0c040}.camp-renegade{color:#e0605f}
+/* visual charter of the reports, one per world: accent colour, border and glow, backdrop; the first line of a report is the attached document */
+.th-leo{--th:#e09f3e;--th-b:#e09f3e88;--th-g:#e09f3e22;--th-g2:#e09f3e10;--th-bg:rgba(58,29,10,.8)}
+.th-grus{--th:#7fd0b0;--th-b:#7fd0b088;--th-g:#7fd0b020;--th-g2:#7fd0b00e;--th-bg:rgba(10,40,32,.8)}
+.th-phoenix{--th:#9ee37a;--th-b:#9ee37a88;--th-g:#6fd6c322;--th-g2:#9ee37a10;--th-bg:rgba(14,40,22,.8)}
+.th-scorpius{--th:#c8b49c;--th-b:#9b7d62aa;--th-g:#c25a3a1c;--th-g2:#c8b49c0c;--th-bg:rgba(44,28,22,.8)}
+.th-cancer{--th:#c874e8;--th-b:#c874e888;--th-g:#a23ad03a;--th-g2:#c874e814;--th-bg:rgba(40,12,52,.82)}
+.th-unicornis{--th:#d98a4e;--th-b:#d98a4e88;--th-g:#d98a4e1e;--th-g2:#8a5a2c14;--th-bg:rgba(48,28,14,.8)}
+.th-draco{--th:#b8a8ff;--th-b:#b8a8ff88;--th-g:#8a6cff26;--th-g2:#f0b05a12;--th-bg:rgba(24,16,52,.82)}
+dialog.reader[class*="th-"]{border-color:var(--th-b);box-shadow:0 0 34px var(--th-g),inset 0 0 70px var(--th-g2)}
+dialog.reader[class*="th-"]::backdrop{background:radial-gradient(circle at 50% 40%,var(--th-bg),rgba(0,0,0,.9))}
+.reader[class*="th-"] h2{color:var(--th)}.reader[class*="th-"] .fluff{border-left-color:var(--th-b)}
+.mail[class*="th-"]{border-left:3px solid var(--th-b)}
+.reader .attach{font-size:12px;letter-spacing:.04em;color:var(--dim);border:1px dashed var(--th-b,var(--line));background:rgba(0,0,0,.28);padding:6px 9px;margin:0 0 10px;white-space:normal}
+.reader .attach b{font:600 11px var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--th,var(--gold))}.reader .attach b::before{content:"◈ "}
 /* planet effect "solar" (Leo): the effects stay on the messages of that planet while they are read */
 @keyframes flicker{0%,90%,100%{opacity:1}92%{opacity:.8}94%{opacity:1}97%{opacity:.88}}
 @keyframes borderflash{0%,100%{border-color:#E09F3E99;box-shadow:0 0 40px #E09F3E26,inset 0 0 70px #E09F3E14}50%{border-color:#7AD7F0;box-shadow:0 0 34px #7AD7F055,inset 0 0 50px #7AD7F022}}
@@ -947,7 +961,7 @@ function render() {
   document.body.classList.remove('zoomable'); $('#zoomtools').classList.add('hide');
   renderFront(s.front); drawFleet(s.front);
   // the campaign log sits under the map for the admin, and in the right column (after the inbox) for a player
-  const jr = $('#journal'), dest = isAdmin ? $('main>section') : $('main>aside'), before = isAdmin ? null : $('#admin');
+  const jr = $('#journal'), dest = isAdmin ? $('main>section') : $('main>aside'), before = isAdmin ? null : ($('#admin')?.parentElement === dest ? $('#admin') : null); // the config panel now sits under the map, no longer in the player's column
   if (jr.parentElement !== dest) dest.insertBefore(jr, before);
   fillLog();
   document.body.classList.toggle('isadmin', isAdmin);
@@ -1128,6 +1142,8 @@ function applyAmbiance() {
 // Transcript lines ([hh:mm:ss] ... or ++ ... ++) are shown as a vox log; [++ NOISE ++] marks interference.
 function fluffNodes(text, vox) {
   return text.split('\n').map((line) => {
+    const att = /^PIÈCE JOINTE :\s*(.+)$/.exec(line);
+    if (att) return h('div', { class: 'attach' }, h('b', {}, 'Pièce jointe'), ' ', att[1]); // the caption of the document, as the report of a file
     if (!vox && !/^(\[\d\d:\d\d:\d\d\]|\+\+)/.test(line)) return h('div', {}, line || '\u00a0');
     return h('div', { class: 'vox' }, line.split(/(\[\+\+[^\]]*\+\+\])/).map((p) => (p.startsWith('[++') ? h('span', { class: 'noise' }, p) : p)));
   });
@@ -1160,7 +1176,7 @@ function renderInbox() {
     h('p', { class: 'dim' }, state.inbox.length ? `${state.inbox.length} transmission${state.inbox.length > 1 ? 's' : ''}${fresh ? ` · ${fresh} non lu${fresh > 1 ? 's' : ''}` : ''}`
       : 'Aucune transmission pour le moment. Allouez des points sur un monde pour recevoir les comptes-rendus des équipes de reconnaissance.'),
     state.inbox.length ? h('div', { class: 'list' }, state.inbox.map((m, i) => h('div', {
-      class: 'mail' + (read.has(mailKey(m)) ? '' : ' new') + (m.fx ? ' fx-' + m.fx : ''), role: 'button', tabindex: '0', onclick: () => openMail(i),
+      class: 'mail th-' + m.targetId + (read.has(mailKey(m)) ? '' : ' new') + (m.fx ? ' fx-' + m.fx : ''), role: 'button', tabindex: '0', onclick: () => openMail(i),
       onkeydown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openMail(i); } },
     }, h('span', { class: 'dot' }, ico('vox')), h('span', { class: 'from' }, `${m.targetName}${m.teaser ? ' · aperçu' : ''}`), h('span', { class: 'date' }, when(m.t)),
     h('span', { class: 'subject' }, m.title || m.label), h('span', { class: 'preview' }, (m.fluff || '').replace(/\s+/g, ' '))))) : null,
@@ -1185,7 +1201,7 @@ function openMail(i) {
   applyAmbiance();
   const firstFluff = (m.docs || []).find((d) => d.type === 'fluff');
   const docs = (m.docs || []).filter((d) => d !== firstFluff); // the first document is the body of the message
-  const dlg = h('dialog', { class: 'reader' + (m.fx ? ' fx-' + m.fx : '') });
+  const dlg = h('dialog', { class: 'reader th-' + m.targetId + (m.fx ? ' fx-' + m.fx : '') });
   const go = (j) => { dlg.close(); openMail(j); };
   dlg.append(...[
     planetBg(m.targetId), // the planet the report comes from, faded behind the text

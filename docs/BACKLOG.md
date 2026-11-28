@@ -35,6 +35,8 @@ Last update: 2026-11-28.
 
 ## Special powers (tests)
 
+- [?] NEW RULE of the "destroy" power (owner): the player's points become negative points on the enemy: they remove random points from the enemy gauge. To specify: amount, once or repeatable, who loses (see the proposal), then rewrite `wipe()`, the UI, the tests and `lore.txt`.
+
 - [x] Wipe power refused to a legion without it; once per player; victims keep their available points; victim is told; public log line; bomb shown on the visitor map; visitor never learns who was hit (World Eaters).
 - [x] Collegia Titanica hits the camp opposed to the player.
 - [x] Unknown planet refused.
@@ -52,7 +54,7 @@ Last update: 2026-11-28.
 - [ ] Generate and drop `public/img/units/*.webp` (ship-ly/rn-1..3, pod, banner, tank, flyer, titan, both camps). 2026-11-28: the 16 files are in the folder, transparent, 256 px, nose right for the ships. Not committed.
 - [ ] Check ship sizes and speeds with real sprites on a wide screen; tune `--u` scale and orbit durations.
 - [ ] Smoke and bomb art (current ones are CSS only).
-- [ ] Wire the 7 `public/*_ambiance.wav` (untracked) to the planets (play on zoom, mute toggle, off by default).
+- [x] Ambiance sounds: dropped by the owner (not wired, the 7 `.wav` files stay untracked).
 - [ ] 30K version of the footer seal (prompts already given).
 - [ ] Which animations are still missing? (owner to list)
 

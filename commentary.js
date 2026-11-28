@@ -64,7 +64,7 @@ export function fallbackComment(kind, camp, planetName) {
 // the status and the reason the API gives (a low credit balance, an unknown model...), so the admin sees why the phrase banks are used
 async function apiError(name, r) {
   const j = await r.json().catch(() => null);
-  const why = String(j?.error?.message || '').replace(/s+/g, ' ').slice(0, 160);
+  const why = String(j?.error?.message || '').replace(/\s+/g, ' ').slice(0, 160);
   return `${name}: HTTP ${r.status}${why ? ' — ' + why : ''}`;
 }
 

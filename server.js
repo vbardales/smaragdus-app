@@ -184,12 +184,6 @@ function settle(planet) {
     const g = pa.winnerSide && gaugeOf(planet, pa.winnerSide);
     if (!g) continue; // tier won before camps existed (old save): nothing to deliver
     const entries = Object.values(S.players).filter((q) => q.alloc[g.id] > 0);
-    if (pa.prize && !pa.winnerId && entries.length) { // weighted draw by invested points
-      let r = crypto.randomInt(entries.reduce((n, q) => n + q.alloc[g.id], 0));
-      const winner = entries.find((q) => (r -= q.alloc[g.id]) < 0);
-      pa.winnerId = winner.id; pa.winnerName = winner.name;
-      logEvt(`LOT ${planet.name} « ${pa.label} » → ${winner.name} (tirage pondéré)`, campScope([pa.winnerSide]));
-    }
     deliver(planet, pa, entries);
     deliverTeasers(planet, pa, entries);
   }
@@ -257,6 +251,40 @@ function strike(p, planet, amount) {
   return used;
 }
 
+// ---------- the wheel of lots ----------
+// A lot is a physical item for one player: every player who invested on the planet (either camp) is on the wheel, weighed by the points
+// invested; the players of the camp that did not win the tier weigh LOSER_WEIGHT as much. The admin launches the wheel; the server draws once
+// and the result never changes (even if the wheel is shown again) until the admin unlocks the lot.
+const LOSER_WEIGHT = 0.5;
+const shortName = (p) => String(p.fluffName || p.name).split(',')[0].trim();
+function wheelEntries(planet, pa) {
+  const win = gaugeOf(planet, pa.winnerSide)?.id, lose = gaugeOf(planet, pa.winnerSide === 'loyalist' ? 'renegade' : 'loyalist')?.id;
+  return Object.values(S.players).map((q) => ({ id: q.id, label: shortName(q), real: q.name, w: (q.alloc[win] || 0) + LOSER_WEIGHT * (q.alloc[lose] || 0) })).filter((e) => e.w > 0).sort((x, y) => x.label.localeCompare(y.label));
+}
+function drawLot(planet, pa) {
+  if (!pa.prize) throw new Error('Ce palier n\'a pas de lot');
+  if (!pa.unlocked || !pa.winnerSide) throw new Error('Palier pas encore débloqué');
+  if (!pa.winnerId) {
+    const entries = wheelEntries(planet, pa);
+    if (!entries.length) throw new Error('Aucun participant sur la roue');
+    const total = entries.reduce((n, e) => n + Math.round(e.w * 1000), 0);
+    let r = crypto.randomInt(total);
+    const winner = entries.findIndex((e) => (r -= Math.round(e.w * 1000)) < 0);
+    pa.winnerId = entries[winner].id; pa.winnerName = entries[winner].label;
+    pa.drawn = { entries: entries.map(({ label, real, w }) => ({ label, real, w })), winner };
+    logEvt(`LOT ${planet.name} « ${pa.label} » → ${entries[winner].real} (roue)`, 'public');
+  }
+  const { entries, winner } = pa.drawn;
+  S.wheel = { planetId: planet.id, planetName: planet.name, tierId: pa.id, entries, winner, startedAt: Date.now() };
+}
+// what a signed-in user may see of the wheel: names, shares of the wheel, the result. Never the points, never what the lot is.
+function wheelView() {
+  const w = S.wheel;
+  if (!w) return null;
+  const sum = w.entries.reduce((n, e) => n + e.w, 0) || 1;
+  return { planetName: w.planetName, tierId: w.tierId, entries: w.entries.map((e) => ({ label: e.label, real: e.real, share: e.w / sum })), winner: w.winner, age: Math.floor((Date.now() - w.startedAt) / 1000), id: w.startedAt };
+}
+
 // ---------- views ----------
 function view(role, me) {
   const isAdmin = role === 'admin';
@@ -287,12 +315,14 @@ function view(role, me) {
       return { t: m.t, fx: t.fx || '', targetId: t.id, tierId: pa.id, targetName: t.name, side: pa.winnerSide, label: pa.label, title: pa.title, fluff: pa.fluff, docs: docsOf(pa), hasPrize: !!pa.prize, won, winnerName: pa.winnerName };
     }).filter(Boolean).reverse();
   }
+  if (me || isAdmin) out.wheel = wheelView();
   { const { planets, share, idle, fx } = frontOf(); out.front = { planets: planets.map(({ id, x, y, share, ships, flags }) => ({ id, x, y, share, ships, flags })), share, idle, fx }; }
   if (isAdmin) {
     out.mailEnabled = mailEnabled;
     out.mailInfo = mailEnabled ? { user: MAIL.user, from: MAIL.from, host: MAIL.host, port: MAIL.port, passLength: MAIL.pass.length } : null; // to spot a wrong paste, never the password itself
     out.commentary = { provider: provider(), last: lastStatus };
     out.notes = S.notes || [];
+    out.lots = S.targets.filter((t) => t.kind === 'planet').flatMap((t) => t.tiers.filter((pa) => pa.prize).map((pa) => ({ planetId: t.id, planetName: t.name, tierId: pa.id, threshold: pa.threshold, label: pa.label, title: pa.title, prize: pa.prize, unlocked: !!pa.unlocked && !!pa.winnerSide, drawn: !!pa.winnerId, winnerName: pa.winnerName || null, participants: pa.unlocked && pa.winnerSide ? wheelEntries(t, pa).length : 0 })));
     out.comments = (S.comments || []).slice(-12).map(({ t, camp, author, text, planetId, subject, at }) => ({ t, camp, author, text, planetId, at, subject, label: subjectFor(subject)?.label || null }));
     out.players = Object.values(S.players).map((p) => ({ ...p, inbox: p.inbox.length, left: p.points - spent(p) }));
     out.config = { factions: S.factions, armies: S.armies, targets: S.targets.map(({ id, kind, name, specialty, nature, fx, multiplier, x, y, lbl, planetId, side, tiers }) => ({ id, kind, name, specialty, nature, fx, multiplier, x, y, lbl, planetId, side, tiers: tiers.map((pa) => ({ id: pa.id, threshold: pa.threshold, label: pa.label, title: pa.title, docs: docsOf(pa), teaser: pa.teaser, shared: pa.shared })) })) };
@@ -762,6 +792,16 @@ http.createServer(async (req, res) => {
         p.points += n;
         logEvt(`${n >= 0 ? '+' : ''}${n} points pour ${p.name}`, p.id);
         if (n > 0) stimulate('grant');
+      } else if (route === 'POST /api/admin/lot-spin') { // launch the wheel (draws once) or show it again with the same result
+        const t = S.targets.find((x) => x.id === b.planetId && x.kind === 'planet'), pa = t?.tiers.find((x) => x.id === b.tierId);
+        if (!pa) throw new Error('Lot inconnu');
+        drawLot(t, pa);
+      } else if (route === 'POST /api/admin/lot-reset') { // unlock a lot (a winner who was excluded, for instance): the next launch draws again
+        const t = S.targets.find((x) => x.id === b.planetId && x.kind === 'planet'), pa = t?.tiers.find((x) => x.id === b.tierId);
+        if (!pa || !pa.prize) throw new Error('Lot inconnu');
+        if (pa.winnerId) logEvt(`Lot ${t.name} « ${pa.label} » déverrouillé par l'organisateur (tirage à refaire)`);
+        pa.winnerId = pa.winnerName = null; delete pa.drawn;
+        if (S.wheel?.tierId === pa.id) S.wheel = null;
       } else if (route === 'POST /api/admin/set-points') {
         // correction of a mistake: the total of a player is set to a value (never below what they already invested)
         const p = S.players[b.playerId];
@@ -848,7 +888,7 @@ http.createServer(async (req, res) => {
         for (const t of S.targets) for (const pa of t.tiers) { pa.winnerId = pa.winnerName = pa.winnerSide = null; pa.unlocked = false; pa.camps = []; }
         if (b.deletePlayers) S.players = {};
         else for (const p of Object.values(S.players)) { p.alloc = {}; p.abilityUsed = false; p.inbox = []; }
-        S.log = []; S.logSeq = 0; S.fx = []; S.comments = []; S.notes = [];
+        S.log = []; S.logSeq = 0; S.wheel = null; S.fx = []; S.comments = []; S.notes = [];
         for (const t of S.targets) if (t.kind === 'gauge') t.adjust = 0; // score corrections of the admin go too
         logEvt(b.deletePlayers ? 'RESET complet (joueurs supprimés)' : 'RESET : investissements et gagnants effacés', 'public');
       } else if (route === 'POST /api/admin/delete-player') {

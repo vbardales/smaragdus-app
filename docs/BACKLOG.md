@@ -80,7 +80,8 @@ Last update: 2026-11-28.
 - [x] Vocabulary (owner): every cell of the rewards table is a "dotation" (what the camp gains at the tier); a "lot" is a physical item for one player of the winning camp, drawn on the wheel.
 - [?] Other lots than Mk6, Mk7, Razorback, Redeemer? (candidates: Repulsor, Tempest, Stormraven, Vortex grenade)
 - [?] What is the camp-wide dotation for the Mk6 and Mk7 blueprints (armour playable for the camp, blueprint handed to one player)?
-- [?] Wheel page: tantièmes = points invested by each player of the winning camp on the planet; admin launches, server draws once, live display for everyone; is the lot text public at the draw?
+- [x] Wheel of lots built: participants = everyone who invested on the planet (either camp), weight = points invested, half weight for the camp that did not win the tier (constant `LOSER_WEIGHT`); admin button "🎡 Lots" lists the lots, launches the wheel (server draws once, same result every time), shows it again, unlocks a lot to redraw; every signed-in screen sees the spin live; result = fluff name in big, real name in small, never what the lot is; the draw is no longer automatic. Tested.
+- [?] Is half weight the right discount for the losing camp? (0.5 today)
 - [?] Rate of the destroy power: 1 for 1, or double capped at 50 destroyed (25 spent).
 
 ## Tier content update (owner's new table and research texts)

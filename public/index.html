@@ -183,6 +183,12 @@ aside{display:flex;flex-direction:column}
 body:not(.isadmin) #me{order:-1;margin-top:0!important}body:not(.isadmin) #side{margin-top:12px}
 dialog.planetdlg{width:min(560px,94vw);max-height:88vh;overflow-x:hidden;overflow-y:auto;position:relative}
 .planetdlg>*:not(.pbg){position:relative;z-index:1}
+dialog.wheeldlg{width:min(720px,96vw);text-align:center}
+dialog.wheeldlg canvas{display:block;margin:6px auto;width:min(52vh,500px);height:auto;max-width:100%;filter:drop-shadow(0 0 14px rgba(224,159,62,.35))}
+.wheel-result{min-height:92px;margin:6px 0}.wheel-result .big{font:700 clamp(18px,3.4vw,28px) var(--display);color:var(--gold);text-shadow:0 0 14px rgba(224,159,62,.5)}.wheel-result .small{font-size:12px;opacity:.7}
+.wheel-result.pop .big{animation:popin .6s ease-out}@keyframes popin{from{transform:scale(.5);opacity:0}to{transform:scale(1);opacity:1}}
+.lotrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;text-align:left;padding:6px 8px;border-top:1px solid var(--line)}.lotrow.off{opacity:.45}
+@media(prefers-reduced-motion:reduce){.wheel-result.pop .big{animation:none}}
 dialog.planetdlg.wide{width:min(920px,96vw)}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}.cols h3{margin-top:0}
 @media(max-width:700px){.cols{grid-template-columns:1fr}}
@@ -508,6 +514,7 @@ async function refresh() {
   }
   localStorage.setItem('smg-token', token);
   try { announce(state); } catch (e) { reportBug(e); }
+  try { checkWheel(state); } catch (e) { reportBug(e); }
   $('#login').classList.add('hide'); $('#app').classList.remove('hide');
   try { render(); } catch (e) { reportBug(e); }
 }
@@ -859,9 +866,74 @@ function strikeDialog(t, me, playerId) {
   act('POST', '/api/ability', { targetId: t.id, playerId: me ? undefined : playerId, amount });
 }
 
+// ---------- wheel of lots: everyone who helped unlock a level is on it, the admin launches it, the server has already chosen ----------
+let wheelAnim = 0, lastWheelKey = '';
+function drawWheel(canvas, entries, angle) {
+  const c = canvas.getContext('2d'), W = canvas.width, R = W / 2 - 8, cx = W / 2;
+  c.clearRect(0, 0, W, W);
+  const cols = ['#5a4320', '#7a2a1f', '#3a3f55', '#6b5a2a', '#4a2e3c', '#2f4a3c'];
+  let a0 = angle - Math.PI / 2;
+  entries.forEach((e, i) => {
+    const a1 = a0 + e.share * Math.PI * 2;
+    c.beginPath(); c.moveTo(cx, cx); c.arc(cx, cx, R, a0, a1); c.closePath();
+    c.fillStyle = cols[i % cols.length]; c.fill(); c.strokeStyle = '#e6c36a'; c.lineWidth = 1.5; c.stroke();
+    if (e.share > 0.045) { // the name along the slice, when it fits
+      c.save(); c.translate(cx, cx); c.rotate((a0 + a1) / 2); c.textAlign = 'right'; c.fillStyle = '#f4e6c4'; c.font = `${Math.max(11, Math.min(17, e.share * 140))}px Georgia`;
+      c.fillText(e.label.length > 22 ? e.label.slice(0, 21) + '…' : e.label, R - 12, 5); c.restore();
+    }
+    a0 = a1;
+  });
+  c.beginPath(); c.arc(cx, cx, 16, 0, 7); c.fillStyle = '#14110c'; c.fill(); c.strokeStyle = '#e6c36a'; c.stroke();
+  c.beginPath(); c.moveTo(cx - 13, 2); c.lineTo(cx + 13, 2); c.lineTo(cx, 30); c.closePath(); c.fillStyle = '#e0452f'; c.fill(); c.strokeStyle = '#000'; c.stroke(); // the pointer, at the top
+}
+// the final angle puts the middle of the winner's slice under the pointer
+function wheelTarget(w) {
+  let before = 0; for (let i = 0; i < w.winner; i++) before += w.entries[i].share;
+  const mid = (before + w.entries[w.winner].share / 2) * Math.PI * 2, jitter = (Math.sin(w.winner * 12.9898 + w.entries.length) * 0.5) * w.entries[w.winner].share * Math.PI * 2 * 0.6;
+  return Math.PI * 2 * 6 - mid + jitter;
+}
+function showWheel(w, replay) {
+  document.querySelector('dialog.wheelshow')?.remove(); cancelAnimationFrame(wheelAnim);
+  const canvas = h('canvas', { width: 560, height: 560 }), result = h('div', { class: 'wheel-result' });
+  const dlg = h('dialog', { class: 'wheeldlg wheelshow' }, h('h2', {}, 'Roue des lots — ', w.planetName), canvas, result, h('button', { onclick: () => dlg.close() }, 'Fermer'));
+  dlg.onclose = () => { cancelAnimationFrame(wheelAnim); dlg.remove(); };
+  document.body.append(dlg); dlg.showModal();
+  const win = w.entries[w.winner], target = wheelTarget(w), total = 7000, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const done = () => { drawWheel(canvas, w.entries, target); result.className = 'wheel-result pop'; result.replaceChildren(h('div', { class: 'big' }, '🏆 ', win.label), h('div', { class: 'small' }, win.real), h('p', { class: 'dim' }, 'Le lot sera remis par les organisateurs.')); };
+  if (reduce || !replay) return done();
+  result.replaceChildren(h('p', { class: 'dim' }, 'La roue tourne…'));
+  const t0 = performance.now() - Math.min(w.age, 6) * 1000; // a screen opened late joins the spin where it is
+  const step = (now) => { const k = Math.min(1, (now - t0) / total); drawWheel(canvas, w.entries, target * (1 - Math.pow(1 - k, 3))); if (k < 1) wheelAnim = requestAnimationFrame(step); else done(); };
+  wheelAnim = requestAnimationFrame(step);
+}
+// a wheel launched a few seconds ago opens by itself on every signed-in screen; the same one is never replayed twice
+function checkWheel(st) {
+  const w = st.wheel;
+  if (!w) return;
+  const key = String(w.id);
+  const fresh = w.age < 8;
+  if (fresh && key !== lastWheelKey && !document.querySelector('dialog.wheelshow[open]')) { lastWheelKey = key; showWheel(w, true); }
+}
+// the lots, for the admin: launch the wheel, show it again, unlock a lot
+function lotsDialog() {
+  const dlg = h('dialog', { class: 'wheeldlg' }, h('h2', {}, 'Lots à attribuer'));
+  const list = state.lots || [];
+  if (!list.length) dlg.append(h('p', { class: 'dim' }, 'Aucun lot défini.'));
+  for (const l of list) {
+    const name = `${l.planetName}, palier ${l.threshold}`;
+    dlg.append(h('div', { class: 'lotrow' + (l.unlocked ? '' : ' off') },
+      h('span', {}, h('b', {}, name), ' — ', l.prize.replace(/\s*\(.*$/, ''), h('br'), h('span', { class: 'dim' }, !l.unlocked ? 'pas encore débloqué' : l.drawn ? `tiré : ${l.winnerName}` : `${l.participants} participant${l.participants > 1 ? 's' : ''}`)),
+      h('span', {}, l.unlocked ? h('button', { onclick: async () => { dlg.close(); await act('POST', '/api/admin/lot-spin', { planetId: l.planetId, tierId: l.tierId }); } }, l.drawn ? 'Montrer la roue' : '🎡 Lancer la roue') : null, ' ',
+        l.drawn ? h('button', { title: 'Annule le tirage : le prochain lancement tirera de nouveau', onclick: () => confirm(`Déverrouiller ce lot (${name}) ? Le gagnant actuel (${l.winnerName}) est annulé et la roue pourra être relancée.`) && act('POST', '/api/admin/lot-reset', { planetId: l.planetId, tierId: l.tierId }).then(() => dlg.close()) }, 'Déverrouiller') : null)));
+  }
+  dlg.append(h('p', { style: 'margin-top:10px' }, h('button', { onclick: () => dlg.close() }, 'Fermer')));
+  dlg.onclose = () => dlg.remove();
+  document.body.append(dlg); dlg.showModal();
+}
+
 function render() {
   const s = state, isAdmin = s.role === 'admin';
-  $('#who').replaceChildren(...[roleBadge(isAdmin ? 'Maître de Campagne' : 'Joueur · ' + state.me.name), isAdmin ? h('button', { id: 'cfg-toggle', 'aria-expanded': String(configOpen), onclick: toggleConfig }, configOpen ? 'Replier la configuration ▴' : 'Configuration ▾') : null, h('button', { onclick: () => { localStorage.removeItem('smg-token'); token = ''; location.href = location.pathname; } }, 'Quitter la console')].filter(Boolean));
+  $('#who').replaceChildren(...[roleBadge(isAdmin ? 'Maître de Campagne' : 'Joueur · ' + state.me.name), isAdmin ? h('button', { onclick: lotsDialog }, '🎡 Lots') : (state.wheel ? h('button', { onclick: () => showWheel(state.wheel, false) }, '🎡 Roue') : null), isAdmin ? h('button', { id: 'cfg-toggle', 'aria-expanded': String(configOpen), onclick: toggleConfig }, configOpen ? 'Replier la configuration ▴' : 'Configuration ▾') : null, h('button', { onclick: () => { localStorage.removeItem('smg-token'); token = ''; location.href = location.pathname; } }, 'Quitter la console')].filter(Boolean));
 
   const map = $('#map'); map.querySelectorAll('.spot').forEach((e) => e.remove()); fitFleet();
   for (const t of s.targets.filter((t) => t.kind === 'planet')) {

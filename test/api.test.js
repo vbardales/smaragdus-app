@@ -418,6 +418,46 @@ test('legion power: an unknown planet is refused before anything is spent', asyn
   assert.match((await powerWith(col, 'nope', 1)).json.error, /Planète inconnue/);
 });
 
+// ---------- the wheel of lots ----------
+test('wheel: no automatic draw; both camps are on the wheel; the result never changes until the admin unlocks the lot', async () => {
+  const [lo, re] = [byFaction('loyalist')[7], byFaction('renegade')[3]];
+  const leoNeed = firstTier('leo') + 5;
+  await give(lo, leoNeed); await give(re, 10);
+  await invest(re, 'leo-renegade', 10); await invest(lo, 'leo-loyalist', leoNeed);
+  const lots = (await admin('GET', '/api/state')).json.lots;
+  const lot = lots.find((x) => x.planetId === 'leo' && x.unlocked);
+  assert.ok(lot, 'the unlocked lot is listed for the admin');
+  assert.equal(lot.drawn, false, 'nothing is drawn by itself');
+  assert.ok(lot.participants >= 2, 'both camps are on the wheel');
+  assert.equal((await api(lo.code, 'POST', '/api/admin/lot-spin', { planetId: 'leo', tierId: lot.tierId })).status, 403, 'players cannot launch');
+  assert.equal((await admin('POST', '/api/admin/lot-spin', { planetId: 'leo', tierId: lot.tierId })).status, 200);
+  const first = (await admin('GET', '/api/state')).json.wheel;
+  assert.ok(first && first.entries.length >= 2);
+  const winner = first.entries[first.winner].label;
+  for (let i = 0; i < 4; i++) {
+    await admin('POST', '/api/admin/lot-spin', { planetId: 'leo', tierId: lot.tierId });
+    const w = (await admin('GET', '/api/state')).json.wheel;
+    assert.equal(w.entries[w.winner].label, winner, 'the same winner every time');
+  }
+  // what the players see: names and shares, never the points nor what the lot is
+  const seen = JSON.stringify((await api(lo.code, 'GET', '/api/state')).json.wheel);
+  assert.ok(seen.includes(winner));
+  assert.ok(!/Mk|armure|blueprint|Razorback|Redeemer/i.test(seen), 'the lot is never described');
+  assert.ok(first.entries.every((e) => typeof e.share === 'number' && e.share > 0 && e.share <= 1 && !('w' in e)), 'shares, not points');
+  assert.ok(!('wheel' in (await api('', 'GET', '/api/public')).json), 'visitors never see the wheel');
+  assert.ok(!('lots' in (await api(lo.code, 'GET', '/api/state')).json), 'the list of lots is for the admin');
+  // unlocking allows a new draw
+  assert.equal((await admin('POST', '/api/admin/lot-reset', { planetId: 'leo', tierId: lot.tierId })).status, 200);
+  assert.equal((await admin('GET', '/api/state')).json.lots.find((x) => x.tierId === lot.tierId).drawn, false);
+  assert.equal((await admin('POST', '/api/admin/lot-spin', { planetId: 'leo', tierId: lot.tierId })).status, 200);
+  assert.equal((await admin('GET', '/api/state')).json.lots.find((x) => x.tierId === lot.tierId).drawn, true);
+});
+
+test('wheel: a lock tier or a tier without lot cannot be drawn', async () => {
+  assert.match((await admin('POST', '/api/admin/lot-spin', { planetId: 'draco', tierId: 'draco-1' })).json.error, /pas de lot/);
+  assert.match((await admin('POST', '/api/admin/lot-spin', { planetId: 'nope', tierId: 'x' })).json.error, /Lot inconnu/);
+});
+
 test('the visitor history of a subject: plain sentences, no player, no figure', async () => {
   const p = byFaction('renegade')[3];
   await give(p, 5);

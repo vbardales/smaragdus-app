@@ -183,6 +183,8 @@ dialog.planetdlg{width:min(560px,94vw);max-height:88vh;overflow-x:hidden;overflo
 dialog.planetdlg.wide{width:min(920px,96vw)}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}.cols h3{margin-top:0}
 @media(max-width:700px){.cols{grid-template-columns:1fr}}
+/* text above a planet portrait: a semi-opaque veil keeps it readable; the shadow widens it without moving the layout */
+#pzoom>:is(p,blockquote,h2,h3,.hist,.thinking,.row),.planetdlg>:is(p,blockquote,h2,h3,ul,.row),.reader>:is(p,blockquote,h2,h3,ul){background:rgba(6,5,3,.62);box-shadow:0 0 0 3px rgba(6,5,3,.62);border-radius:3px}
 .pbg{position:absolute;right:-110px;top:50%;margin-top:-150px;width:300px;height:300px;border-radius:50%;background:center/cover no-repeat;opacity:.85;pointer-events:none;-webkit-mask:radial-gradient(circle closest-side,#000 84%,transparent 100%);mask:radial-gradient(circle closest-side,#000 84%,transparent 100%)}
 #pzoom>*:not(.pbg){position:relative;z-index:1}
 .tools{margin:8px 0}.tools input[type=search]{flex:1;min-width:200px}
@@ -211,7 +213,7 @@ dialog textarea{height:260px;font:13px Georgia,serif;margin:6px 0}
 @media(min-width:1200px){.ptsbadge{display:inline-block}} /* wide page: the points also lead the name */#players input[type=number]{width:64px}
 .panel{background:var(--panel);border:1px solid var(--line);padding:12px}
 #map{position:relative;aspect-ratio:1448/1086;background:#000 url(map.webp) center/cover;border:1px solid var(--line);overflow:hidden}
-.spot{position:absolute;transform:translate(-50%,-50%);width:92px;height:92px;border-radius:50%;border:2px solid transparent;background:transparent;color:var(--text);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 0 2px;font:bold 16px Georgia}
+.spot{position:absolute;translate:-50% -50%;width:92px;height:92px;border-radius:50%;border:2px solid transparent;background:transparent;color:var(--text);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 0 2px;font:bold 16px Georgia}
 #spec-wrap{text-align:center;margin:-16px 0 40px}#login.hide + #spec-wrap{display:none}
 body.spectator aside,body.spectator #players,body.spectator #journal{display:none}
 body.spectator main{grid-template-columns:1fr}
@@ -522,7 +524,7 @@ async function refreshSpectator() {
   document.body.classList.add('spectator'); document.body.classList.remove('isadmin');
   $('#who').replaceChildren(roleBadge('Observateur'), h('button', { onclick: leaveSpectator }, 'Quitter la console'));
   applyLabels();
-  const map = $('#map'); map.querySelectorAll('.spot').forEach((e) => e.remove());
+  const map = $('#map'); map.querySelectorAll('.spot').forEach((e) => e.remove()); fitFleet();
   for (const p of pub.planets) { // no figure: the name and the balance bar only
     map.append(h('div', { class: 'spot spec' + lblClass(p.lbl), style: `left:${p.x}%;top:${p.y}%`, title: p.name, onclick: () => openSpecPlanet(p) },
       h('span', {}, p.name),
@@ -807,7 +809,7 @@ function render() {
   const s = state, isAdmin = s.role === 'admin';
   $('#who').replaceChildren(...[roleBadge(isAdmin ? 'Maître de Campagne' : 'Joueur · ' + state.me.name), isAdmin ? h('button', { id: 'cfg-toggle', 'aria-expanded': String(configOpen), onclick: toggleConfig }, configOpen ? 'Replier la configuration ▴' : 'Configuration ▾') : null, h('button', { onclick: () => { localStorage.removeItem('smg-token'); token = ''; location.href = location.pathname; } }, 'Quitter la console')].filter(Boolean));
 
-  const map = $('#map'); map.querySelectorAll('.spot').forEach((e) => e.remove());
+  const map = $('#map'); map.querySelectorAll('.spot').forEach((e) => e.remove()); fitFleet();
   for (const t of s.targets.filter((t) => t.kind === 'planet')) {
     const l = gaugeOf(t, 'loyalist')?.total ?? 0, r = gaugeOf(t, 'renegade')?.total ?? 0;
     map.append(h('button', { class: 'spot' + (selected === t.id ? ' sel' : '') + lblClass(t.lbl), style: `left:${t.x}%;top:${t.y}%`, title: t.name, onclick: () => openPlanet(t.id) },

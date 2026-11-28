@@ -20,7 +20,8 @@ Last update: 2026-11-28.
 - [ ] Check keyboard focus order and `aria-busy` on the ask button, contrast of the busy state.
 - [ ] Mobile pass on the whole observer page (strip of worlds, subjects panel, chronicles).
 - [x] Planet zones no longer jump on click (`button:active` transform overrode the centring translate).
-- [?] Planet zones slightly offset at rest: owner to confirm after the fix (which planets, which screen).
+- [x] Planet zones offset at rest: fixed (`scale` property shrank the centring translate; label scale was also measured while hidden). Zones now sit exactly on the seed coordinates.
+- [x] Semi-opaque veil behind the texts over the planet portrait (card, dialog, reader).
 
 ## Art and animations
 

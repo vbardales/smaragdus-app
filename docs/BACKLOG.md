@@ -23,6 +23,23 @@ Last update: 2026-11-28.
 - [x] Planet zones offset at rest: fixed (`scale` property shrank the centring translate; label scale was also measured while hidden). Zones now sit exactly on the seed coordinates.
 - [x] Semi-opaque veil behind the texts over the planet portrait (card, dialog, reader).
 
+## Admin journal and chroniclers
+
+- [x] Register entries carry a number (#n, stable, newest first); old entries are numbered from the oldest at startup.
+- [x] "Derniers commentaires des chroniqueurs": each comment shows its subject (planet, camp, legion or Général) and the register number it was generated after (#n).
+- [x] Investments by the same player, same planet, same camp within a minute are grouped in one entry ("+6 (×3)"), number unchanged.
+
+## Special powers (tests)
+
+- [x] Wipe power refused to a legion without it; once per player; victims keep their available points; victim is told; public log line; bomb shown on the visitor map; visitor never learns who was hit (World Eaters).
+- [x] Collegia Titanica hits the camp opposed to the player.
+- [x] Unknown planet refused.
+- [x] Legion bonus +25 % only on the legion's planet (Dark Angels on Leo).
+- [ ] Alpha Legion: "pick the camp at each investment" works, but "steal the loyalists' bonus when a threshold is reached" (xlsx) is not implemented. Rule to confirm.
+- [ ] Space Wolves wipe (Traîtres): no player in the roster, not tested end to end.
+- [ ] Admin firing a power on behalf of a player, and the power button on the player page (UI): to test by hand on the live site.
+- [ ] Collegia Titanica wording in the xlsx changed ("détruire des points" without "adverses/négatifs"): confirm the rule.
+
 ## Art and animations
 
 - [x] Faction symbol slot: `public/img/armies/<slug>.webp` (legion buttons, legion card, player card). Prompts: `docs/PROMPTS-ASSETS.md` section 6.

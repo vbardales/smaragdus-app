@@ -109,7 +109,7 @@ function save() {
   }, 100);
 }
 // scope: 'public' = every player, 'camp:<side>' = that camp's players (and the players without a fixed camp), a player id = that player (and admin), undefined = admin only
-const logEvt = (text, scope) => { S.log.unshift({ t: Date.now(), text, scope }); S.log.length = Math.min(S.log.length, 200); };
+const logEvt = (text, scope) => { S.log.unshift({ n: S.logSeq = (S.logSeq || 0) + 1, t: Date.now(), text, scope }); S.log.length = Math.min(S.log.length, 200); };
 
 // ---------- logic ----------
 // Players invest on a planet's loyalist or renegade gauge (their camp). Neutral players and the Alpha Legion pick the camp
@@ -145,7 +145,11 @@ function allocate(p, target, amount) {
   if (amount > avail) throw new Error(`Réserve insuffisante (${avail} point${avail > 1 ? 's' : ''} disponible${avail > 1 ? 's' : ''})`);
   if (!allowedGauges(p).includes(target.side)) throw new Error('Allégeance incompatible : ce camp vous est fermé');
   p.alloc[target.id] = (p.alloc[target.id] || 0) + amount;
-  logEvt(`${p.name} → ${target.name} : +${amount}`, p.id);
+  // the same player, planet and camp within a minute: one entry whose total grows (the register number stays)
+  const head = `${p.name} → ${target.name} : +`, prev = S.log.find((l) => l.scope === p.id && l.text.startsWith(head) && Date.now() - l.t < 60_000);
+  const m = prev && /^\+(\d+)(?: \(×(\d+)\))?$/.exec(prev.text.slice(head.length - 1));
+  if (m) { prev.text = `${head}${Number(m[1]) + amount} (×${Number(m[2] || 1) + 1})`; prev.t = Date.now(); }
+  else logEvt(`${head}${amount}`, p.id);
   settle(planetOfGauge(target));
 }
 
@@ -258,7 +262,7 @@ function view(role, me) {
       : null)),
   }));
   const campLog = (l) => me && l.scope?.startsWith('camp:') && (!fixedSide(me) || fixedSide(me) === l.scope.slice(5)); // a camp's own news
-  const log = S.log.filter((l) => isAdmin || l.scope === 'public' || (me && l.scope === me.id) || campLog(l)).slice(0, isAdmin ? 200 : 40).map(({ t, text, scope }) => (isAdmin ? { t, text, scope } : { t, text })); // the admin also gets the kind of each line, to filter the log
+  const log = S.log.filter((l) => isAdmin || l.scope === 'public' || (me && l.scope === me.id) || campLog(l)).slice(0, isAdmin ? 200 : 40).map(({ n, t, text, scope }) => (isAdmin ? { n, t, text, scope } : { n, t, text })); // the admin also gets the kind of each line, to filter the log
   const out = { role, targets, log, factions: S.factions.map(({ id, name, gauge }) => ({ id, name, gauge })) };
   if (me) {
     out.me = { id: me.id, name: me.name, fluffName: me.fluffName || null, factionId: me.factionId, points: me.points - spent(me), gauges: allowedGauges(me), army: me.army || null, wipe: !me.abilityUsed ? wipeSide(me) : null };
@@ -280,7 +284,7 @@ function view(role, me) {
     out.mailInfo = mailEnabled ? { user: MAIL.user, from: MAIL.from, host: MAIL.host, port: MAIL.port, passLength: MAIL.pass.length } : null; // to spot a wrong paste, never the password itself
     out.commentary = { provider: provider(), last: lastStatus };
     out.notes = S.notes || [];
-    out.comments = (S.comments || []).slice(-12).map(({ t, camp, author, text, planetId }) => ({ t, camp, author, text, planetId }));
+    out.comments = (S.comments || []).slice(-12).map(({ t, camp, author, text, planetId, subject, at }) => ({ t, camp, author, text, planetId, at, subject, label: subjectFor(subject)?.label || null }));
     out.players = Object.values(S.players).map((p) => ({ ...p, inbox: p.inbox.length, left: p.points - spent(p) }));
     out.config = { factions: S.factions, armies: S.armies, targets: S.targets.map(({ id, kind, name, specialty, nature, fx, multiplier, x, y, lbl, planetId, side, tiers }) => ({ id, kind, name, specialty, nature, fx, multiplier, x, y, lbl, planetId, side, tiers: tiers.map((pa) => ({ id: pa.id, threshold: pa.threshold, label: pa.label, title: pa.title, docs: docsOf(pa), teaser: pa.teaser, shared: pa.shared })) })) };
   }
@@ -469,7 +473,7 @@ function stimulate(kind, { planet = null, side = null, force = false, focus = ''
     try {
       const { source, error, ...c } = await comment(args);
       lastStatus = { at: Date.now(), source, error };
-      (S.comments ??= []).push({ ...c, t: Date.now(), subject: subject || (c.planetId ? 'planet:' + c.planetId : '') }); S.comments.splice(0, Math.max(0, S.comments.length - 30));
+      (S.comments ??= []).push({ ...c, t: Date.now(), at: S.logSeq || 0, subject: subject || (c.planetId ? 'planet:' + c.planetId : '') }); S.comments.splice(0, Math.max(0, S.comments.length - 30));
       save(); broadcast();
     } catch (e) { console.error('Commentary failed:', e.message); } finally { commenting = false; }
   });
@@ -674,6 +678,8 @@ async function body(req) {
 }
 
 S.comments ??= []; S.fx ??= []; S.notes ??= [];
+// register numbers (#n): entries saved before they existed are numbered from the oldest
+if (S.log.some((l) => !l.n)) { let n = 0; for (const l of S.log.slice().reverse()) l.n = ++n; S.logSeq = n; } else S.logSeq ??= Math.max(0, ...S.log.map((l) => l.n));
 for (const t of S.targets) if (t.kind === 'gauge') t.name = t.name.replace(/Traître$/, 'Renégat'); // names saved before the rename
 for (const f of S.factions) if (f.name === 'Traître') f.name = 'Renégat';
 for (const t of S.targets) if (t.kind === 'planet') settle(t); // delivers reports missing after a migration
@@ -830,7 +836,7 @@ http.createServer(async (req, res) => {
         for (const t of S.targets) for (const pa of t.tiers) { pa.winnerId = pa.winnerName = pa.winnerSide = null; pa.unlocked = false; pa.camps = []; }
         if (b.deletePlayers) S.players = {};
         else for (const p of Object.values(S.players)) { p.alloc = {}; p.abilityUsed = false; p.inbox = []; }
-        S.log = []; S.fx = []; S.comments = []; S.notes = [];
+        S.log = []; S.logSeq = 0; S.fx = []; S.comments = []; S.notes = [];
         for (const t of S.targets) if (t.kind === 'gauge') t.adjust = 0; // score corrections of the admin go too
         logEvt(b.deletePlayers ? 'RESET complet (joueurs supprimés)' : 'RESET : investissements et gagnants effacés', 'public');
       } else if (route === 'POST /api/admin/delete-player') {

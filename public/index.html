@@ -802,7 +802,7 @@ function fillLog() {
   const kind = (l) => (l.scope === undefined || l.scope === null ? 'admin' : l.scope === 'public' ? 'public' : String(l.scope).startsWith('camp:') ? 'camp' : 'player');
   const q = logQuery.trim().toLowerCase();
   const list = !isAdmin ? state.log : state.log.filter((l) => (!logScope || kind(l) === logScope) && (!q || (l.text + ' ' + (names[l.scope] || '')).toLowerCase().includes(q)));
-  $('#log').replaceChildren(...list.map((l) => h('div', {}, h('span', { class: 'dim' }, new Date(l.t).toLocaleTimeString() + ' '), isAdmin && names[l.scope] && !l.text.includes(names[l.scope]) ? h('b', {}, names[l.scope] + ' — ') : null, l.text)), ...(isAdmin && !list.length ? [h('p', { class: 'dim' }, 'Aucune entrée.')] : []));
+  $('#log').replaceChildren(...list.map((l) => h('div', {}, h('span', { class: 'dim' }, (l.n ? `#${l.n} · ` : '') + new Date(l.t).toLocaleTimeString() + ' '), isAdmin && names[l.scope] && !l.text.includes(names[l.scope]) ? h('b', {}, names[l.scope] + ' — ') : null, l.text)), ...(isAdmin && !list.length ? [h('p', { class: 'dim' }, 'Aucune entrée.')] : []));
 }
 
 function render() {
@@ -1562,7 +1562,7 @@ function fillChron(force) {
     if (!(state.notes || []).length) chronUi.noteList.append(h('p', { class: 'dim' }, 'Aucune note pour le moment.'));
   }
   chronUi.comList.replaceChildren(...((state.comments || []).slice().reverse().map((c) => h('div', { class: 'note' },
-    h('div', {}, ico(c.camp === 'loyalist' ? 'loyalist' : 'renegade', true), ' ', h('span', { class: 'dim' }, when(c.t) + ' '), c.planetId ? h('b', {}, (state.targets.find((t) => t.id === c.planetId)?.name || '') + ' : ') : null, c.text),
+    h('div', {}, ico(c.camp === 'loyalist' ? 'loyalist' : 'renegade', true), ' ', h('span', { class: 'dim', title: 'Généré après l’entrée du registre ' + (c.at ? '#' + c.at : '(aucune)') }, (c.at ? `#${c.at} · ` : '') + when(c.t) + ' '), h('b', {}, (c.label || (c.planetId && state.targets.find((t) => t.id === c.planetId)?.name) || 'Général') + ' : '), c.text),
     h('button', { title: 'Supprimer ce commentaire de la carte', onclick: () => act('POST', '/api/admin/comment-delete', { t: c.t }) }, '✕')))));
   if (!(state.comments || []).length) chronUi.comList.append(h('p', { class: 'dim' }, 'Aucun commentaire pour le moment.'));
 }

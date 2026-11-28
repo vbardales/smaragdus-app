@@ -321,6 +321,74 @@ test('notes can be edited, and a comment of the scribes can be deleted', async (
   assert.equal((await admin('POST', '/api/admin/comment-delete', { t: 1 })).status, 200);
 });
 
+test('register entries are numbered (#n), newest first and unique', async () => {
+  const log = (await admin('GET', '/api/state')).json.log;
+  assert.ok(log.length > 1 && log.every((l) => Number.isInteger(l.n)));
+  for (let i = 1; i < log.length; i++) assert.ok(log[i - 1].n > log[i].n, 'numbers decrease down the list');
+});
+
+test('investments by one player on one gauge within a minute are one register entry', async () => {
+  const p = byFaction('loyalist')[6];
+  await give(p, 6);
+  for (let i = 0; i < 3; i++) await invest(p, 'cancer-loyalist', 1 + i);
+  const log = (await admin('GET', '/api/state')).json.log.filter((l) => l.text.startsWith(`${p.name} → Cancer · Loyaliste : +`));
+  assert.equal(log.length, 1, 'a single entry');
+  assert.match(log[0].text, /: \+6 \(×3\)$/);
+});
+
+// ---------- legion powers ----------
+const power = (p, planetId) => api(p.code, 'POST', '/api/ability', { targetId: planetId });
+test('legion power: refused to a legion without it', async () => {
+  const p = roster.find((q) => q.army === 'Ultramarines');
+  assert.match((await power(p, 'draco')).json.error, /pas ce pouvoir/);
+});
+
+test('legion power (World Eaters): wipes the loyalist points of the others on a planet, once, victims keep their quota', async () => {
+  const we = roster.find((q) => q.army === 'World Eaters');
+  const [v1, v2] = [byFaction('loyalist')[3], byFaction('loyalist')[4]], re = byFaction('renegade')[2];
+  await give(v1, 10); await give(v2, 6); await give(re, 4);
+  await invest(v1, 'draco-loyalist', 4); await invest(v2, 'draco-loyalist', 6); await invest(re, 'draco-renegade', 4);
+  const avail = async (p) => (await api(p.code, 'GET', '/api/state')).json.me.points;
+  const a1 = await avail(v1), a2 = await avail(v2);
+  const me = (await api(we.code, 'GET', '/api/state')).json.me;
+  assert.equal(me.wipe, 'loyalist', 'the player sees the camp he can hit');
+  const r = await power(we, 'draco');
+  assert.equal(r.json.ok, true, JSON.stringify(r.json));
+  const logAdmin = (await admin('GET', '/api/state')).json.log;
+  assert.ok(logAdmin.some((l) => /détruit les points des Loyalistes sur Draco : 10 points détruits/.test(l.text)), 'public log line');
+  assert.equal(await avail(v1), a1, 'victims keep their available points');
+  assert.equal(await avail(v2), a2);
+  assert.ok((await api(v1.code, 'GET', '/api/state')).json.log.some((l) => /Tes 4 points sur Draco ont été détruits/.test(l.text)), 'the victim is told');
+  assert.match((await power(we, 'draco')).json.error, /déjà utilisé/);
+  assert.equal((await api(we.code, 'GET', '/api/state')).json.me.wipe, null, 'no more power to show');
+  const pub = (await api('', 'GET', '/api/public')).json;
+  assert.ok((pub.fx || []).length > 0, 'a bomb is shown on the visitor map');
+  assert.ok(!JSON.stringify(pub).includes(v1.name), 'the visitor never learns who was hit');
+});
+
+test('legion power (Collegia Titanica): hits the camp opposed to the player', async () => {
+  const col = roster.find((q) => q.army === 'Collegia Titanica'), v = byFaction('loyalist')[5];
+  await give(v, 3); await invest(v, 'phoenix-loyalist', 3);
+  assert.equal((await api(col.code, 'GET', '/api/state')).json.me.wipe, 'loyalist');
+  assert.equal((await power(col, 'phoenix')).json.ok, true);
+  assert.ok((await api(v.code, 'GET', '/api/state')).json.log.some((l) => /Tes 3 points sur Phoenix ont été détruits/.test(l.text)));
+});
+
+test('legion bonus: +25 % on the planet of the legion, nothing elsewhere', async () => {
+  const da = roster.find((q) => q.army === 'Dark Angels' && q.factionId === 'loyalist');
+  const total = async (id) => (await admin('GET', '/api/state')).json.targets.find((x) => x.id === id).total;
+  await give(da, 16);
+  const [l0, g0] = [await total('leo-loyalist'), await total('grus-loyalist')];
+  await invest(da, 'leo-loyalist', 8); await invest(da, 'grus-loyalist', 8);
+  assert.equal(await total('leo-loyalist') - l0, 10, '8 points on Leo count 10');
+  assert.equal(await total('grus-loyalist') - g0, 8, 'no bonus on Grus');
+});
+
+test('legion power: an unknown planet is refused before anything is spent', async () => {
+  const col = roster.find((q) => q.army === 'Collegia Titanica');
+  assert.match((await power(col, 'nope')).json.error, /Planète inconnue/);
+});
+
 test('the visitor history of a subject: plain sentences, no player, no figure', async () => {
   const p = byFaction('renegade')[3];
   await give(p, 5);

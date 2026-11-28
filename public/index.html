@@ -336,6 +336,7 @@ input::-ms-reveal,input::-ms-clear{display:none}
 dialog.reader{width:min(720px,94vw);max-height:88vh;overflow-x:hidden;overflow-y:auto;position:relative}
 .reader>*:not(.pbg){position:relative;z-index:1}
 .reader .pbg{opacity:.45}
+.mytiers{margin-top:10px}.mytiers h3{margin:0 0 4px}.mytier{display:flex;align-items:center;gap:8px;width:100%;text-align:left;margin:2px 0;padding:4px 8px}.mytier .mtflags{margin-left:auto;display:flex;gap:2px}.mytier .mtflags .ico{width:14px;height:14px}.mytier .mtflags .unit{width:16px;height:16px}
 .pflags{position:absolute;left:46%;top:80%;display:flex;gap:4px;align-items:flex-end}.pflags .ico{width:18px;height:18px;filter:drop-shadow(0 0 2px #000)}.pflags .unit{width:22px;height:22px;object-fit:contain;filter:drop-shadow(0 0 2px #000)}
 .reader .head{border-bottom:1px solid var(--rule);padding-bottom:8px;margin-bottom:10px}.reader .meta{font-size:13px;color:var(--dim)}.reader h2{margin:6px 0 2px}
 .reader .fluff{white-space:pre-wrap;margin:10px 0;padding-left:10px;border-left:2px solid var(--line);font-size:14.5px;line-height:1.55}
@@ -1129,6 +1130,17 @@ async function copyLink(link, btn) {
 }
 
 // ---------- player card (side column, under the planet panel) ----------
+// the tiers unlocked so far, world by world (what the player's camp won, and the first contact), on the player's sheet; a click opens the world
+function unlockedTiers() {
+  const rows = state.targets.filter((t) => t.kind === 'planet').map((t) => {
+    const won = t.tiers.filter((x) => x.unlocked && x.winnerSide), contact = t.tiers.some((x) => x.unlocked && !x.winnerSide);
+    return won.length || contact ? { t, won, contact } : null;
+  }).filter(Boolean);
+  if (!rows.length) return null;
+  return h('div', { class: 'mytiers' }, h('h3', {}, 'Paliers déverrouillés'), ...rows.map(({ t, won, contact }) => h('button', { type: 'button', class: 'mytier', onclick: () => openPlanet(t.id) },
+    h('b', {}, t.name), ' ', h('span', { class: 'dim' }, [contact ? 'premier contact' : null, won.length ? plural(won.length, 'palier') : null].filter(Boolean).join(' · ')),
+    h('span', { class: 'mtflags' }, ...flagNodes({ loyalist: won.filter((x) => x.winnerSide === 'loyalist').length, renegade: won.filter((x) => x.winnerSide === 'renegade').length }, null)))));
+}
 function renderMe() {
   const box = $('#me'), m = state.me;
   if (!m) return box.classList.add('hide');
@@ -1140,7 +1152,8 @@ function renderMe() {
   const d = h('details', { class: 'ed' }, h('summary', { class: 'hero' }, h('span', { class: 'emblem' }, ...(m.gauges || []).map((g) => h('span', { class: g === 'loyalist' ? 'ly' : 'rn' }, ico(g === 'loyalist' ? 'loyalist' : 'renegade', true)))), h('div', { class: 'names' }, ...title), h('span', { class: 'pts' + (m.points > 0 ? ' some' : ''), title: 'Points à allouer' }, h('b', {}, m.points), ' pt' + (m.points > 1 ? 's' : ''))), ...[
     [m.army, f].filter(Boolean).length ? h('p', {}, m.army ? armyIcon(m.army) : null, [m.army, f].filter(Boolean).join(' - ')) : null,
     h('p', { style: m.points > 0 ? 'font-size:1.5em' : '' }, h('b', {}, `${m.points} point${m.points > 1 ? 's' : ''}`), ' à allouer'),
-    m.wipe ? h('p', { class: 'dim' }, 'Pouvoir de légion, permanent : pour 2 points investis sur un monde, 1 point des ', campName(m.wipe), ' y est détruit, au hasard, sans que vous ayez rien à faire.') : null].filter(Boolean));
+    m.wipe ? h('p', { class: 'dim' }, 'Pouvoir de légion, permanent : pour 2 points investis sur un monde, 1 point des ', campName(m.wipe), ' y est détruit, au hasard, sans que vous ayez rien à faire.') : null,
+    unlockedTiers()].filter(Boolean));
   try { d.open = localStorage.getItem('smg-me-open') !== '0'; } catch { d.open = true; }
   d.ontoggle = () => { try { localStorage.setItem('smg-me-open', d.open ? '1' : '0'); } catch {} };
   box.replaceChildren(d);

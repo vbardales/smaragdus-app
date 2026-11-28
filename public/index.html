@@ -165,7 +165,9 @@ body:not(.spectator) #front{display:none!important} /* the big slider is for the
 .flags{position:absolute;transform:translate(-50%,-100%);display:flex;gap:1px;font-size:11px;line-height:1;text-shadow:0 0 3px #000}
 #sun{position:absolute;left:38%;top:49%;width:9%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:none;border:0;padding:0;cursor:default;pointer-events:auto}
 .orbit i.sp{background:none;clip-path:none;top:0;width:calc(15px*var(--u,1));height:calc(15px*var(--u,1));margin:calc(-7.5px*var(--u,1)) 0 0 calc(-7.5px*var(--u,1))}
-.orbit i.sp img{width:100%;height:100%;object-fit:contain;transform:rotate(90deg);filter:drop-shadow(0 0 3px #000)}.orbit.rev i.sp img{transform:rotate(-90deg)}
+.tint{position:relative;display:inline-flex}.tint img{width:100%;height:100%;object-fit:contain;display:block}
+.tint::after{content:"";position:absolute;inset:0;background:var(--c);mix-blend-mode:color;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;pointer-events:none}
+.orbit i.sp>*{width:100%;height:100%;object-fit:contain;transform:rotate(90deg);filter:drop-shadow(0 0 3px #000)}.orbit.rev i.sp>*{transform:rotate(-90deg)}
 .flags .unit{width:calc(13px*var(--u,1));height:calc(13px*var(--u,1));object-fit:contain;filter:drop-shadow(0 0 2px #000)}
 /* a drop pod falls from orbit onto the planet, flashes, then waits for the next drop */
 /* a drop pod leaves an orbiting ship and falls on the planet (script-driven, see launchPod) */
@@ -675,7 +677,7 @@ function fillSpecPlanet() {
   const p = specPlanets.find((x) => x.id === specPlanetId);
   if (!p) return box.classList.add('hide');
   box.classList.remove('hide');
-  box.replaceChildren(planetBg(p.id, p.flags), h('div', { class: 'row', style: 'justify-content:space-between' }, h('h2', { style: 'margin:0' }, p.name), close),
+  box.replaceChildren(planetBg(p.id, p.flags, p.fleets), h('div', { class: 'row', style: 'justify-content:space-between' }, h('h2', { style: 'margin:0' }, p.name), close),
     h('p', {}, h('b', {}, 'Nature du monde : '), p.nature || 'inconnue'),
     ...(p.excerpts.length ? p.excerpts.map((x) => h('blockquote', {}, h('b', {}, x.label + ' — '), x.text)) : [h('p', { class: 'dim' }, 'Aucun secret de ce monde n’a encore été percé.')]),
     h('h3', { style: 'margin:10px 0 4px' }, 'Avis des chroniqueurs'), ...opinionNodes(p.opinions, 'planet:' + p.id), ...askButton('planet:' + p.id), ...historyNodes(p.history));
@@ -722,7 +724,12 @@ fitFleet(); window.addEventListener('resize', fitFleet);
 let fleetSig = '', lastFleet = null;
 // 30K sprites: /img/units/<kind>-<ly|rn>[-n].webp, probed once; a kind without a file keeps the plain shape
 const UNITS = new Set();
-const unitImg = (n, cls = 'unit') => UNITS.has(n) ? h('img', { class: cls, src: `/img/units/${n}.webp`, alt: '' }) : null;
+// with a colour (a legion's livery) the sprite is recoloured: a veil of that colour, blended by "color" inside the sprite's own outline
+const unitImg = (n, cls = 'unit', colour = null) => {
+  if (!UNITS.has(n)) return null;
+  const img = h('img', { class: cls, src: `/img/units/${n}.webp`, alt: '' });
+  return colour ? h('span', { class: 'tint', style: `--c:${colour};--m:url(/img/units/${n}.webp)` }, img) : img;
+};
 const TIER_UNITS = ['banner', 'tank', 'flyer', 'titan', 'titan', 'titan']; // the unit planted for the 1st, 2nd... tier won by a camp
 Promise.all(['ship-1', 'ship-2', 'ship-3', 'pod', ...new Set(TIER_UNITS)].flatMap((k) => ['ly', 'rn'].map((c) => k.startsWith('ship') ? `${k.replace('-', '-' + c + '-')}` : `${k}-${c}`)).map((n) => new Promise((ok) => { const im = new Image(); im.onload = () => { UNITS.add(n); ok(); }; im.onerror = ok; im.src = `/img/units/${n}.webp`; }))).then(() => { fleetSig = ''; if (lastFleet) drawFleet(lastFleet); });
 // tiny ships orbit the planets (more of them as a camp's points grow), flags mark the tiers won, and ships cross the map for the players who still hold points
@@ -749,12 +756,12 @@ function drawFleet(f) {
           nodes.push(h('div', { class: 'roam patrol ' + campCls, style: `color:${col};--x0:${p.x}%;--y0:${p.y}%;--x1:${q.x}%;--y1:${q.y}%;--t:${80 + R() * 90}s;animation-delay:-${(R() * 150).toFixed(1)}s` }));
           continue;
         }
-        const ship = unitImg(`ship-${side === 'loyalist' ? 'ly' : 'rn'}-${1 + Math.floor(R() * 3)}`, ''), dur = 50 + R() * 90, rev = R() < 0.5;
-        nodes.push(h('div', { class: 'orbit-w', 'data-p': p.id, 'data-s': side, style: `left:${p.x}%;top:${p.y}%;--tilt:${(R() * 180).toFixed(0)}deg;--e:${(0.45 + R() * 0.55).toFixed(2)}` },
+        const ship = unitImg(`ship-${side === 'loyalist' ? 'ly' : 'rn'}-${1 + Math.floor(R() * 3)}`, '', col), dur = 50 + R() * 90, rev = R() < 0.5;
+        nodes.push(h('div', { class: 'orbit-w', 'data-p': p.id, 'data-s': side, 'data-c': col, style: `left:${p.x}%;top:${p.y}%;--tilt:${(R() * 180).toFixed(0)}deg;--e:${(0.45 + R() * 0.55).toFixed(2)}` },
           h('div', { class: 'orbit ' + campCls + (rev ? ' rev' : ''), style: `color:${col};--t:${dur.toFixed(0)}s;--r:${(32 + R() * 38 + i * 2).toFixed(0)}px;animation-delay:-${(R() * dur).toFixed(1)}s;animation-direction:${rev ? 'reverse' : 'normal'}` }, ship ? h('i', { class: 'sp' }, ship) : h('i'))));
       }
     }
-    const flags = flagNodes(p.flags);
+    const flags = flagNodes(p.flags, p.fleets);
     // smoke over the fighting: one more cloud for each tier won on the planet
     for (let i = 0; i < Math.min(4, p.flags.loyalist + p.flags.renegade); i++) nodes.push(h('div', { class: 'smoke', style: `left:calc(${p.x}% + ${(i % 2 ? 16 : -34) + i * 4}px);top:calc(${p.y}% + ${-6 + i * 7}px);--d:${8 + i * 2}s` }));
     if (flags.length) nodes.push(h('div', { class: 'flags', style: `left:${p.x}%;top:calc(${p.y}% + 2px)` }, ...flags));
@@ -785,7 +792,7 @@ function launchPod() {
   const x0 = (sr.left + sr.width / 2 - fr.left) / k, y0 = (sr.top + sr.height / 2 - fr.top) / k;
   const x1 = fleetEl.offsetWidth * planet.x / 100, y1 = fleetEl.offsetHeight * planet.y / 100;
   const cls = w.dataset.s === 'loyalist' ? 'fleet-ly' : 'fleet-rn', tag = w.dataset.s === 'loyalist' ? 'ly' : 'rn';
-  const pod = h('div', { class: 'pod ' + cls, style: `left:${x0}px;top:${y0}px;transform:rotate(${(Math.atan2(y1 - y0, x1 - x0) * 180 / Math.PI - 90).toFixed(0)}deg)` }, unitImg(`pod-${tag}`, '') || h('i'));
+  const pod = h('div', { class: 'pod ' + cls, style: `left:${x0}px;top:${y0}px;transform:rotate(${(Math.atan2(y1 - y0, x1 - x0) * 180 / Math.PI - 90).toFixed(0)}deg)` }, unitImg(`pod-${tag}`, '', w.dataset.c) || h('i', { style: `color:${w.dataset.c}` }));
   const flash = h('div', { class: 'podflash ' + cls, style: `left:${x1}px;top:${y1}px` });
   fleetEl.append(pod, flash);
   const dur = 3500 + Math.random() * 2500;
@@ -961,9 +968,12 @@ const planetPics = new Set();
 // half of the planet's own picture (public/img/planets/<id>.webp, a round close-up) as a faded background on the right of a box;
 // no picture, no background
 // the markers of the tiers won (banner, tank, flyer, titan...), as on the map
-const flagNodes = (flags) => ['loyalist', 'renegade'].flatMap((side) => Array.from({ length: Math.min((flags || {})[side] || 0, 6) }, (_, k) => h('span', { class: side === 'loyalist' ? 'fleet-ly' : 'fleet-rn' }, unitImg(`${TIER_UNITS[k]}-${side === 'loyalist' ? 'ly' : 'rn'}`) || ico('flag'))));
-function planetBg(id, flags) {
-  const bg = h('div', { class: 'pbg' }, ...(flagNodes(flags).length ? [h('div', { class: 'pflags' }, ...flagNodes(flags))] : [])), src = `/img/planets/${id}.webp`;
+const flagNodes = (flags, fleets) => ['loyalist', 'renegade'].flatMap((side) => Array.from({ length: Math.min((flags || {})[side] || 0, 6) }, (_, k) => {
+  const legs = (fleets || {})[side] || [], col = ARMY_COLORS[legs[k % Math.max(1, legs.length)]] || null;
+  return h('span', { class: side === 'loyalist' ? 'fleet-ly' : 'fleet-rn', style: col ? `color:${col}` : '' }, unitImg(`${TIER_UNITS[k]}-${side === 'loyalist' ? 'ly' : 'rn'}`, 'unit', col) || ico('flag'));
+}));
+function planetBg(id, flags, fleets) {
+  const bg = h('div', { class: 'pbg' }, ...(flagNodes(flags, fleets).length ? [h('div', { class: 'pflags' }, ...flagNodes(flags, fleets))] : [])), src = `/img/planets/${id}.webp`;
   if (planetPics.has(src)) bg.style.backgroundImage = `url(${src})`; // already known: no flash on live refreshes
   else { const probe = new Image(); probe.onload = () => { planetPics.add(src); bg.style.backgroundImage = `url(${src})`; }; probe.src = src; }
   return bg;

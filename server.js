@@ -324,6 +324,8 @@ function chronicle(planets, tot) {
 }
 // What the map shows to everyone, without any score: the share of each camp, a fleet level (0..6) per camp and planet that grows with the points
 // against the highest tier of the planet, the tiers won (flags), and how many players still hold points to invest (ships on the move).
+// the legions that have points on a camp's gauge of a planet (names only, no figure): their colours tint the ships
+const fleetsOf = (t) => Object.fromEntries(['loyalist', 'renegade'].map((side) => [side, [...new Set(Object.values(S.players).filter((p) => p.army && (p.alloc[gaugeOf(t, side)?.id] || 0) > 0).map((p) => p.army))].sort()]));
 function frontOf() {
   const events = publicEvents();
   const lvl = (n, top) => (n > 0 ? Math.min(6, Math.max(1, Math.ceil((6 * n) / top))) : 0);
@@ -331,7 +333,7 @@ function frontOf() {
     const won = (side) => t.tiers.filter((pa) => pa.unlocked && pa.winnerSide === side).length;
     const l = sideTotal(t, 'loyalist'), r = sideTotal(t, 'renegade'), sum = l + r, share = sum ? l / sum : null, top = Math.max(1, ...t.tiers.map((pa) => pa.threshold));
     return { id: t.id, name: t.name, x: t.x, y: t.y, lbl: t.lbl, share, lead: share === null ? 'none' : share > 0.6 ? 'loyalist' : share < 0.4 ? 'renegade' : 'even',
-      ships: { loyalist: lvl(l, top), renegade: lvl(r, top) }, flags: { loyalist: won('loyalist'), renegade: won('renegade') }, nature: revealedNature({ tiers: t.tiers.filter((pa) => pa.shared) }, null), excerpts: excerptsOf(t), opinions: opinionsOf(t.id), history: historyFor(events, (e) => e.planet === t.name), _l: l, _r: r, _tl: won('loyalist'), _tr: won('renegade') };
+      ships: { loyalist: lvl(l, top), renegade: lvl(r, top) }, fleets: fleetsOf(t), flags: { loyalist: won('loyalist'), renegade: won('renegade') }, nature: revealedNature({ tiers: t.tiers.filter((pa) => pa.shared) }, null), excerpts: excerptsOf(t), opinions: opinionsOf(t.id), history: historyFor(events, (e) => e.planet === t.name), _l: l, _r: r, _tl: won('loyalist'), _tr: won('renegade') };
   });
   const sum = (k) => planets.reduce((n, p) => n + p[k], 0);
   const tot = { loyalist: sum('_l'), renegade: sum('_r'), tiersLoyalist: sum('_tl'), tiersRenegade: sum('_tr') };

@@ -52,7 +52,18 @@ Last update: 2026-11-28.
 - [ ] 30K version of the footer seal (prompts already given).
 - [ ] Which animations are still missing? (owner to list)
 
+## Fleet on the map (owner feedback)
+
+- [x] Ships smaller (arrow 5.5 px, sprite 15 px instead of 7 / 26 px).
+- [x] Ships in the colours of the legions present on the planet (livery table in the page; the camp colour if no legion is known). Sprites, when supplied, keep the camp colours.
+- [x] More random: each ship has its own tilted elliptical orbit, radius, speed and direction (stable between redraws); 3 ships in 10 are patrols drifting to another world and back.
+- [x] Much slower: one orbit takes 50 to 140 s (was 5 to 10 s); idle ships take 70 s and more to cross the map.
+- [x] The lonely oversized banner: flags are now planted on the planet (9 px, sprites 13 px) instead of floating 38 px above it.
+- [ ] Check the speed and size by eye on the live site, tune `--t` and sizes if needed.
+
 ## Rules and editor
+
+- [?] Finalisation of the points calculation: what exactly? (owner mentioned it; to clarify: end-of-campaign total, tie-break between camps, bonuses and wipes in the final score, ranking of players)
 
 - [ ] Per-tier points interval in the planet editor.
 - [ ] Apply the `Répartition CdH21` xlsx changes (tiers, legion bonuses, Collegia Titanica power) if they are newer than `seed-planets.json`.

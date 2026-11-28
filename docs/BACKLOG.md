@@ -74,6 +74,13 @@ Last update: 2026-11-28.
 - [x] Sprites of `public/img/units/` (10 files) and faction symbols of `public/img/armies/` (21 files) committed so they ship on deploy.
 - [x] Tier markers (banner / tank / flyer / titan) shown on the planet portrait of the cards; the veil behind the texts now hugs the text (fit-content).
 
+## Lots (prize draws, one winner each; a wheel page is planned)
+
+- [x] Known lots: Leo 45 = Blueprint armure Mk VI, Leo 105 = Blueprint armure Mk VII, Unicornis 80 = Razorback, Unicornis 330 = Land Raider Redeemer. In `seed-planets.json` (`prize`).
+- [?] Other lots? (list owner: Repulsor, Tempest, Stormraven, Vortex grenade...: camp-wide rule or lot for one player?)
+- [?] Wheel page: tantièmes = points invested by each player of the winning camp on the planet; admin launches, server draws once, live display for everyone; is the lot text public at the draw?
+- [?] Rate of the destroy power: 1 for 1, or double capped at 50 destroyed (25 spent).
+
 ## Tier content update (owner's new table and research texts)
 
 - [x] Tiers of Scorpius IV, Cancer, Unicornis and Draco rebuilt in `seed-planets.json` to the new table (ids and thresholds unchanged). Leo, Grus, Phoenix already matched. Legion bonus table checked: identical to the code.

@@ -515,6 +515,13 @@ function worldsContext(f) {
     return `- ${p.name} : ${p.nature ? `monde de type « ${p.nature} »` : 'nature encore inconnue'} ; ${hold[p.lead] || hold.none} ; ${won ? 'des étapes de recherche y ont été franchies' : 'aucune étape de recherche franchie'} ; ${here.length ? 'légions engagées : ' + here.join(', ') : 'aucune légion engagée'}${p.excerpts?.[0] ? ` ; premier rapport connu des deux camps : « ${p.excerpts[0].text} »` : ''}`;
   }).join('\n');
 }
+// edits of the notes that follow each other are one news item: the scribes speak once per 25 seconds for them, not at each keystroke of the organizer
+let noteTimer = null;
+function stimulateNote(planet) {
+  clearTimeout(noteTimer);
+  noteTimer = setTimeout(() => stimulate('note', { planet, force: true }), 25_000);
+  noteTimer.unref?.();
+}
 let commentQueue = Promise.resolve();
 function stimulate(kind, { planet = null, side = null, force = false, focus = '', subject = '' } = {}) {
   const now = Date.now();
@@ -883,13 +890,13 @@ http.createServer(async (req, res) => {
         const planet = b.planetId ? S.targets.find((t) => t.id === b.planetId && t.kind === 'planet') : null;
         if (b.planetId && !planet) throw new Error('Planète inconnue');
         n.text = text; n.planetId = planet?.id || null;
-        stimulate('note', { planet, force: true }); // an edited note makes the scribes speak again
+        stimulateNote(planet); // an edited note makes the scribes speak again (grouped)
       } else if (route === 'POST /api/admin/comment-delete') {
         S.comments = (S.comments || []).filter((c) => c.t !== Number(b.t));
       } else if (route === 'POST /api/admin/note-delete') {
         const gone = (S.notes || []).find((n) => n.id === b.id);
         S.notes = (S.notes || []).filter((n) => n.id !== b.id);
-        if (gone) stimulate('note', { planet: S.targets.find((t) => t.id === gone.planetId) || null, force: true }); // so does a removed one
+        if (gone) stimulateNote(S.targets.find((t) => t.id === gone.planetId) || null); // so does a removed one (grouped)
       } else if (route === 'POST /api/admin/mail-test') {
         const to = String(b.to || '').trim();
         if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(to)) throw new Error('Adresse invalide');

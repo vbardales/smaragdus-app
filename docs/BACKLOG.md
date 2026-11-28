@@ -1,7 +1,7 @@
 # Smaragdus backlog
 
 Tick each line once checked on the live site. `[x]` done and pushed, `[ ]` to do, `[?]` waiting for a decision.
-Last update: 2026-11-28.
+Last update: 2026-11-29.
 
 ## Decisions waiting
 
@@ -58,6 +58,15 @@ Last update: 2026-11-28.
 - [x] Ambiance sounds: dropped by the owner (not wired, the 7 `.wav` files stay untracked).
 - [ ] 30K version of the footer seal (prompts already given).
 - [ ] Which animations are still missing? (owner to list)
+
+## UX / motion pass
+
+- [ ] Establish shared motion tokens and guidelines; see `docs/UX-MOTION.md`.
+- [ ] Add short, clear transitions to map zoom, planet cards, dialogs and message reader.
+- [ ] Add satisfying action feedback: investment accepted, score changed, tier unlocked, message arrived.
+- [ ] Add a few rare narrative surprises tied to the campaign, not random page-wide effects.
+- [ ] Give placed micro-map sprites a few restrained, low-amplitude idle motions.
+- [ ] Check every new effect with reduced motion, the existing map-effects toggle, keyboard use and mobile layouts.
 
 ## Fleet on the map (owner feedback)
 
@@ -119,8 +128,8 @@ Last update: 2026-11-28.
 
 ## Scribes (LLM)
 
-- [ ] Shorten the sentences in the prompt.
-- [ ] Group rapid note edits into one comment.
+- [x] Scribe prompt: sentences of 18 words at most, no chained subordinate clauses.
+- [x] Rapid note edits and deletions are grouped: the scribes speak once, 25 seconds after the last one.
 
 ## Deploy and ops (Azure)
 

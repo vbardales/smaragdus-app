@@ -64,6 +64,14 @@ Last update: 2026-11-28.
 - [x] The lonely oversized banner: flags are now planted on the planet (9 px, sprites 13 px) instead of floating 38 px above it.
 - [ ] Check the speed and size by eye on the live site, tune `--t` and sizes if needed.
 
+## Tier content update (owner pasted a new table and the research texts)
+
+- [?] Reorganise the tiers of Scorpius IV, Cancer, Unicornis and Draco to the new table (rewards moved: Grenade Vortex to Scorpius 40, Land Speeder Tempest to Cancer 30, Stormraven at Cancer 50, Razorback at Unicornis 30, Redeemer at Unicornis 50, Chœur Astropathique at Draco 30). Leo, Grus, Phoenix already match.
+- [?] Reports to write: Stormraven, Chœur Astropathique, Land Raider Redeemer; recycle the existing ones where only the place changed.
+- [?] Prize draws ("Lots à gagner") on Unicornis Razorback and Redeemer.
+- [?] The research texts (Scorpius 3, Cancer 2 notes, Draco none) do not map onto the table tiers: decide where each text goes.
+- [ ] Apply on the live site with an admin Import of `seed-planets.json` (won tiers must stay consistent).
+
 ## Rules and editor
 
 - [?] Finalisation of the points calculation: what exactly? (owner mentioned it; to clarify: end-of-campaign total, tie-break between camps, bonuses and wipes in the final score, ranking of players)

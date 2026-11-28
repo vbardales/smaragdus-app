@@ -66,6 +66,7 @@ Last update: 2026-11-28.
 - [x] More random: each ship has its own tilted elliptical orbit, radius, speed and direction (stable between redraws); 3 ships in 10 are patrols drifting to another world and back.
 - [x] Much slower: one orbit takes 50 to 140 s (was 5 to 10 s); idle ships take 70 s and more to cross the map.
 - [x] The lonely oversized banner: flags are now planted on the planet (9 px, sprites 13 px) instead of floating 38 px above it.
+- [x] Everything on the map slowed down again (owner: "fourmis"): orbits 200 to 560 s per turn, patrols and idle ships 4 times slower, pods fall in 9 to 14 s and leave every 7 to 16 s.
 - [ ] Check the speed and size by eye on the live site, tune `--t` and sizes if needed.
 - [x] Drop pods much smaller (2.4 px plain shape, 5 px sprite, short fall, small flash) to match the ship scale.
 - [x] Drop pods now leave an orbiting ship (script-driven, every 2.5-7 s, at most 4 at once) and fall on the planet with a flash; none under reduced motion or when animations are hidden.

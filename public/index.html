@@ -802,10 +802,10 @@ function drawFleet(f) {
         const col = ARMY_COLORS[legions[i % Math.max(1, legions.length)]] || (side === 'loyalist' ? '#e6c36a' : '#e0452f');
         if (f.planets.length > 1 && R() < 0.3) { // a patrol: one ship drifts slowly towards another world and back
           const q = f.planets[(pi + 1 + Math.floor(R() * (f.planets.length - 1))) % f.planets.length];
-          nodes.push(h('div', { class: 'roam patrol ' + campCls, style: `color:${col};--x0:${p.x}%;--y0:${p.y}%;--x1:${q.x}%;--y1:${q.y}%;--t:${80 + R() * 90}s;animation-delay:-${(R() * 150).toFixed(1)}s` }));
+          nodes.push(h('div', { class: 'roam patrol ' + campCls, style: `color:${col};--x0:${p.x}%;--y0:${p.y}%;--x1:${q.x}%;--y1:${q.y}%;--t:${320 + R() * 360}s;animation-delay:-${(R() * 700).toFixed(1)}s` }));
           continue;
         }
-        const ship = unitImg(`ship-${side === 'loyalist' ? 'ly' : 'rn'}-${1 + Math.floor(R() * 3)}`, '', col), dur = 50 + R() * 90, rev = R() < 0.5;
+        const ship = unitImg(`ship-${side === 'loyalist' ? 'ly' : 'rn'}-${1 + Math.floor(R() * 3)}`, '', col), dur = 200 + R() * 360, rev = R() < 0.5;
         nodes.push(h('div', { class: 'orbit-w', 'data-p': p.id, 'data-s': side, 'data-c': col, style: `left:${p.x}%;top:${p.y}%;--tilt:${(R() * 180).toFixed(0)}deg;--e:${(0.45 + R() * 0.55).toFixed(2)}` },
           h('div', { class: 'orbit ' + campCls + (rev ? ' rev' : ''), style: `color:${col};--t:${dur.toFixed(0)}s;--r:${(32 + R() * 38 + i * 2).toFixed(0)}px;animation-delay:-${(R() * dur).toFixed(1)}s;animation-direction:${rev ? 'reverse' : 'normal'}` }, ship ? h('i', { class: 'sp' }, ship) : h('i'))));
       }
@@ -824,7 +824,7 @@ function drawFleet(f) {
   const n = f.planets.length;
   for (let i = 0; i < Math.min(f.idle, 10) && n > 1; i++) {
     const a = f.planets[i % n], b = f.planets[(i * 3 + 1) % n === i % n ? (i + 1) % n : (i * 3 + 1) % n];
-    nodes.push(h('div', { class: 'roam', style: `--x0:${a.x}%;--y0:${a.y}%;--x1:${b.x}%;--y1:${b.y}%;--t:${70 + i * 9}s;animation-delay:-${i * 13}s` }));
+    nodes.push(h('div', { class: 'roam', style: `--x0:${a.x}%;--y0:${a.y}%;--x1:${b.x}%;--y1:${b.y}%;--t:${280 + i * 36}s;animation-delay:-${i * 52}s` }));
   }
   fleetEl.append(...nodes);
 }
@@ -844,13 +844,13 @@ function launchPod() {
   const pod = h('div', { class: 'pod ' + cls, style: `left:${x0}px;top:${y0}px;transform:rotate(${(Math.atan2(y1 - y0, x1 - x0) * 180 / Math.PI - 90).toFixed(0)}deg)` }, unitImg(`pod-${tag}`, '', w.dataset.c) || h('i', { style: `color:${w.dataset.c}` }));
   const flash = h('div', { class: 'podflash ' + cls, style: `left:${x1}px;top:${y1}px` });
   fleetEl.append(pod, flash);
-  const dur = 3500 + Math.random() * 2500;
+  const dur = 9000 + Math.random() * 5000;
   const fall = pod.animate([{ translate: '0 0', opacity: 0 }, { opacity: 1, offset: 0.08 }, { translate: `${x1 - x0}px ${y1 - y0}px`, opacity: 1, offset: 0.92 }, { translate: `${x1 - x0}px ${y1 - y0}px`, opacity: 0 }], { duration: dur, easing: 'ease-in' });
   flash.animate([{ opacity: 0, transform: 'scale(.3)' }, { opacity: 0, offset: 0.9, transform: 'scale(.3)' }, { opacity: 0.9, offset: 0.94, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(1.7)' }], { duration: dur + 700 });
   fall.onfinish = () => pod.remove();
   setTimeout(() => flash.remove(), dur + 700);
 }
-(function dropLoop() { launchPod(); setTimeout(dropLoop, 2500 + Math.random() * 4500); })();
+(function dropLoop() { launchPod(); setTimeout(dropLoop, 7000 + Math.random() * 9000); })();
 
 // speech bubbles of the two scribes on the visitor's map (they fade after 30 seconds)
 let bubbleSig = '';

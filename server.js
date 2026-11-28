@@ -387,7 +387,7 @@ const publicView = frontOf;
 function excerptsOf(t) {
   return t.tiers.filter((pa) => pa.unlocked && pa.shared).sort((a, b) => a.threshold - b.threshold).map((pa) => {
     const raw = docsOf(pa).find((d) => d.type === 'fluff')?.text || '';
-    const clean = raw.split('\n').filter((l) => l.trim() && !/^CLASSIFICATION|^\[\d\d:\d\d:\d\d\]|^\+\+/.test(l.trim())).join(' ').replace(/\s+/g, ' ').trim();
+    const clean = raw.split('\n').filter((l) => l.trim() && !/^CLASSIFICATION|^PIÈCE JOINTE|^\[\d\d:\d\d:\d\d\]|^\+\+/.test(l.trim())).join(' ').replace(/\s+/g, ' ').trim();
     if (!clean) return null;
     const cut = clean.length > 240 ? clean.slice(0, 240).replace(/\s+\S*$/, '') + '…' : clean;
     return { label: pa.label, text: cut };
@@ -497,6 +497,17 @@ let lastComment = 0, commenting = false, lastStatus = null; // lastStatus: what 
 // never in the public payload), and the oldest ones fade out: only the last six hours count.
 const NOTE_KEEP = 6 * 3600_000;
 const recentNotes = () => (S.notes || []).filter((n) => Date.now() - n.t < NOTE_KEEP).slice(-8).map((n) => ({ ...n, text: n.text.replace(/@/g, '') })).map((n) => (n.planetId ? `[${S.targets.find((t) => t.id === n.planetId)?.name || n.planetId}] ` : '') + n.text);
+// What the scribes may know of each world (public facts only): its known nature, who holds it, how far the camps went, which legions are engaged,
+// and what both camps read at the first contact. Never a player, a score or a secret report.
+function worldsContext(f) {
+  const legs = legionsOf(f.planets, []);
+  const hold = { none: 'aucun camp ne le tient encore', loyalist: 'tenu par les loyalistes', renegade: 'tenu par les renégats', even: 'disputé, sans maître' };
+  return f.planets.map((p) => {
+    const here = legs.filter((l) => l.planets.some((x) => x.id === p.id)).map((l) => l.name);
+    const won = p.flags.loyalist + p.flags.renegade;
+    return `- ${p.name} : ${p.nature ? `monde de type « ${p.nature} »` : 'nature encore inconnue'} ; ${hold[p.lead] || hold.none} ; ${won ? 'des étapes de recherche y ont été franchies' : 'aucune étape de recherche franchie'} ; ${here.length ? 'légions engagées : ' + here.join(', ') : 'aucune légion engagée'}${p.excerpts?.[0] ? ` ; premier rapport connu des deux camps : « ${p.excerpts[0].text} »` : ''}`;
+  }).join('\n');
+}
 let commentQueue = Promise.resolve();
 function stimulate(kind, { planet = null, side = null, force = false, focus = '', subject = '' } = {}) {
   const now = Date.now();
@@ -504,7 +515,7 @@ function stimulate(kind, { planet = null, side = null, force = false, focus = ''
   lastComment = now;
   const f = frontOf(), lead = (s) => names(f.planets.filter((p) => p.lead === s).map((p) => p.name));
   const args = {
-    kind, camp: side || (Math.random() < 0.5 ? 'loyalist' : 'renegade'), planet: planet && { id: planet.id, name: planet.name }, events: recentEvents(), notes: recentNotes(), focus,
+    kind, camp: side || (Math.random() < 0.5 ? 'loyalist' : 'renegade'), planet: planet && { id: planet.id, name: planet.name }, events: recentEvents(), notes: recentNotes(), focus, worlds: worldsContext(f),
     situation: f.planets.every((p) => p.lead === 'none') ? 'aucun camp ne tient encore de monde'
       : `les loyalistes dominent ${lead('loyalist') || 'aucun monde'} ; les renégats dominent ${lead('renegade') || 'aucun monde'}`,
   };

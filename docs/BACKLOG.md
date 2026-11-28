@@ -64,13 +64,17 @@ Last update: 2026-11-28.
 - [x] The lonely oversized banner: flags are now planted on the planet (9 px, sprites 13 px) instead of floating 38 px above it.
 - [ ] Check the speed and size by eye on the live site, tune `--t` and sizes if needed.
 
-## Tier content update (owner pasted a new table and the research texts)
+## Tier content update (owner's new table and research texts)
 
-- [?] Reorganise the tiers of Scorpius IV, Cancer, Unicornis and Draco to the new table (rewards moved: Grenade Vortex to Scorpius 40, Land Speeder Tempest to Cancer 30, Stormraven at Cancer 50, Razorback at Unicornis 30, Redeemer at Unicornis 50, Chœur Astropathique at Draco 30). Leo, Grus, Phoenix already match.
-- [?] Reports to write: Stormraven, Chœur Astropathique, Land Raider Redeemer; recycle the existing ones where only the place changed.
-- [?] Prize draws ("Lots à gagner") on Unicornis Razorback and Redeemer.
-- [?] The research texts (Scorpius 3, Cancer 2 notes, Draco none) do not map onto the table tiers: decide where each text goes.
-- [ ] Apply on the live site with an admin Import of `seed-planets.json` (won tiers must stay consistent).
+- [x] Tiers of Scorpius IV, Cancer, Unicornis and Draco rebuilt in `seed-planets.json` to the new table (ids and thresholds unchanged). Leo, Grus, Phoenix already matched. Legion bonus table checked: identical to the code.
+- [x] Scorpius 40 = cache of prohibited weapons (Grenade Vortex), the "polygon" reveal kept in its report. Scorpius 50 (Bunker de Télémétrie) kept as a story tier (table cell empty): confirm, it may be the naval beam weapon (`Arme à Rayon Navale.pdf`).
+- [x] Cancer 20 Bonus Legions Imperialis, 30 Tempest blueprint (hangar), 40 warp explosion (nature Faille Warp moved to 40), 50 Stormraven. The old "Cimetière des Cales Sèches" report was dropped.
+- [x] Unicornis 30 Razorback (nature "Monde féodal" now revealed at 30), 40 Anachronisme (Kane, Vethorel), 50 Land Raider Redeemer.
+- [x] Draco 30 Chœur Astropathique (set in the Illumination chambers, the old chamber report is folded into it), 40 Archives stay as a story tier.
+- [ ] New reports written by me to proof-read: Cancer Stormraven, Cancer Tempest (hangar), Unicornis Anachronisme and Redeemer (from the owner's texts, lightly adapted), Draco Chœur, Scorpius cache.
+- [?] Prize draws ("Lots à gagner") on Unicornis Razorback (30) and Redeemer (50): which lots?
+- [?] Research texts of the owner not mapped one by one (Scorpius text 2, Cancer notes, Draco none): keep the current reports or replace them with the owner's wording?
+- [ ] Apply on the live site: admin Import of `seed-planets.json` (no tier won yet, so safe before the game starts).
 
 ## Rules and editor
 

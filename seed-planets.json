@@ -179,12 +179,12 @@
     "id": "scorpius-3",
     "threshold": 40,
     "label": "Palier 2",
-    "title": "Polygone de Tir Impérial",
-    "fluff": "CLASSIFICATION : VERMILLON // RAPPORT D'EXPERTISE BALISTIQUE\n\nL'excavation de plusieurs ogives non explosées fichées dans le basalte vitrifié lève définitivement le voile sur l'histoire de Scorpius IV. Chaque culot d'obus porte le poinçon de l'Ordonnance Impériale de Terra et des numéros de séries expérimentaux datant du début de la Grande Croisade.\n\nScorpius IV n'a jamais connu d'ennemi : la planète entière a été réquisitionnée et sacrifiée comme pas de tir secret de l'artillerie impériale pour calibrer des pièces de siège de classe Titan et des batteries orbitales de rupture.\n\nRecommandation officielle : mettre à jour la désignation cartographique en « Pas de tir d'artillerie impériale ».",
+    "title": "Cache d'armes prohibées par décret impérial (Grenade Vortex)",
+    "fluff": "CLASSIFICATION : VERMILLON // RAPPORT D'EXPERTISE BALISTIQUE\n\nL'excavation de plusieurs ogives non explosées fichées dans le basalte vitrifié lève définitivement le voile sur l'histoire de Scorpius IV. Chaque culot d'obus porte le poinçon de l'Ordonnance Impériale de Terra et des numéros de séries expérimentaux datant du début de la Grande Croisade.\n\nScorpius IV n'a jamais connu d'ennemi : la planète entière a été réquisitionnée et sacrifiée comme pas de tir secret de l'artillerie impériale pour calibrer des pièces de siège de classe Titan et des batteries orbitales de rupture.\n\nRecommandation officielle : mettre à jour la désignation cartographique en « Pas de tir d'artillerie impériale ».\n\n++ ANNEXE — SOUTE SCELLÉE 7-C ++\nSous le plus ancien des cratères, une soute blindée portait les scellés d'un décret impérial d'interdiction. Elle renfermait des matrices de stase miniaturisées : des Grenades Vortex, des armes prohibées capables d'arracher un char super-lourd ou un escadron entier à la réalité en ouvrant une micro-brèche vers l'Immaterium. Le décret ordonnait leur destruction. Quelqu'un a préféré les cacher ici.",
     "images": [],
-    "rules": "",
+    "rules": "Gain : des Grenades Vortex.",
     "nature": "Pas de tir d'artillerie impériale",
-    "teaser": "SCORPIUS IV : VÉRITÉ SUR LES BOMBARDEMENTS\nLes munitions exhumées portent les sceaux de l'Ordonnance Impériale : ce monde était un polygone de tir classifié."
+    "teaser": "SCORPIUS IV : LE POLYGONE ET SA CACHE\nLes munitions exhumées portent les sceaux de l'Ordonnance Impériale. Une soute scellée contenait des armes prohibées."
    },
    {
     "id": "scorpius-4",
@@ -225,17 +225,6 @@
     "id": "cancer-1",
     "threshold": 20,
     "label": "Palier 1",
-    "title": "Cimetière des Cales Sèches",
-    "fluff": "CLASSIFICATION : VERMILLON // RAPPORT D'EXPLORATION — SECTEUR DES DOCKS\n\nNos équipes ont progressé au milieu des carcasses éventrées de croiseurs inachevés, soudés à la roche par la déflagration originelle. À mesure que l'on s'approche du berceau du réacteur détruit, la température chute brutalement et le givre recouvre les coques malgré l'absence d'humidité.\n\n[00:00:06] ++ CANAL VOX — ÉQUIPE DOCK-02 ++\n[00:00:10] DOCK-02 : Les plaques de pont vibrent sous nos bottes, comme si un moteur tournait encore. Sauf que le vaisseau est coupé en deux. [++ PARASITE WARP ++] ...vous entendez ça sur la fréquence ? On dirait des voix qui comptent à rebours.",
-    "images": [],
-    "rules": "",
-    "nature": "",
-    "teaser": "CANCER : ÉCHOS DANS LES CARCASSES\nLes cales sèches dévastées résonnent de phénomènes anormaux autour du cœur Warp brisé."
-   },
-   {
-    "id": "cancer-2",
-    "threshold": 30,
-    "label": "Palier 2",
     "title": "Bonus Legions Imperialis",
     "fluff": "CLASSIFICATION : AMBRE // RAPPORT DE RÉCUPÉRATION — DÉPÔT BLINDÉ K-04\n\nÀ l'abri d'une voûte de blindage naval épargnée par l'onde de choc, nos ingénieurs ont mis la main sur des réserves intactes destinées aux flottes d'expédition : modules de fortifications préfabriquées, bastions de débarquement et parcs de matériel lourd scellés en stase.\n\nL'extraction de ces dépôts offre un avantage logistique décisif pour soutenir nos déploiements massifs et nos opérations à grande échelle sur le théâtre de Smaragdus.",
     "images": [],
@@ -244,20 +233,22 @@
     "teaser": "CANCER : DÉPÔTS DE FORTIFICATIONS INTACTS\nDes réserves de matériel lourd et de fortifications ont été sécurisées sous les chantiers navals."
    },
    {
+    "id": "cancer-2",
+    "threshold": 30,
+    "label": "Palier 2",
+    "title": "Blueprint Land Speeder Tempest (dans un hangar)",
+    "fluff": "CLASSIFICATION : VERMILLON // RAPPORT TECHNIQUE — HANGAR DE MAINTENANCE H-12\n\nUn hangar de maintenance des chantiers navals, miraculeusement épargné par l'onde de choc, abritait une banque de schémas que personne n'avait songé à évacuer. Malgré les défenses automatisées qui ont coûté plusieurs hommes à l'escouade de pointe, les plans ont été récupérés intacts.\n\nIls détaillent la fabrication d'un chasseur-intercepteur antigrav au cockpit entièrement blindé, doté d'une puissance de feu frontale redoutable : le Land Speeder Tempest.",
+    "images": [
+     "/img/unicornis-tempest.webp"
+    ],
+    "rules": "Gain : le plan du Land Speeder Tempest.",
+    "nature": "",
+    "teaser": "CANCER : UN HANGAR ÉPARGNÉ\nDans les chantiers navals, un hangar de maintenance a livré les schémas d'un intercepteur antigrav blindé."
+   },
+   {
     "id": "cancer-3",
     "threshold": 40,
     "label": "Palier 3",
-    "title": "Grenade Vortex",
-    "fluff": "CLASSIFICATION : ÉCARLATE // RAPPORT DU MECHANICUM — EXTRACTION DE SINGULARITÉ\n\nAu prix de lourdes pertes parmi les serviteurs de confinement, nos technaugures ont réussi à siphoner et stabiliser plusieurs poches résiduelles du champ Warp autour du réacteur éventré.\n\nEnfermées dans des matrices de stase miniaturisées, ces charges forment d'authentiques Grenades Vortex : des armes prohibées capables d'arracher un char super-lourd ou un escadron entier à la réalité en ouvrant une micro-brèche vers l'Immaterium.",
-    "images": [],
-    "rules": "",
-    "nature": "",
-    "teaser": "CANCER : ARMEMENT PROHIBÉ EXTRAIT\nNos technaugures ont stabilisé des charges instables issues de l'anomalie Warp : des Grenades Vortex."
-   },
-   {
-    "id": "cancer-4",
-    "threshold": 50,
-    "label": "Palier 4",
     "title": "L'explosion d'un moteur Warp a agrandi la faille. Les démons sont jouables",
     "fluff": "CLASSIFICATION : OMEGA // ALERTE MAXIMALE — RUPTURE DE LA RÉALITÉ SUR CANCER\n\nCe que nous redoutions vient de se produire. Les secousses répétées dans les chantiers navals ont provoqué une détonation secondaire du cœur Warp fracturé. Le ciel de Cancer s'est fendu de part en part en un maelström cramoisi et améthyste.\n\n[00:00:03] ++ ALERTE FLOTTE — TOUTES FRÉQUENCES OUVERTES ++\n[00:00:06] VEILLE ORBITALE : La faille vient de tripler de diamètre ! Les balises de détresse sautent les unes après les autres ! [++ HURLEMENT EMPYRÉEN ++]\n[00:00:14] VEILLE ORBITALE : Quelque chose traverse la brèche au-dessus des cales sèches ! Des silhouettes impossibles ! Les démons de la Tempête de la Ruine foulent désormais Smaragdus !",
     "images": [
@@ -266,6 +257,17 @@
     "rules": "La faille Warp s'est ouverte : les Démons de la Tempête de la Ruine sont désormais jouables.",
     "nature": "Faille Warp (type Ω)",
     "teaser": "CANCER : LA FAILLE S'EST OUVERTE !\nUne seconde détonation Warp a déchiré le ciel de Cancer. La Tempête de la Ruine se déverse sur le secteur !"
+   },
+   {
+    "id": "cancer-4",
+    "threshold": 50,
+    "label": "Palier 4",
+    "title": "Stormraven",
+    "fluff": "CLASSIFICATION : ÉCARLATE // PRISE DE GUERRE — CALE SÈCHE 9\n\nAu fond de la plus profonde des cales sèches, derrière un sas que la déflagration a soudé sans l'ouvrir, nos équipes ont découvert un Stormraven complet : une canonnière lourde d'assaut, coque intacte, armement scellé sous graisse sacrée.\n\n[00:00:05] ++ RAPPORT TECHMARINE — CALE 9 ++\n[00:00:09] TECHMARINE : Les esprits de la machine dorment, mais ils dorment bien. Un rituel d'éveil et il vole. Reste à savoir pourquoi un tel appareil attendait ici, dans un chantier naval qui ne devait construire que des coques.",
+    "images": [],
+    "rules": "Gain : un Stormraven.",
+    "nature": "",
+    "teaser": "CANCER : UN CANONNIÈRE DANS LA GLACE\nSous les décombres des cales sèches, une canonnière lourde attendait, intacte, moteurs en stase."
    }
   ],
   "lbl": "up"
@@ -307,19 +309,6 @@
     "id": "unicornis-2",
     "threshold": 30,
     "label": "Palier 2",
-    "title": "Blueprint Land Speeder Tempest",
-    "fluff": "CLASSIFICATION : VERMILLON // RAPPORT TECHNIQUE — HANGAR SUD-07\n\nLes ateliers du Complexe Sud-07 étaient dédiés à l'aéronautique d'assaut rapide. Malgré les défenses automatisées qui ont coûté plusieurs hommes à l'escouade de pointe, les banques de schémas ont été récupérées intactes.\n\nElles détaillent la fabrication d'un chasseur-intercepteur antigrav au cockpit entièrement blindé, doté d'une puissance de feu frontale redoutable : le Land Speeder Tempest.",
-    "images": [
-     "/img/unicornis-tempest.webp"
-    ],
-    "rules": "",
-    "nature": "",
-    "teaser": "UNICORNIS : SCHÉMAS D'INTERCEPTEUR RAPIDE\nDes plans complets d'un appareil antigrav blindé ont été extraits du Complexe Sud-07."
-   },
-   {
-    "id": "unicornis-3",
-    "threshold": 40,
-    "label": "Palier 3",
     "title": "Razorback",
     "fluff": "CLASSIFICATION : VERMILLON // RAPPORT DE RECONNAISSANCE & ARCHIVE — CONTINENT NORD ET COMPLEXE SUD-09\n\nDeux découvertes majeures marquent cette phase d'exploration. D'une part, nos chaînes de reconnaissance au nord ont révélé la véritable nature d'Unicornis : hors des enclaves fortifiées du Mechanicum, la planète est peuplée de clans humains vivant dans un archaïsme féodal strictement maintenu à l'écart des onze forges. Unicornis n'est pas un arsenal impérial classique, mais un monde féodal (type μ) servant de couverture discrète.\n\nD'autre part, le Complexe Sud-09 renfermait une ligne d'assemblage opérationnelle dédiée à une variante lourdement armée du châssis Rhino, équipée d'une tourelle jumelée automatisée : le Razorback (modèle Vortimer).",
     "images": [
@@ -330,17 +319,26 @@
     "teaser": "UNICORNIS : COUVERTURE FÉODALE ET CHÂSSIS RAZORBACK\nUnicornis cache une population féodale autour de ses forges secrètes — et une chaîne d'assemblage de Razorbacks."
    },
    {
+    "id": "unicornis-3",
+    "threshold": 40,
+    "label": "Palier 3",
+    "title": "Anachronisme du Fabricator-General Kane et de la techno-prêtresse Vethorel",
+    "fluff": "CLASSIFICATION : VERMILLON // NOTE PERSONNELLE DE L'ARCHIVISTE — COMPLEXE SUD-10\n\nUn nouveau site découvert, et toujours le même constat. Nous avons mis la main sur plusieurs SCS et autres trésors du Moyen-Âge Technologique dans un état de dégradation plus ou moins avancé. Ces éléments, ne fussent-ils que des bribes du passé, représentent un pas de plus dans la Quête du Savoir.\n\nToutefois, je dois vous avertir, mon maître : j'ai repéré un certain nombre d'anachronismes dans la chaîne d'événements qui nous a menés à ces reliques. Au moins quatre des dossiers retrouvés portent l'empreinte sécurisée de la techno-prêtresse Vethorel, qui, comme vous le savez, n'est autre que l'ambassadrice du Fabricator-General Kane au Conseil de Terra. Si le site est aussi ancien qu'il semble l'être, il m'est impossible d'établir comment une ordonnance de l'Adeptus Mechanicus, donc postérieure à la Succession Binaire, a pu se retrouver ici.",
+    "images": [],
+    "rules": "",
+    "nature": "",
+    "teaser": "UNICORNIS : DES DOSSIERS QUI N'AURAIENT PAS DÛ EXISTER\nLes archives portent l'empreinte de l'ambassadrice du Fabricator-General Kane, pourtant bien postérieure."
+   },
+   {
     "id": "unicornis-4",
     "threshold": 50,
     "label": "Palier 4",
-    "title": "Land Speeder Tempest",
-    "fluff": "CLASSIFICATION : ÉCARLATE // PRISE DE GUERRE — HANGAR DE STASE SUD-11\n\nLe onzième et dernier complexe du continent sud a enfin cédé ses secrets. Derrière ses portes blindées, une escadrille complète de Land Speeder Tempest attendait en stase parfaite, moteurs purgés et armements calibrés selon les protocoles du Mechanicum.\n\n[00:00:04] ++ RAPPORT TECHMARINE — COMPLEXE SUD-11 ++\n[00:00:08] TECHMARINE : Les esprits de la machine répondent au quart de tour. Ils n'attendaient qu'une clé d'activation. Les Tempest sont prêts à prendre l'air pour nos prochaines offensives !",
-    "images": [
-     "/img/unicornis-tempest.webp"
-    ],
-    "rules": "",
+    "title": "Land Raider Redeemer",
+    "fluff": "CLASSIFICATION : ÉCARLATE // RAPPORT TECHNIQUE — COMPLEXE SUD-11\n\nVoici ce qui me semble être un développement intéressant. Nous sommes en présence d'une variante du Land Raider, conçue pour l'assaut et à destination des Legiones Astartes. Elle a fait l'objet de plusieurs modifications destinées à soutenir les guerriers qui lancent un assaut depuis sa trappe frontale.\n\nElle bénéficie par ailleurs d'une capacité de transport nettement accrue, rendue possible par le retrait d'une grande partie des générateurs d'énergie imposants nécessaires à l'alimentation des canons laser. Elle est en outre dotée de charges à fragmentation spéciales, capables de saturer l'espace devant elle de shrapnels mortels afin de couvrir les Space Marines lors de leur débarquement.",
+    "images": [],
+    "rules": "Gain : le plan du Land Raider Redeemer.",
     "nature": "",
-    "teaser": "UNICORNIS : ESCADRILLE TEMPEST RÉACTIVÉE\nLe onzième complexe renfermait des Land Speeder Tempest complets en stase, prêts au déploiement !"
+    "teaser": "UNICORNIS : UN LAND RAIDER D'ASSAUT\nLe dernier complexe renfermait une variante du Land Raider conçue pour l'assaut : le Redeemer."
    }
   ],
   "lbl": "up"
@@ -380,12 +378,12 @@
     "id": "draco-2",
     "threshold": 30,
     "label": "Palier 2",
-    "title": "Chambres d'Illumination",
-    "fluff": "CLASSIFICATION : VERMILLON // RAPPORT D'ENQUÊTE — NIVEAUX SOUTERRAINS\n\nSous les stations d'écoute s'étendent des galeries circulaires baptisées « Chambres d'Illumination ». Leurs parois sont tapissées de cristaux psy-conducteurs sertis dans une pierre noire qui amortit les échos du Warp.\n\nLes journaux fragmentaires trouvés sur place évoquent des expériences menées sur la frontière entre le Materium et l'Empyrean : des savants — ou des psykers sanctionnés — tentaient d'y observer les courants psychiques sans risquer la corruption, à la recherche d'une lucidité absolue face aux ténèbres à venir.",
+    "title": "Chœur Astropathique",
+    "fluff": "CLASSIFICATION : VERMILLON // RAPPORT D'ENQUÊTE — NIVEAUX SOUTERRAINS\n\nSous les stations d'écoute s'étendent des galeries circulaires baptisées « Chambres d'Illumination ». Leurs parois sont tapissées de cristaux psy-conducteurs sertis dans une pierre noire qui amortit les échos du Warp.\n\nAu centre de la plus vaste, des dizaines de sièges de transe disposés en cercle : un Chœur Astropathique complet, mort à son poste sans la moindre trace de violence. Les journaux fragmentaires évoquent des expériences menées sur la frontière entre le Materium et l'Empyrean : des psykers sanctionnés y observaient les courants psychiques à la recherche d'une lucidité absolue face aux ténèbres à venir.\n\nLes cristaux vibrent encore, comme s'ils attendaient qu'un chœur reprenne le chant.",
     "images": [],
     "rules": "",
     "nature": "",
-    "teaser": "DRACO : LES CHAMBRES D'ILLUMINATION\nDes salles souterraines dédiées à l'étude de la frontière du Warp ont été découvertes sous la station."
+    "teaser": "DRACO : UN CHŒUR SOUS LA STATION\nDans les Chambres d'Illumination, un chœur astropathique entier s'est éteint à son poste."
    },
    {
     "id": "draco-3",

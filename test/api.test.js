@@ -137,6 +137,22 @@ test('the camp that reaches a threshold first wins the tier, the other camp lear
   assert.ok(!JSON.stringify(pub).includes('totals'), 'no totals');
 });
 
+test('player state exposes only the camp share, never raw planet or camp scores', async () => {
+  const [lo] = byFaction('loyalist'), re = byFaction('renegade')[0];
+  await give(lo, 17); await give(re, 8);
+  await invest(lo, 'leo-loyalist', 17);
+  await invest(re, 'leo-renegade', 8);
+  const state = (await api(lo.code, 'GET', '/api/state')).json;
+  const adminState = (await admin('GET', '/api/state')).json;
+  const planet = state.targets.find((t) => t.id === 'leo');
+  const gauges = state.targets.filter((t) => t.kind === 'gauge' && t.planetId === 'leo');
+  const raw = adminState.targets.filter((t) => t.kind === 'gauge' && t.planetId === 'leo');
+  const expectedShare = Math.round(raw.find((g) => g.side === 'loyalist').total / raw.reduce((n, g) => n + g.total, 0) * 100);
+  assert.equal(Object.hasOwn(planet, 'total'), false, 'the raw total is omitted');
+  assert.equal(gauges.find((g) => g.side === 'loyalist').total, expectedShare, 'the map receives a rounded relative share');
+  assert.equal(gauges.find((g) => g.side === 'renegade').total, 100 - expectedShare, 'the map receives the complementary share');
+});
+
 test('players without a fixed camp get the notice of a won tier, not the full report', async () => {
   const free = byFaction('neutral')[0], lo = byFaction('loyalist')[4];
   const need = firstTier('phoenix') + 5;

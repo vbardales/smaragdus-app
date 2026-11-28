@@ -294,9 +294,15 @@ function wheelView() {
 // ---------- views ----------
 function view(role, me) {
   const isAdmin = role === 'admin';
+  const playerGaugeTotal = (planet, side) => {
+    const loyal = sideTotal(planet, 'loyalist'), renegade = sideTotal(planet, 'renegade');
+    const sum = loyal + renegade;
+    return sum ? Math.round((side === 'loyalist' ? loyal : renegade) / sum * 100) : 0;
+  };
   const targets = S.targets.map((t) => ({
     id: t.id, kind: t.kind, name: t.name, specialty: isAdmin ? t.specialty : undefined, nature: t.kind === 'planet' ? (isAdmin ? natureOf(t, null) : revealedNature(t, me)) : '' /* players never get the starting nature: only what a tier revealed */, natureKnown: t.kind === 'planet' && !!revealedNature(t, isAdmin ? null : me), multiplier: t.multiplier, x: t.x, y: t.y, lbl: t.lbl, planetId: t.planetId, side: t.side,
-    total: t.kind === 'planet' ? sideTotal(t, 'loyalist') + sideTotal(t, 'renegade') : sideTotal(planetOfGauge(t), t.side),
+    // Players need only the relative split for the map bar. Never send raw camp scores or their sum.
+    total: isAdmin ? (t.kind === 'planet' ? sideTotal(t, 'loyalist') + sideTotal(t, 'renegade') : sideTotal(planetOfGauge(t), t.side)) : (t.kind === 'gauge' ? playerGaugeTotal(planetOfGauge(t), t.side) : undefined),
     mine: me ? (t.kind === 'planet' ? ['loyalist', 'renegade'].reduce((n, side) => n + (me.alloc[gaugeOf(t, side)?.id] || 0), 0) : me.alloc[t.id] || 0) : 0,
     // players never learn the tiers nobody has unlocked yet, not even how many there are; unlocked ones show only threshold, public label and prize winner
     // (the report itself, rules and prize text go to the inbox of the contributors)

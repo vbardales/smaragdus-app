@@ -207,6 +207,14 @@ test('importing players keeps the Discord pseudo and shows it to the admin only'
   assert.ok(!JSON.stringify((await api('', 'GET', '/api/public')).json).includes('Pseudo-Test'), 'not sent to visitors');
 });
 
+test('a player without an e-mail address gets no mail: the server refuses, nothing leaks', async () => {
+  const p = roster.find((q) => !q.email);
+  assert.ok(p, 'the roster has a player without e-mail (waiting for it)');
+  const r = await admin('POST', '/api/admin/mail', { playerId: p.id, subject: 'x', body: 'y' });
+  assert.equal(r.status, 400);
+  assert.match(r.json.error, /Pas d'adresse mail valide/);
+});
+
 test('importing players refuses duplicate codes before changing anything', async () => {
   const r = await admin('POST', '/api/admin/import-players', { players: [{ name: 'A', code: 'dupcode1' }, { name: 'B', code: 'dupcode1' }] });
   assert.match(r.json.error, /deux joueurs/);

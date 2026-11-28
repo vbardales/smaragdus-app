@@ -7,6 +7,7 @@ Last update: 2026-11-28.
 
 - [x] Admin planet card: the camp follows the chosen player and is locked, free for neutrals and the Alpha Legion.
 - [?] End of campaign: button to close it, final lottery (at the end, or at each tier unlock), narrative epilogue per planet. Rules to check by the owner.
+- [x] Fluff names of the 5 new files given by the owner (Numa) and set in the seed.
 - [x] 4 players added to the seed with provisional codes: Thibault Bardales (furiusdodo), Noé Peri (corbeauninja, no e-mail yet), Nicolas Strek, two separate files with the same e-mail: "(samedi)" renegade 65 pts (sangtrahi) and "(dimanche)" loyalist 0 pt (sangfidele), Frédéric Brisson (vardekgoth). Codes can be changed in the admin.
 - [x] Noé Peri has no e-mail: no mail button for him until he gives it (button hidden, bulk mail skips him, server refuses; tested). Remember to give him his code another way.
 - [?] Still to add (no e-mail yet or unclear): Mickaël Hamelet (Death Guard renegade, Sunday), Julien Marchina / Julien Plat (Collegia Titanica loyalist, same person?). Forfeits: Guillaume Le Flahec (not added), Jean-Sébastien Caillet (kept at 0). Trillet: army by day (Taghmata sat / Chevaliers Questoris sun), kept Chevaliers Questoris. Ceccacci: 0 points (played Saturday, none in the paste).

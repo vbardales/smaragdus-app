@@ -354,6 +354,16 @@ dialog.reader{width:min(720px,94vw);max-height:88vh;overflow-x:hidden;overflow-y
 @media(prefers-reduced-motion:reduce){.pbg,.pfx{animation:none}}
 /* small screens: the world card goes under the map instead of covering it, the end banner shrinks */
 @media(max-width:640px){#pzoom{position:static;width:auto;max-height:none;margin:8px 0 0}.endbar{font-size:11px;letter-spacing:.14em;padding:4px 12px;top:6px}}
+/* the kind of document found (from its caption): the page looks like what the expedition holds in its hands */
+.reader.doc-audio .fluff{font-family:var(--mono);font-size:13px;color:#b8e6c8;background:rgba(0,30,20,.35);border-left-color:#5fb98a;text-shadow:0 0 6px rgba(95,185,138,.35)}
+.reader.doc-audio .attach b::before{content:"◉ "}
+.reader.doc-tech .fluff{font-family:var(--mono);font-size:13px;border-left-color:#78aaff;background-image:linear-gradient(rgba(120,170,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(120,170,255,.09) 1px,transparent 1px);background-size:18px 18px}
+.reader.doc-tech .attach b::before{content:"▤ "}
+.reader.doc-memo .fluff{position:relative;border-left-style:dashed;padding-top:20px}
+.reader.doc-memo .fluff::before{content:"CONFIDENTIEL";position:absolute;right:6px;top:2px;font:700 10px var(--display);letter-spacing:.22em;color:#e0452f;border:1px solid #e0452f;padding:1px 6px;transform:rotate(-4deg);opacity:.85}
+.reader.doc-alert .attach{border-color:#e0452f;color:#ffb3a8}.reader.doc-alert .attach b{color:#ff6a55}.reader.doc-alert .attach b::before{content:"▲ "}
+.reader.doc-alert .fluff{border-left-color:#e0452f;background:rgba(120,20,10,.22)}
+.reader.doc-parch .fluff{font-family:Georgia,serif;font-style:italic;font-size:15.5px;text-align:center;border-left:0;border-top:1px solid var(--th-b,var(--line));border-bottom:1px solid var(--th-b,var(--line));background:rgba(214,180,120,.07);padding:12px 14px}
 .mytiers{margin-top:10px}.mytiers h3{margin:0 0 4px}.mytier{display:flex;align-items:center;gap:8px;width:100%;text-align:left;margin:2px 0;padding:4px 8px}.mytier .mtflags{margin-left:auto;display:flex;gap:2px}.mytier .mtflags .ico{width:14px;height:14px}.mytier .mtflags .unit{width:16px;height:16px}
 .pflags{position:absolute;left:46%;top:80%;display:flex;gap:4px;align-items:flex-end}.pflags .ico{width:18px;height:18px;filter:drop-shadow(0 0 2px #000)}.pflags .unit{width:22px;height:22px;object-fit:contain;filter:drop-shadow(0 0 2px #000)}
 .reader .head{border-bottom:1px solid var(--rule);padding-bottom:8px;margin-bottom:10px}.reader .meta{font-size:13px;color:var(--dim)}.reader h2{margin:6px 0 2px}
@@ -900,7 +910,7 @@ function fillLog() {
 
 // ---------- wheel of lots: everyone who helped unlock a level is on it, the admin launches it, the server has already chosen ----------
 let wheelAnim = 0, lastWheelKey = '';
-function drawWheel(canvas, entries, angle) {
+function drawWheel(canvas, entries, angle, hi = -1) {
   const c = canvas.getContext('2d'), W = canvas.width, R = W / 2 - 8, cx = W / 2;
   c.clearRect(0, 0, W, W);
   const cols = ['#5a4320', '#7a2a1f', '#3a3f55', '#6b5a2a', '#4a2e3c', '#2f4a3c'];
@@ -909,6 +919,7 @@ function drawWheel(canvas, entries, angle) {
     const a1 = a0 + e.share * Math.PI * 2;
     c.beginPath(); c.moveTo(cx, cx); c.arc(cx, cx, R, a0, a1); c.closePath();
     c.fillStyle = cols[i % cols.length]; c.fill(); c.strokeStyle = '#e6c36a'; c.lineWidth = 1.5; c.stroke();
+    if (i === hi) { c.save(); c.fillStyle = 'rgba(255,230,160,.22)'; c.fill(); c.shadowColor = '#ffe9a8'; c.shadowBlur = 18; c.strokeStyle = '#fff1c4'; c.lineWidth = 4; c.stroke(); c.restore(); }
     if (e.share > 0.045) { // the name along the slice, when it fits
       c.save(); c.translate(cx, cx); c.rotate((a0 + a1) / 2); c.textAlign = 'right'; c.fillStyle = '#f4e6c4'; c.font = `${Math.max(11, Math.min(17, e.share * 140))}px Georgia`;
       c.fillText(e.label.length > 22 ? e.label.slice(0, 21) + '…' : e.label, R - 12, 5); c.restore();
@@ -924,6 +935,20 @@ function wheelTarget(w) {
   const mid = (before + w.entries[w.winner].share / 2) * Math.PI * 2, jitter = (Math.sin(w.winner * 12.9898 + w.entries.length) * 0.5) * w.entries[w.winner].share * Math.PI * 2 * 0.6;
   return Math.PI * 2 * 6 - mid + jitter;
 }
+// a short burst of confetti over the dialog when the wheel stops
+function confetti(dlg) {
+  const cv = h('canvas', { style: 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5' });
+  dlg.append(cv);
+  const W = cv.width = dlg.clientWidth, H = cv.height = dlg.clientHeight, c = cv.getContext('2d'), cols = ['#e6c36a', '#e0452f', '#f4e6c4', '#9fe3a0', '#7ad7f0'];
+  const ps = Array.from({ length: 90 }, () => ({ x: W / 2 + (Math.random() - 0.5) * 80, y: H * 0.42, vx: (Math.random() - 0.5) * 9, vy: -Math.random() * 9 - 3, s: 3 + Math.random() * 4, r: Math.random() * 6, c: cols[Math.floor(Math.random() * cols.length)] }));
+  const t0 = performance.now();
+  const step = (now) => {
+    const t = (now - t0) / 1000; c.clearRect(0, 0, W, H);
+    for (const p of ps) { p.vy += 0.28; p.x += p.vx; p.y += p.vy; p.r += 0.2; c.save(); c.translate(p.x, p.y); c.rotate(p.r); c.fillStyle = p.c; c.globalAlpha = Math.max(0, 1 - t / 2.8); c.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); c.restore(); }
+    if (t < 2.8) requestAnimationFrame(step); else cv.remove();
+  };
+  requestAnimationFrame(step);
+}
 function showWheel(w, replay) {
   document.querySelector('dialog.wheelshow')?.remove(); cancelAnimationFrame(wheelAnim);
   const canvas = h('canvas', { width: 560, height: 560 }), result = h('div', { class: 'wheel-result' });
@@ -931,7 +956,7 @@ function showWheel(w, replay) {
   dlg.onclose = () => { cancelAnimationFrame(wheelAnim); dlg.remove(); };
   document.body.append(dlg); dlg.showModal();
   const win = w.entries[w.winner], target = wheelTarget(w), total = 7000, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const done = () => { drawWheel(canvas, w.entries, target); result.className = 'wheel-result pop'; result.replaceChildren(h('div', { class: 'big' }, '🏆 ', win.label), h('div', { class: 'small' }, win.real), h('p', { class: 'dim' }, 'Le lot sera remis par les organisateurs.')); };
+  const done = () => { drawWheel(canvas, w.entries, target, w.winner); if (!reduce) confetti(dlg); result.className = 'wheel-result pop'; result.replaceChildren(h('div', { class: 'big' }, '🏆 ', win.label), h('div', { class: 'small' }, win.real), h('p', { class: 'dim' }, 'Le lot sera remis par les organisateurs.')); };
   if (reduce || !replay) return done();
   result.replaceChildren(h('p', { class: 'dim' }, 'La roue tourne…'));
   const t0 = performance.now() - Math.min(w.age, 6) * 1000; // a screen opened late joins the spin where it is
@@ -1194,6 +1219,16 @@ function applyAmbiance() {
 
 // ---------- inbox (player) ----------
 // Transcript lines ([hh:mm:ss] ... or ++ ... ++) are shown as a vox log; [++ NOISE ++] marks interference.
+// the kind of document, from the caption of its first line: audio log, technical plans, memo, alert, parchment, or a plain survey
+function docKind(fluff) {
+  const cap = (/^PIÈCE JOINTE :\s*(.+)$/m.exec(fluff || '') || [, ''])[1].toLowerCase();
+  if (/enregistrement|vox|transmission|émission|journal de bord/.test(cap)) return 'audio';
+  if (/alerte|quarantaine/.test(cap)) return 'alert';
+  if (/mémorandum|note personnelle|note de l|requête|confidentiel/.test(cap)) return 'memo';
+  if (/plans|schémas|fiche technique|inventaire|conception|archives extraites|chambre-forte/.test(cap)) return 'tech';
+  if (/feuillet|poème/.test(cap)) return 'parch';
+  return 'survey';
+}
 function fluffNodes(text, vox) {
   return text.split('\n').map((line) => {
     const att = /^PIÈCE JOINTE :\s*(.+)$/.exec(line);
@@ -1257,7 +1292,7 @@ function openMail(i) {
   applyAmbiance();
   const firstFluff = (m.docs || []).find((d) => d.type === 'fluff');
   const docs = (m.docs || []).filter((d) => d !== firstFluff); // the first document is the body of the message
-  const dlg = h('dialog', { class: 'reader th-' + m.targetId + (m.fx ? ' fx-' + m.fx : '') });
+  const dlg = h('dialog', { class: 'reader th-' + m.targetId + ' doc-' + docKind(m.fluff) + (m.fx ? ' fx-' + m.fx : '') });
   const go = (j) => { dlg.close(); openMail(j); };
   dlg.append(...[
     planetBg(m.targetId), // the planet the report comes from, faded behind the text

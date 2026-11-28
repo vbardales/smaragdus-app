@@ -352,6 +352,8 @@ dialog.reader{width:min(720px,94vw);max-height:88vh;overflow-x:hidden;overflow-y
 .th-unicornis .pfx{background:repeating-linear-gradient(100deg,transparent 0 46px,rgba(217,138,78,.11) 46px 48px,transparent 48px 120px);background-size:360px 100%;animation:wind 14s linear infinite}
 .th-draco .pfx{background:linear-gradient(115deg,transparent 0%,rgba(150,120,255,.22) 22%,rgba(240,176,90,.16) 48%,rgba(120,220,255,.14) 70%,transparent 100%);background-size:320% 100%;animation:aurora 18s ease-in-out infinite alternate}
 @media(prefers-reduced-motion:reduce){.pbg,.pfx{animation:none}}
+/* small screens: the world card goes under the map instead of covering it, the end banner shrinks */
+@media(max-width:640px){#pzoom{position:static;width:auto;max-height:none;margin:8px 0 0}.endbar{font-size:11px;letter-spacing:.14em;padding:4px 12px;top:6px}}
 .mytiers{margin-top:10px}.mytiers h3{margin:0 0 4px}.mytier{display:flex;align-items:center;gap:8px;width:100%;text-align:left;margin:2px 0;padding:4px 8px}.mytier .mtflags{margin-left:auto;display:flex;gap:2px}.mytier .mtflags .ico{width:14px;height:14px}.mytier .mtflags .unit{width:16px;height:16px}
 .pflags{position:absolute;left:46%;top:80%;display:flex;gap:4px;align-items:flex-end}.pflags .ico{width:18px;height:18px;filter:drop-shadow(0 0 2px #000)}.pflags .unit{width:22px;height:22px;object-fit:contain;filter:drop-shadow(0 0 2px #000)}
 .reader .head{border-bottom:1px solid var(--rule);padding-bottom:8px;margin-bottom:10px}.reader .meta{font-size:13px;color:var(--dim)}.reader h2{margin:6px 0 2px}

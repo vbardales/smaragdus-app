@@ -19,7 +19,7 @@
     ],
     "rules": "",
     "nature": "Centre urbain (type γ)",
-    "teaser": "GRUS : LA CITÉ SANS VOIX\nNos éclaireurs ont découvert Xian, une métropole civilisée parfaitement intacte et autonome… mais vidée de toute présence humaine. Investissez sur Grus pour consulter le dossier complet."
+    "teaser": "GRUS — SILENCE À XIAN\nLa cité conserve son alimentation et ses portes restent ouvertes. Aucun habitant ne répond aux appels."
    },
    {
     "id": "grus-1",
@@ -33,7 +33,7 @@
     ],
     "rules": "",
     "nature": "",
-    "teaser": "GRUS : ARCHIVE TROUBLANTE À XIAN\nUn document inquiétant a été exhumé de la bibliothèque déserte de Xian. Son contenu évoque une présence tapie dans l'ombre."
+    "teaser": "GRUS — FEUILLET SANS SIGNATURE\nUn texte a été retrouvé dans une bibliothèque épargnée. Son origine et sa date restent inconnues."
    },
    {
     "id": "grus-2",
@@ -44,7 +44,7 @@
     "images": [],
     "rules": "",
     "nature": "Monde sauvage (type ɸλ)",
-    "teaser": "GRUS : SURVIVANTS HOSTILES REPÉRÉS\nLa population disparue de Xian a été localisée à 150 km à l'est, dans un état de régression sauvage. Reclassification planétaire en cours."
+    "teaser": "GRUS — TRACES AUX CONTREFORTS\nLa patrouille Est-04 signale une activité humaine au-delà du périmètre de Xian. Le contact n’a pas encore été établi."
    },
    {
     "id": "grus-3",
@@ -55,7 +55,7 @@
     "images": [],
     "rules": "Choisissez une unité ayant les Traits Solar Auxilia, Imperialis Militia ou la règle spéciale Inductii. Elle gagne la règle spéciale Feral Warriors (voir Liber Militia p.6).",
     "nature": "",
-    "teaser": "GRUS : POTENTIEL DE RECRUTEMENT\nLes tests menés sur les tribus troglodytes de Grus ouvrent de nouvelles perspectives tactiques pour nos forces au sol."
+    "teaser": "GRUS — ÉVALUATION DE TERRAIN\nLe rapport d’observation relève chez certains habitants une résistance inhabituelle aux conditions locales. Une expertise complémentaire est demandée."
    },
    {
     "id": "grus-4",
@@ -66,7 +66,7 @@
     "images": [],
     "rules": "",
     "nature": "",
-    "teaser": "GRUS : DOSSIER ÉCARLATE DÉBLOQUÉ\nL'enquête sur l'effondrement de Xian touche au cœur d'un secret impérial que quelqu'un a tenté d'effacer à jamais."
+    "teaser": "GRUS — RÉVISION DU DOSSIER XIAN\nUne pièce d’archive contredit la chronologie retenue jusqu’ici. La note ne porte aucun nom d’autorité."
    }
   ]
  },
@@ -91,7 +91,7 @@
     ],
     "rules": "",
     "nature": "",
-    "teaser": "PHOENIX : UN ÉDEN TROP CALME\nUn monde tempéré et parfaitement intact, isolé derrière une ceinture d'astéroïdes. Trop pur pour être le fruit du hasard."
+    "teaser": "PHOENIX — CARTOGRAPHIE INITIALE\nLes cartes confirment une biosphère tempérée remarquablement préservée. Un relevé antérieur au débarquement figure déjà au dossier ; la synchronisation reste à vérifier."
    },
    {
     "id": "phoenix-1",
@@ -105,7 +105,7 @@
     ],
     "rules": "Votre Détachement Principal gagne un Choix de Support. Ce Choix ne peut servir qu'à sélectionner une unité d'Apothicaire.",
     "nature": "",
-    "teaser": "PHOENIX : APPEL DU MAÎTRE APOTHICAIRE\nUne piste liée aux théories de la IIIème Légion mobilise nos Apothicaires sur Phoenix. De nouvelles ressources médicales sont débloquées."
+    "teaser": "PHOENIX — REQUÊTE DU SERVICE MÉDICAL\nLe maître apothicaire Asclépios demande l’accès à plusieurs pièces récupérées sur place. Le détail de sa requête est réservé au commandement."
    },
    {
     "id": "phoenix-2",
@@ -119,7 +119,7 @@
     ],
     "rules": "",
     "nature": "Laboratoire génétique (type ρ)",
-    "teaser": "PHOENIX : LE LABORATOIRE CACHÉ\nNos équipes ont mis au jour un complexe génétique souterrain intact, contenant des plans d'implants Astartes inédits."
+    "teaser": "PHOENIX — ACCÈS SOUTERRAIN\nUne entrée dissimulée sous la végétation conduit à un complexe intact. Plusieurs sections de son index ont été retirées."
    },
    {
     "id": "phoenix-3",
@@ -130,7 +130,7 @@
     "images": [],
     "rules": "Une unité Astartes de votre armée gagne la règle spéciale Expendable (1) (Sacrifiable (1)).",
     "nature": "",
-    "teaser": "PHOENIX : PROTOCOLES DE MATURATION ACCÉLÉRÉE\nMalgré des essais périlleux sur le Magnificat, nos généticiens ont mis au point une nouvelle méthode d'implantation rapide."
+    "teaser": "PHOENIX — NOTES DE LABORATOIRE\nLe journal clinique décrit des essais menés selon un protocole dont certains termes sont absents des glossaires locaux."
    },
    {
     "id": "phoenix-4",
@@ -141,7 +141,7 @@
     "images": [],
     "rules": "Tous les Choix de Troupes de votre Détachement Principal sont des Choix Principaux (comme pour les Primarques).",
     "nature": "",
-    "teaser": "PHOENIX : L'HÉRITAGE DES SÉLÉNIENS\nUne percée génétique sans précédent vient d'être accomplie dans les profondeurs de Phoenix. Nos troupes en ressortent transfigurées."
+    "teaser": "PHOENIX — TRANSMISSION D’ASCLÉPIOS\nUne correspondance entre plusieurs fragments vient d’être relevée. Asclépios demande que les originaux soient conservés sans correction."
    }
   ]
  },
@@ -165,7 +165,7 @@
     ],
     "rules": "",
     "nature": "",
-    "teaser": "SCORPIUS IV : UN CHAMP DE TIR À L'ÉCHELLE D'UN MONDE\nCe monde mort n'a pas été détruit par une guerre : la géométrie de ses cratères évoque un pas de tir classifié."
+    "teaser": "SCORPIUS IV — GÉOMÉTRIE DES CRATÈRES\nLes impacts suivent une distribution trop régulière pour être attribuée aux seuls combats. Les équipes demandent l’accès au secteur central."
    },
    {
     "id": "scorpius-2",
@@ -176,7 +176,7 @@
     "images": [],
     "rules": "Peut récupérer une info d'une autre planète de rang équivalent.",
     "nature": "",
-    "teaser": "SCORPIUS IV : RÉSEAU D'ÉCOUTE RÉACTIVÉ\nUn bunker de télémétrie encore fonctionnel permet d'intercepter les transmissions d'une autre planète du secteur."
+    "teaser": "SCORPIUS IV — SIGNAL SOUS LE BASALTE\nUn poste de mesure a transmis une courte séquence après sa remise sous tension. Les coordonnées associées ne figurent pas sur les cartes."
    },
    {
     "id": "scorpius-3",
@@ -187,7 +187,7 @@
     "images": [],
     "rules": "Dotation : le gagnant du lot disposera de Grenades Vortex dans la suite de la campagne. Les détails lui sont remis en main propre par les organisateurs.",
     "nature": "Pas de tir d'artillerie impériale",
-    "teaser": "SCORPIUS IV : LE POLYGONE ET SA CACHE\nLes munitions exhumées portent les sceaux de l'Ordonnance Impériale. Une soute scellée contenait des armes prohibées.",
+    "teaser": "SCORPIUS IV — CAISSE SOUS SCELLÉS\nUne caisse porte le sceau de l’Ordonnance impériale et un inventaire incomplet. Son ouverture reste soumise au contrôle du commandement.",
     "prize": "Des Grenades Vortex (lot pour un seul joueur, tiré au sort)"
    },
    {
@@ -201,7 +201,7 @@
     ],
     "rules": "",
     "nature": "",
-    "teaser": "SCORPIUS IV : ARCHIVES DU CRATÈRE ZÉRO\nLe bunker central du polygone de tir a livré les journaux d'une arme orbitale expérimentale et des clés de commandement."
+    "teaser": "SCORPIUS IV — REGISTRE DU CRATÈRE ZÉRO\nLe registre central contient une entrée effacée et une autorisation déjà validée. Son origine ne figure dans aucun des index consultés."
    }
   ]
  },
@@ -225,7 +225,7 @@
     ],
     "rules": "",
     "nature": "Monde hostile (type δτ)",
-    "teaser": "CANCER : L'ANOMALIE DES CHANTIERS NAVALS\nL'explosion d'un moteur Warp a ravagé les cales sèches et ouvert une anomalie instable au-dessus de la planète."
+    "teaser": "CANCER — ALERTE DE NAVIGATION\nUne perturbation demeure au-dessus des cales sèches. Les relevés d’approche et les cartes impériales ne décrivent pas le même relief."
    },
    {
     "id": "cancer-1",
@@ -236,7 +236,7 @@
     "images": [],
     "rules": "",
     "nature": "",
-    "teaser": "CANCER : DÉPÔTS DE FORTIFICATIONS INTACTS\nDes réserves de matériel lourd et de fortifications ont été sécurisées sous les chantiers navals."
+    "teaser": "CANCER — DÉPÔT K-04\nUne voûte intacte a été ouverte sous les chantiers. Les équipes inventorient son contenu avant toute redistribution."
    },
    {
     "id": "cancer-2",
@@ -249,7 +249,7 @@
     ],
     "rules": "Dotation : le gagnant du lot pourra jouer le Land Speeder Tempest dans la suite de la campagne. Les plans et détails lui sont remis en main propre par les organisateurs.",
     "nature": "",
-    "teaser": "CANCER : UN HANGAR ÉPARGNÉ\nDans les chantiers navals, un hangar de maintenance a livré les schémas d'un intercepteur antigrav blindé.",
+    "teaser": "CANCER — JOURNAL DU HANGAR H-12\nLes registres de maintenance indiquent qu’un appareil attend ici depuis plus longtemps que ne le permettent les archives du chantier.",
     "prize": "Un Land Speeder Tempest (lot pour un seul joueur, tiré au sort)"
    },
    {
@@ -264,7 +264,7 @@
     ],
     "rules": "La faille Warp s'est ouverte : les Démons de la Tempête de la Ruine sont désormais jouables.",
     "nature": "Faille Warp (type Ω)",
-    "teaser": "CANCER : LA FAILLE S'EST OUVERTE !\nUne seconde détonation Warp a déchiré le ciel de Cancer. La Tempête de la Ruine se déverse sur le secteur !"
+    "teaser": "CANCER — QUARANTAINE RENFORCÉE\nUne secousse a modifié les mesures de la faille. L’équipe de confinement demande le maintien du périmètre et la suspension des communications non essentielles."
    },
    {
     "id": "cancer-4",
@@ -277,7 +277,7 @@
     ],
     "rules": "Dotation : le gagnant du lot pourra jouer le Stormraven dans la suite de la campagne. Les plans et détails lui sont remis en main propre par les organisateurs.",
     "nature": "",
-    "teaser": "CANCER : UN CANONNIÈRE DANS LA GLACE\nSous les décombres des cales sèches, une canonnière lourde attendait, intacte, moteurs en stase.",
+    "teaser": "CANCER — CALE SÈCHE 9\nUne coque a été repérée sous les décombres, toujours retenue par ses berceaux. Le rapport d’état est en cours de vérification.",
     "prize": "Un Stormraven (lot pour un seul joueur, tiré au sort)"
    }
   ],
@@ -301,7 +301,7 @@
     "images": [],
     "rules": "",
     "nature": "",
-    "teaser": "UNICORNIS : ONZE FORGES DANS LA STEPPE\nOnze complexes industriels défendus par des serviteurs en protocole Protector quadrillent le continent sud."
+    "teaser": "UNICORNIS — RELEVÉ DES STEPPES\nPlusieurs complexes ponctuent le sud selon une distribution presque régulière. Les manifestes de construction disponibles n’en mentionnent aucun."
    },
    {
     "id": "unicornis-1",
@@ -314,7 +314,7 @@
     ],
     "rules": "Dotation : le gagnant du lot pourra jouer le Repulsor dans la suite de la campagne. Les plans et détails lui sont remis en main propre par les organisateurs.",
     "nature": "",
-    "teaser": "UNICORNIS : PLANS D'UN CHÂSSIS ANTIGRAV\nLe Complexe Sud-03 a livré les schémas d'un blindé expérimental inconnu des arsenaux standards.",
+    "teaser": "UNICORNIS — ARCHIVE DU COMPLEXE SUD-03\nUne chambre forte a livré des plans et des notes de correction. Les copies restent scellées au poste de commandement.",
     "prize": "Un Repulsor (lot pour un seul joueur, tiré au sort)"
    },
    {
@@ -328,7 +328,7 @@
     ],
     "rules": "Dotation : le gagnant du lot pourra jouer le Razorback dans la suite de la campagne. Les plans et détails lui sont remis en main propre par les organisateurs.",
     "nature": "Monde féodal (type μ)",
-    "teaser": "UNICORNIS : COUVERTURE FÉODALE ET CHÂSSIS RAZORBACK\nUnicornis cache une population féodale autour de ses forges secrètes — et une chaîne d'assemblage de Razorbacks.",
+    "teaser": "UNICORNIS — CONTACT AU-DELÀ DES FORGES\nDes foyers et des sentiers ont été observés hors du périmètre industriel. Les équipes préparent une approche prudente.",
     "prize": "Un Razorback (lot pour un seul joueur, tiré au sort)"
    },
    {
@@ -340,7 +340,7 @@
     "images": [],
     "rules": "",
     "nature": "",
-    "teaser": "UNICORNIS : DES DOSSIERS QUI N'AURAIENT PAS DÛ EXISTER\nLes archives portent l'empreinte de l'ambassadrice du Fabricator-General Kane, pourtant bien postérieure."
+    "teaser": "UNICORNIS — EMPREINTE D’ARCHIVE\nUn sceau d’authentification a été relevé sur des pièces datées d’une période incompatible avec la campagne. Son propriétaire reste inconnu."
    },
    {
     "id": "unicornis-4",
@@ -351,7 +351,7 @@
     "images": [],
     "rules": "Dotation : le gagnant du lot pourra jouer le Land Raider Redeemer dans la suite de la campagne. Les plans et détails lui sont remis en main propre par les organisateurs.",
     "nature": "",
-    "teaser": "UNICORNIS : UN LAND RAIDER D'ASSAUT\nLe dernier complexe renfermait une variante du Land Raider conçue pour l'assaut : le Redeemer.",
+    "teaser": "UNICORNIS — COMPLEXE SUD-11\nLa dernière salle de stockage est restée sous atmosphère contrôlée. Les équipes en dressent l’inventaire sans déplacer les pièces.",
     "prize": "Un Land Raider Redeemer (lot pour un seul joueur, tiré au sort)"
    }
   ],
@@ -375,7 +375,7 @@
     "images": [],
     "rules": "",
     "nature": "",
-    "teaser": "DRACO : L'OBSERVATOIRE SILENCIEUX\nUne station de recherche plongée dans le crépuscule, dont les tours semblent attirer des aurores anormales."
+    "teaser": "DRACO — SILENCE DES FLÈCHES\nLa station auxiliaire conserve une alimentation stable et ses observatoires restent orientés vers le secteur. Aucun équipage ne figure au registre."
    },
    {
     "id": "draco-1",
@@ -386,7 +386,7 @@
     "images": [],
     "rules": "",
     "nature": "",
-    "teaser": "DRACO : TOUT LE SECTEUR SUR ÉCOUTE\nDes stations d'écoute pointées vers chaque planète de Smaragdus ont été mises au jour autour de la tour centrale."
+    "teaser": "DRACO — ANTENNES DES CRÊTES\nDes installations périphériques viennent d’être localisées. Leurs antennes couvrent plusieurs mondes, selon un plan absent des cartes."
    },
    {
     "id": "draco-2",
@@ -397,7 +397,7 @@
     "images": [],
     "rules": "",
     "nature": "",
-    "teaser": "DRACO : UN CHŒUR SOUS LA STATION\nDans les Chambres d'Illumination, un chœur astropathique entier s'est éteint à son poste."
+    "teaser": "DRACO — CHAMBRE D’ILLUMINATION\nLe chœur est resté à son poste. Le journal de service s’interrompt au milieu d’une phrase, sans signal d’évacuation."
    },
    {
     "id": "draco-3",
@@ -408,7 +408,7 @@
     "images": [],
     "rules": "",
     "nature": "",
-    "teaser": "DRACO : LE FIL ROUGE DE SMARAGDUS\nLes archives centrales de Draco relient entre eux tous les secrets découverts sur les autres mondes du secteur."
+    "teaser": "DRACO — INDEX CENTRAL\nLes fragments retrouvés relient des relevés issus de plusieurs mondes. L’index mentionne également une pièce absente des inventaires."
    },
    {
     "id": "draco-4",
@@ -421,7 +421,7 @@
     ],
     "rules": "",
     "nature": "",
-    "teaser": "DRACO : CODE IMPÉRIAL ÉMIS !\nLa flèche centrale de Draco s'est réveillée seule et vient d'émettre un signal-code impérial inconnu vers le vide profond."
+    "teaser": "DRACO — ÉMISSION AUTOMATIQUE\nLa flèche centrale vient d’émettre. La séquence a été authentifiée par un protocole impérial que nos services ne reconnaissent pas."
    }
   ]
  },
@@ -445,7 +445,7 @@
     ],
     "rules": "",
     "nature": "Monde hostile (type δτ)",
-    "teaser": "MONDE LEO : LE SEUIL DE CENDRE\nSous une étoile furieuse qui calcine la roche et déchire les fréquences vox, les premières équipes de reconnaissance ont repéré des antennes à demi ensevelies dans la tempête ionique. La chaleur étouffe les moteurs, l'orage aveugle les auspex… mais sous la poussière brûlante, un vieux signal continue d'appeler."
+    "teaser": "LEO I — SIGNAL SOUS LA CENDRE\nUne antenne à demi enfouie continue d’émettre malgré l’orage solaire. La fréquence ne correspond à aucun canal de détresse recensé."
    },
    {
     "id": "leo-0b",
@@ -470,7 +470,7 @@
     ],
     "rules": "Dotation : le gagnant du lot pourra jouer l'armure Mk VI dans la suite de la campagne. Les plans et détails lui sont remis en main propre par les organisateurs.",
     "nature": "",
-    "teaser": "LEO I : VESTIGES DU BARAQUEMENT-CHAPELLE\nUn abri Astartes effacé des registres a été dégagé sous la cendre. Des plans d'armure expérimentale y étaient scellés.",
+    "teaser": "LEO I — ABRI DANS LE BASALTE\nLes fouilles ont dégagé un ancien poste Astartes. Une plaque de données, intacte malgré la chaleur, attend son authentification.",
     "prize": "Le plan de l'armure Mk VI (lot pour un seul joueur, tiré au sort)"
    },
    {
@@ -485,7 +485,7 @@
     ],
     "rules": "Dotation : le gagnant du lot pourra jouer l'armure Mk VII dans la suite de la campagne. Les plans et détails lui sont remis en main propre par les organisateurs.",
     "nature": "",
-    "teaser": "LEO I : ARMURERIE ASTARTES EXHUMÉE\nUne armurerie souterraine a livré de nouveaux schémas d'armure énergétique d'une génération encore inconnue des Légions.",
+    "teaser": "LEO I — DONNÉES DE L’ARMURERIE\nLes râteliers sont vides ; les systèmes de stockage ont conservé leurs archives. Le service d’authentification signale une référence inconnue.",
     "prize": "Le plan de l'armure Mk VII (lot pour un seul joueur, tiré au sort)"
    },
    {
@@ -497,7 +497,7 @@
     "images": [],
     "rules": "",
     "nature": "",
-    "teaser": "LEO I : ÉCHO DU MOYEN-ÂGE TECHNOLOGIQUE\nLes décombres d'un sanctuaire scellé portent les traces d'une relique antérieure à l'Imperium lui-même."
+    "teaser": "LEO I — ÉCART CHRONOMÉTRIQUE\nLes chronomètres d’une chambre close ne s’accordent pas. Tous ont perdu le même intervalle, malgré des mécanismes distincts."
    },
    {
     "id": "leo-4",
@@ -511,7 +511,7 @@
     ],
     "rules": "",
     "nature": "Monde-forteresse Astartes",
-    "teaser": "LEO I : LA FORTERESSE-MONASTÈRE\nUne forteresse-monastère Astartes intacte et lourdement défendue vient d'être localisée au cœur des canyons solaires !"
+    "teaser": "LEO I — POSITION FORTIFIÉE\nUne structure de grande taille a été confirmée dans les canyons. Ses batteries restent actives ; l’escadrille a interrompu son approche."
    }
   ],
   "fx": "solar",

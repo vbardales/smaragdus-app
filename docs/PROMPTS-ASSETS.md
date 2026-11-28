@@ -200,3 +200,20 @@ Subjects:
 - Tanks: `a Land Raider` / `a Land Raider Proteus in renegade colours, clean armour, no spikes and no skull`.
 - Flyers: `a Storm Eagle gunship in flight` / `a Thunderhawk gunship in flight, renegade colours, clean metal, no spikes and no skulls`.
 - Titans: `an Imperial Warhound Titan, bipedal, front view` / `a Warlord Titan in renegade colours, front view, clean armour, no spikes`.
+
+## 8. Micro-units for the campaign map
+
+Eight small transparent map sprites live in `public/img/units/micro-map/`. They are cropped from one generated sheet and exported as 128×128 WebP, intended to render at roughly 8–12 px so they read as tiny activity markers among the planets.
+
+| File | Subject |
+|---|---|
+| `squad.webp` | three Space Marines on patrol |
+| `tank.webp` | compact tracked tank, cannon right |
+| `gunship.webp` | swept-wing gunship, nose right |
+| `artillery.webp` | heavy artillery emplacement, barrel right |
+| `bunker.webp` | compact fortified bunker, top-down |
+| `drop-pod.webp` | five-sided drop pod, top-down |
+| `titan.webp` | bipedal Titan, high three-quarter view |
+| `relay.webp` | fortified command and communications relay |
+
+Generation brief: eight separate objects in a 4×2 transparent grid; consistent grimdark Horus Heresy miniature style, muted ivory steel and aged brass, bold silhouettes, no scenery, labels, grid lines or borders. They are assets only; stable placement and map rendering remain to be wired and reviewed.

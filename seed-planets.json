@@ -98,7 +98,7 @@
     "threshold": 40,
     "label": "Palier 1",
     "title": "Un slot d'Apothicaire gratuit dans le Détachement Principal",
-    "fluff": "PIÈCE JOINTE : requête du Maître Apothicaire Asclépios au commandement.\n\nJe demande l'autorisation de mobiliser un Apothicaire pour rechercher un laboratoire génétique sur Phoenix. Un environnement aussi peu pollué permettrait d'étudier les implants transhumains sans les variables propres aux mondes industriels. Les coordonnées du site restent à établir ; je requiers l'appui de confrères spécialisés.",
+    "fluff": "PIÈCE JOINTE : requête du Maître Apothicaire Asclépios au commandement.\nVISUEL AJOUTÉ : pict-capture interprétatif de Fabius Bile en tant qu'Apothicaire des Emperor’s Children pendant l’Hérésie ; ce n’est pas une représentation officielle de son apparence.\n\nJe demande l'autorisation de mobiliser un Apothicaire pour rechercher un laboratoire génétique sur Phoenix. Un environnement aussi peu pollué permettrait d'étudier les implants transhumains sans les variables propres aux mondes industriels. Les coordonnées du site restent à établir ; je requiers l'appui de confrères spécialisés.",
     "images": [
      "/img/phoenix-apothecary.jpg",
      "/img/evidence/phoenix-fabius-bile-heresy-report-01.jpg"

@@ -454,6 +454,36 @@ test('wheel: a lock tier or a tier without lot cannot be drawn', async () => {
   assert.match((await admin('POST', '/api/admin/lot-spin', { planetId: 'nope', tierId: 'x' })).json.error, /Lot inconnu/);
 });
 
+// ---------- end of the campaign ----------
+test('end of the campaign: investments close for everyone, the lots page opens, the admin can reopen', async () => {
+  const p = byFaction('loyalist')[8];
+  await give(p, 10);
+  assert.equal((await api('', 'GET', '/api/public')).json.ended, false);
+  assert.equal((await api(p.code, 'POST', '/api/admin/campaign-end')).status, 403, 'players cannot end the campaign');
+  assert.ok(!('lotsDone' in (await api(p.code, 'GET', '/api/state')).json), 'no lots page while it runs');
+  assert.equal((await admin('POST', '/api/admin/campaign-end')).status, 200);
+  assert.equal((await api('', 'GET', '/api/public')).json.ended, true, 'visitors are told');
+  const s = (await api(p.code, 'GET', '/api/state')).json;
+  assert.equal(s.ended, true);
+  assert.ok(Array.isArray(s.lotsDone), 'the lots page is open for the players');
+  assert.ok(s.lotsDone.every((l) => !('prize' in l) && !('tierId' in l && /Mk|armure|Razorback/.test(JSON.stringify(l)))), 'never what the lot is');
+  assert.match((await invest(p, 'grus-loyalist', 1)).json.error, /terminée/);
+  assert.match((await admin('POST', '/api/allocate', { playerId: p.id, targetId: 'grus-loyalist', amount: 1 })).json.error, /terminée/);
+  assert.equal((await admin('POST', '/api/admin/campaign-reopen')).status, 200);
+  assert.equal((await api('', 'GET', '/api/public')).json.ended, false);
+  assert.equal((await invest(p, 'grus-loyalist', 1)).json.ok, true, 'investing works again once reopened');
+});
+
+// a cheap safety net for the single-file front: it must parse, and every function the page calls by name must exist
+test('the page script parses and defines the functions it relies on', async () => {
+  const html = fs.readFileSync(path.join(root, 'public', 'index.html'), 'utf8');
+  const script = html.slice(html.indexOf('<script>') + 8, html.lastIndexOf('</script>'));
+  assert.doesNotThrow(() => new Function(script), 'the page script has a syntax error');
+  for (const name of ['render', 'refresh', 'checkWheel', 'showWheel', 'drawWheel', 'lotsDialog', 'lotsPlayerDialog', 'applyEnded', 'fluffNodes', 'flagNodes', 'planetBg', 'launchPod', 'drawFleet', 'investRow', 'openMail', 'fillSpecPlanet']) {
+    assert.ok(script.includes('function ' + name + '(') || script.includes('const ' + name + ' ='), 'missing: ' + name);
+  }
+});
+
 test('the visitor history of a subject: plain sentences, no player, no figure', async () => {
   const p = byFaction('renegade')[3];
   await give(p, 5);

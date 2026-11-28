@@ -133,3 +133,9 @@ Last update: 2026-11-28.
 ## Cleanup
 
 - [ ] Untracked source images at the repo root (planet captures, `horus2`, `horusEye`, aquila files, `players.csv` which is unrelated code): confirm, then delete or move out.
+
+## Incident 2026-11-28 (night)
+
+- [x] The commit b6b3d1a (passive destroy power) removed by mistake the wheel code from the page (`checkWheel`, `lotsDialog`... undefined): the whole signed-in page failed to render until the fix. Restored, and a test now checks that the page script parses and defines the functions it relies on.
+- [x] End of campaign: admin button "🏁 Fin de campagne" (and "↺ Rouvrir la campagne"): investments closed for everyone (server refuses), banner "Campagne terminée" on the map for all, ships and orbits frozen, no more pods, scribes speak a last time, the lots page opens for the players (winners by fluff name, never what the lot is). Tested.
+- [x] Phoenix: the new Fabius Bile visual (Numa) attached to the Apothecary tier with its caption; the secret master note (`docs/FLUFF-PALIERS.md`) is git-ignored and never published.

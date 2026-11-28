@@ -139,6 +139,7 @@ const wipeSide = (p) => { // the camp whose points the player's legion can destr
 };
 
 function allocate(p, target, amount) {
+  if (S.ended) throw new Error('La campagne est terminée : les investissements sont fermés');
   if (!Number.isInteger(amount) || amount <= 0) throw new Error('Montant invalide');
   if (target.kind !== 'gauge') throw new Error('Choisissez un camp (loyaliste ou renégat)');
   const avail = p.points - spent(p);
@@ -320,6 +321,8 @@ function view(role, me) {
     }).filter(Boolean).reverse();
   }
   if (me || isAdmin) out.wheel = wheelView();
+  out.ended = !!S.ended;
+  if (S.ended && (me || isAdmin)) out.lotsDone = S.targets.filter((t) => t.kind === 'planet').flatMap((t) => t.tiers.filter((pa) => pa.prize && pa.unlocked && pa.winnerSide).map((pa) => ({ planetName: t.name, tierId: pa.id, planetId: t.id, drawn: !!pa.winnerId, winner: pa.winnerName || null, real: pa.winnerId ? S.players[pa.winnerId]?.name || null : null })));
   { const { planets, share, idle, fx } = frontOf(); out.front = { planets: planets.map(({ id, x, y, share, ships, flags }) => ({ id, x, y, share, ships, flags })), share, idle, fx }; }
   if (isAdmin) {
     out.mailEnabled = mailEnabled;
@@ -381,7 +384,7 @@ function frontOf() {
   const sum = (k) => planets.reduce((n, p) => n + p[k], 0);
   const tot = { loyalist: sum('_l'), renegade: sum('_r'), tiersLoyalist: sum('_tl'), tiersRenegade: sum('_tr') };
   return { planets: planets.map(({ _l, _r, _tl, _tr, ...p }) => p), share: tot.loyalist + tot.renegade ? tot.loyalist / (tot.loyalist + tot.renegade) : null,
-    idle: Object.values(S.players).filter((p) => p.points - spent(p) > 0).length, chronicle: chronicle(planets, tot), camps: campsOf(planets, events), legions: legionsOf(planets, events),
+    idle: Object.values(S.players).filter((p) => p.points - spent(p) > 0).length, chronicle: chronicle(planets, tot), camps: campsOf(planets, events), legions: legionsOf(planets, events), ended: !!S.ended,
     fx: recentFx(), bubbles: recentBubbles() };
 }
 const publicView = frontOf;
@@ -799,6 +802,14 @@ http.createServer(async (req, res) => {
         p.points += n;
         logEvt(`${n >= 0 ? '+' : ''}${n} points pour ${p.name}`, p.id);
         if (n > 0) stimulate('grant');
+      } else if (route === 'POST /api/admin/campaign-end') { // the end of the campaign: investments close, the lots page opens
+        if (!S.ended) {
+          S.ended = { at: Date.now() };
+          logEvt('La campagne est terminée : les investissements sont fermés', 'public');
+          stimulate('end', { side: 'loyalist', force: true }); stimulate('end', { side: 'renegade', force: true });
+        }
+      } else if (route === 'POST /api/admin/campaign-reopen') {
+        if (S.ended) { S.ended = null; logEvt('La campagne est rouverte', 'public'); }
       } else if (route === 'POST /api/admin/lot-spin') { // launch the wheel (draws once) or show it again with the same result
         const t = S.targets.find((x) => x.id === b.planetId && x.kind === 'planet'), pa = t?.tiers.find((x) => x.id === b.tierId);
         if (!pa) throw new Error('Lot inconnu');
@@ -895,7 +906,7 @@ http.createServer(async (req, res) => {
         for (const t of S.targets) for (const pa of t.tiers) { pa.winnerId = pa.winnerName = pa.winnerSide = null; pa.unlocked = false; pa.camps = []; }
         if (b.deletePlayers) S.players = {};
         else for (const p of Object.values(S.players)) { p.alloc = {}; p.abilityUsed = false; p.inbox = []; }
-        S.log = []; S.logSeq = 0; S.wheel = null; S.fx = []; S.comments = []; S.notes = [];
+        S.log = []; S.logSeq = 0; S.wheel = null; S.ended = null; S.fx = []; S.comments = []; S.notes = [];
         for (const t of S.targets) if (t.kind === 'gauge') t.adjust = 0; // score corrections of the admin go too
         logEvt(b.deletePlayers ? 'RESET complet (joueurs supprimés)' : 'RESET : investissements et gagnants effacés', 'public');
       } else if (route === 'POST /api/admin/delete-player') {

@@ -185,6 +185,8 @@ dialog.planetdlg{width:min(560px,94vw);max-height:88vh;overflow-x:hidden;overflo
 .planetdlg>*:not(.pbg){position:relative;z-index:1}
 dialog.wheeldlg{width:min(720px,96vw);text-align:center}
 dialog.wheeldlg canvas{display:block;margin:6px auto;width:min(52vh,500px);height:auto;max-width:100%;filter:drop-shadow(0 0 14px rgba(224,159,62,.35))}
+.endbar{position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:7;padding:6px 22px;background:#000c;border:1px solid var(--gold);color:var(--gold);font:600 14px var(--display);letter-spacing:.3em;text-transform:uppercase;box-shadow:0 0 22px rgba(224,159,62,.35);pointer-events:none;white-space:nowrap}
+body.ended #map .orbit,body.ended #map .roam{animation-play-state:paused}body.ended #map .bubble{display:none}
 .wheel-result{min-height:92px;margin:6px 0}.wheel-result .big{font:700 clamp(18px,3.4vw,28px) var(--display);color:var(--gold);text-shadow:0 0 14px rgba(224,159,62,.5)}.wheel-result .small{font-size:12px;opacity:.7}
 .wheel-result.pop .big{animation:popin .6s ease-out}@keyframes popin{from{transform:scale(.5);opacity:0}to{transform:scale(1);opacity:1}}
 .lotrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;text-align:left;padding:6px 8px;border-top:1px solid var(--line)}.lotrow.off{opacity:.45}
@@ -528,7 +530,7 @@ async function refresh() {
   }
   localStorage.setItem('smg-token', token);
   try { announce(state); } catch (e) { reportBug(e); }
-  try { checkWheel(state); } catch (e) { reportBug(e); }
+  try { checkWheel(state); applyEnded(state.ended); } catch (e) { reportBug(e); }
   $('#login').classList.add('hide'); $('#app').classList.remove('hide');
   try { render(); } catch (e) { reportBug(e); }
 }
@@ -547,6 +549,7 @@ async function refreshSpectator() {
   }
   $('#login').classList.add('hide'); $('#app').classList.remove('hide');
   document.body.classList.add('spectator'); document.body.classList.remove('isadmin');
+  applyEnded(pub.ended);
   $('#who').replaceChildren(roleBadge('Observateur'), h('button', { onclick: leaveSpectator }, 'Quitter la console'));
   applyLabels();
   const map = $('#map'); map.querySelectorAll('.spot').forEach((e) => e.remove()); fitFleet();
@@ -803,7 +806,7 @@ function drawFleet(f) {
 
 // drop pods: every few seconds a ship that orbits a planet releases a pod, which falls on the planet and flashes
 function launchPod() {
-  if (document.hidden || fxOff || !lastFleet || matchMedia('(prefers-reduced-motion: reduce)').matches || fleetEl.querySelectorAll('.pod').length >= 4) return;
+  if (document.body.classList.contains('ended') || document.hidden || fxOff || !lastFleet || matchMedia('(prefers-reduced-motion: reduce)').matches || fleetEl.querySelectorAll('.pod').length >= 4) return;
   const ships = [...fleetEl.querySelectorAll('.orbit-w .orbit i')];
   if (!ships.length) return;
   const ship = ships[Math.floor(Math.random() * ships.length)], w = ship.closest('.orbit-w');
@@ -870,9 +873,93 @@ function fillLog() {
   $('#log').replaceChildren(...list.map((l) => h('div', {}, h('span', { class: 'dim' }, (l.n ? `#${l.n} · ` : '') + new Date(l.t).toLocaleTimeString() + ' '), isAdmin && names[l.scope] && !l.text.includes(names[l.scope]) ? h('b', {}, names[l.scope] + ' — ') : null, l.text)), ...(isAdmin && !list.length ? [h('p', { class: 'dim' }, 'Aucune entrée.')] : []));
 }
 
+// ---------- wheel of lots: everyone who helped unlock a level is on it, the admin launches it, the server has already chosen ----------
+let wheelAnim = 0, lastWheelKey = '';
+function drawWheel(canvas, entries, angle) {
+  const c = canvas.getContext('2d'), W = canvas.width, R = W / 2 - 8, cx = W / 2;
+  c.clearRect(0, 0, W, W);
+  const cols = ['#5a4320', '#7a2a1f', '#3a3f55', '#6b5a2a', '#4a2e3c', '#2f4a3c'];
+  let a0 = angle - Math.PI / 2;
+  entries.forEach((e, i) => {
+    const a1 = a0 + e.share * Math.PI * 2;
+    c.beginPath(); c.moveTo(cx, cx); c.arc(cx, cx, R, a0, a1); c.closePath();
+    c.fillStyle = cols[i % cols.length]; c.fill(); c.strokeStyle = '#e6c36a'; c.lineWidth = 1.5; c.stroke();
+    if (e.share > 0.045) { // the name along the slice, when it fits
+      c.save(); c.translate(cx, cx); c.rotate((a0 + a1) / 2); c.textAlign = 'right'; c.fillStyle = '#f4e6c4'; c.font = `${Math.max(11, Math.min(17, e.share * 140))}px Georgia`;
+      c.fillText(e.label.length > 22 ? e.label.slice(0, 21) + '…' : e.label, R - 12, 5); c.restore();
+    }
+    a0 = a1;
+  });
+  c.beginPath(); c.arc(cx, cx, 16, 0, 7); c.fillStyle = '#14110c'; c.fill(); c.strokeStyle = '#e6c36a'; c.stroke();
+  c.beginPath(); c.moveTo(cx - 13, 2); c.lineTo(cx + 13, 2); c.lineTo(cx, 30); c.closePath(); c.fillStyle = '#e0452f'; c.fill(); c.strokeStyle = '#000'; c.stroke(); // the pointer, at the top
+}
+// the final angle puts the middle of the winner's slice under the pointer
+function wheelTarget(w) {
+  let before = 0; for (let i = 0; i < w.winner; i++) before += w.entries[i].share;
+  const mid = (before + w.entries[w.winner].share / 2) * Math.PI * 2, jitter = (Math.sin(w.winner * 12.9898 + w.entries.length) * 0.5) * w.entries[w.winner].share * Math.PI * 2 * 0.6;
+  return Math.PI * 2 * 6 - mid + jitter;
+}
+function showWheel(w, replay) {
+  document.querySelector('dialog.wheelshow')?.remove(); cancelAnimationFrame(wheelAnim);
+  const canvas = h('canvas', { width: 560, height: 560 }), result = h('div', { class: 'wheel-result' });
+  const dlg = h('dialog', { class: 'wheeldlg wheelshow' }, h('h2', {}, 'Roue des lots — ', w.planetName), canvas, result, h('button', { onclick: () => dlg.close() }, 'Fermer'));
+  dlg.onclose = () => { cancelAnimationFrame(wheelAnim); dlg.remove(); };
+  document.body.append(dlg); dlg.showModal();
+  const win = w.entries[w.winner], target = wheelTarget(w), total = 7000, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const done = () => { drawWheel(canvas, w.entries, target); result.className = 'wheel-result pop'; result.replaceChildren(h('div', { class: 'big' }, '🏆 ', win.label), h('div', { class: 'small' }, win.real), h('p', { class: 'dim' }, 'Le lot sera remis par les organisateurs.')); };
+  if (reduce || !replay) return done();
+  result.replaceChildren(h('p', { class: 'dim' }, 'La roue tourne…'));
+  const t0 = performance.now() - Math.min(w.age, 6) * 1000; // a screen opened late joins the spin where it is
+  const step = (now) => { const k = Math.min(1, (now - t0) / total); drawWheel(canvas, w.entries, target * (1 - Math.pow(1 - k, 3))); if (k < 1) wheelAnim = requestAnimationFrame(step); else done(); };
+  wheelAnim = requestAnimationFrame(step);
+}
+// a wheel launched a few seconds ago opens by itself on every signed-in screen; the same one is never replayed twice
+function checkWheel(st) {
+  const w = st.wheel;
+  if (!w) return;
+  const key = String(w.id);
+  const fresh = w.age < 8;
+  if (fresh && key !== lastWheelKey && !document.querySelector('dialog.wheelshow[open]')) { lastWheelKey = key; showWheel(w, true); }
+}
+// the lots, for the admin: launch the wheel, show it again, unlock a lot
+function lotsDialog() {
+  const dlg = h('dialog', { class: 'wheeldlg' }, h('h2', {}, 'Lots à attribuer'));
+  const list = state.lots || [];
+  if (!list.length) dlg.append(h('p', { class: 'dim' }, 'Aucun lot défini.'));
+  for (const l of list) {
+    const name = `${l.planetName}, palier ${l.threshold}`;
+    dlg.append(h('div', { class: 'lotrow' + (l.unlocked ? '' : ' off') },
+      h('span', {}, h('b', {}, name), ' — ', l.prize.replace(/\s*\(.*$/, ''), h('br'), h('span', { class: 'dim' }, !l.unlocked ? 'pas encore débloqué' : l.drawn ? `tiré : ${l.winnerName}` : `${l.participants} participant${l.participants > 1 ? 's' : ''}`)),
+      h('span', {}, l.unlocked ? h('button', { onclick: async () => { dlg.close(); await act('POST', '/api/admin/lot-spin', { planetId: l.planetId, tierId: l.tierId }); } }, l.drawn ? 'Montrer la roue' : '🎡 Lancer la roue') : null, ' ',
+        l.drawn ? h('button', { title: 'Annule le tirage : le prochain lancement tirera de nouveau', onclick: () => confirm(`Déverrouiller ce lot (${name}) ? Le gagnant actuel (${l.winnerName}) est annulé et la roue pourra être relancée.`) && act('POST', '/api/admin/lot-reset', { planetId: l.planetId, tierId: l.tierId }).then(() => dlg.close()) }, 'Déverrouiller') : null)));
+  }
+  dlg.append(h('p', { style: 'margin-top:10px' }, h('button', { onclick: () => dlg.close() }, 'Fermer')));
+  dlg.onclose = () => dlg.remove();
+  document.body.append(dlg); dlg.showModal();
+}
+
+// the end of the campaign: a banner over the map, the movements stop (ships stay where they are), the lots page opens for everyone
+function applyEnded(ended) {
+  document.body.classList.toggle('ended', !!ended);
+  const wrap = document.querySelector('#mapwrap');
+  wrap.querySelector('.endbar')?.remove();
+  if (ended) wrap.append(h('div', { class: 'endbar', role: 'status' }, 'Campagne terminée'));
+}
+// for the players: the lots and who won them (the winner's fluff name, the real name in small, never what the lot is)
+function lotsPlayerDialog() {
+  const dlg = h('dialog', { class: 'wheeldlg' }, h('h2', {}, 'Lots de la campagne'));
+  const list = state.lotsDone || [];
+  if (!list.length) dlg.append(h('p', { class: 'dim' }, 'Aucun lot à attribuer.'));
+  for (const l of list) dlg.append(h('div', { class: 'lotrow' }, h('span', {}, h('b', {}, 'Lot — ', l.planetName)), h('span', {}, l.drawn ? h('span', {}, '🏆 ', l.winner, ' ', h('span', { class: 'dim' }, '(' + l.real + ')')) : h('span', { class: 'dim' }, 'le tirage n’a pas encore eu lieu'))));
+  dlg.append(h('p', { style: 'margin-top:10px' }, state.wheel ? [h('button', { onclick: () => { dlg.close(); showWheel(state.wheel, false); } }, '🎡 Revoir la dernière roue'), ' '] : null, h('button', { onclick: () => dlg.close() }, 'Fermer')));
+  dlg.onclose = () => dlg.remove();
+  document.body.append(dlg); dlg.showModal();
+}
+
 function render() {
   const s = state, isAdmin = s.role === 'admin';
-  $('#who').replaceChildren(...[roleBadge(isAdmin ? 'Maître de Campagne' : 'Joueur · ' + state.me.name), isAdmin ? h('button', { onclick: lotsDialog }, '🎡 Lots') : (state.wheel ? h('button', { onclick: () => showWheel(state.wheel, false) }, '🎡 Roue') : null), isAdmin ? h('button', { id: 'cfg-toggle', 'aria-expanded': String(configOpen), onclick: toggleConfig }, configOpen ? 'Replier la configuration ▴' : 'Configuration ▾') : null, h('button', { onclick: () => { localStorage.removeItem('smg-token'); token = ''; location.href = location.pathname; } }, 'Quitter la console')].filter(Boolean));
+  $('#who').replaceChildren(...[roleBadge(isAdmin ? 'Maître de Campagne' : 'Joueur · ' + state.me.name), isAdmin ? h('button', { onclick: lotsDialog }, '🎡 Lots') : (state.ended ? h('button', { onclick: lotsPlayerDialog }, '🎡 Lots') : (state.wheel ? h('button', { onclick: () => showWheel(state.wheel, false) }, '🎡 Roue') : null)),
+    isAdmin ? h('button', { onclick: () => (state.ended ? act('POST', '/api/admin/campaign-reopen') : confirm('Clore la campagne ? Les investissements seront fermés pour tous, la carte s’arrête et la page des lots s’ouvre pour les joueurs. Vous pourrez la rouvrir.') && act('POST', '/api/admin/campaign-end')) }, state.ended ? '↺ Rouvrir la campagne' : '🏁 Fin de campagne') : null, isAdmin ? h('button', { id: 'cfg-toggle', 'aria-expanded': String(configOpen), onclick: toggleConfig }, configOpen ? 'Replier la configuration ▴' : 'Configuration ▾') : null, h('button', { onclick: () => { localStorage.removeItem('smg-token'); token = ''; location.href = location.pathname; } }, 'Quitter la console')].filter(Boolean));
 
   const map = $('#map'); map.querySelectorAll('.spot').forEach((e) => e.remove()); fitFleet();
   for (const t of s.targets.filter((t) => t.kind === 'planet')) {
@@ -916,6 +1003,7 @@ function tierBlocks(t) {
 // camp + amount + invest button for a planet; the admin picks the player. A player tied to one camp gets no camp selector.
 let lastAmount = '1'; // kept across live refreshes
 function investRow(t, sel) {
+  if (state.ended) return h('p', { class: 'warn' }, 'La campagne est terminée : les investissements sont fermés.');
   const isAdmin = state.role === 'admin';
   const sides = isAdmin ? ['loyalist', 'renegade'] : state.me.gauges;
   const camp = sides.length > 1 ? h('select', {}, sides.map((x) => h('option', { value: x }, SIDE[x]))) : null;
@@ -1073,6 +1161,8 @@ function fluffNodes(text, vox) {
   return text.split('\n').map((line) => {
     const att = /^PIÈCE JOINTE :\s*(.+)$/.exec(line);
     if (att) return h('div', { class: 'attach' }, h('b', {}, 'Pièce jointe'), ' ', att[1]); // the caption of the document, as the report of a file
+    const vis = /^VISUEL AJOUTÉ :\s*(.+)$/.exec(line);
+    if (vis) return h('div', { class: 'attach' }, h('b', {}, 'Visuel ajouté'), ' ', vis[1]);
     if (!vox && !/^(\[\d\d:\d\d:\d\d\]|\+\+)/.test(line)) return h('div', {}, line || '\u00a0');
     return h('div', { class: 'vox' }, line.split(/(\[\+\+[^\]]*\+\+\])/).map((p) => (p.startsWith('[++') ? h('span', { class: 'noise' }, p) : p)));
   });
@@ -1108,7 +1198,7 @@ function renderInbox() {
       class: 'mail th-' + m.targetId + (read.has(mailKey(m)) ? '' : ' new') + (m.fx ? ' fx-' + m.fx : ''), role: 'button', tabindex: '0', onclick: () => openMail(i),
       onkeydown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openMail(i); } },
     }, h('span', { class: 'dot' }, ico('vox')), h('span', { class: 'from' }, `${m.targetName}${m.teaser ? ' · aperçu' : ''}`), h('span', { class: 'date' }, when(m.t)),
-    h('span', { class: 'subject' }, m.title || m.label), h('span', { class: 'preview' }, (m.fluff || '').replace(/^PIÈCE JOINTE :[^\n]*\n+/, '').replace(/\s+/g, ' '))))) : null,
+    h('span', { class: 'subject' }, m.title || m.label), h('span', { class: 'preview' }, (m.fluff || '').replace(/^PIÈCE JOINTE :[^\n]*\n+/, '').replace(/^VISUEL AJOUTÉ :[^\n]*\n+/, '').replace(/\s+/g, ' '))))) : null,
   ].filter(Boolean));
 }
 

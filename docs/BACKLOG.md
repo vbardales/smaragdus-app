@@ -77,7 +77,9 @@ Last update: 2026-11-28.
 ## Lots (prize draws, one winner each; a wheel page is planned)
 
 - [x] Known lots: Leo 45 = Blueprint armure Mk VI, Leo 105 = Blueprint armure Mk VII, Unicornis 80 = Razorback, Unicornis 330 = Land Raider Redeemer. In `seed-planets.json` (`prize`).
-- [?] Other lots? (list owner: Repulsor, Tempest, Stormraven, Vortex grenade...: camp-wide rule or lot for one player?)
+- [x] Vocabulary (owner): every cell of the rewards table is a "dotation" (what the camp gains at the tier); a "lot" is a physical item for one player of the winning camp, drawn on the wheel.
+- [?] Other lots than Mk6, Mk7, Razorback, Redeemer? (candidates: Repulsor, Tempest, Stormraven, Vortex grenade)
+- [?] What is the camp-wide dotation for the Mk6 and Mk7 blueprints (armour playable for the camp, blueprint handed to one player)?
 - [?] Wheel page: tantièmes = points invested by each player of the winning camp on the planet; admin launches, server draws once, live display for everyone; is the lot text public at the draw?
 - [?] Rate of the destroy power: 1 for 1, or double capped at 50 destroyed (25 spent).
 

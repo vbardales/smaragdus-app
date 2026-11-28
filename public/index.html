@@ -376,6 +376,9 @@ dialog.reader{width:min(720px,94vw);max-height:88vh;overflow-x:hidden;overflow-y
 @keyframes csmoke{0%{transform:translateY(8px) scale(.6);opacity:0}22%{opacity:.85}100%{transform:translateY(-34px) scale(1.6);opacity:0}}
 @media(prefers-reduced-motion:reduce){.cflash,.csmoke,.boom,.puff{display:none}}
 a.btnlink{display:inline-block;padding:6px 8px;border:1px solid var(--line);color:var(--gold);background:var(--input);text-decoration:none;font:inherit}a.btnlink:hover{background:var(--hover);box-shadow:0 0 9px rgba(224,159,62,.35)}
+/* surface forces: tiny shapes around each world, invisible at the normal scale, readable once the map is zoomed (the magnifier brings the ants into focus) */
+.surf{position:absolute;width:calc(8px*var(--u,1));height:calc(8px*var(--u,1));margin:calc(-4px*var(--u,1)) 0 0 calc(-4px*var(--u,1));opacity:calc((var(--z,1) - 1.7) * 1.4);pointer-events:none}
+.surf .tint,.surf>img{width:100%;height:100%;display:block}.surf img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 1px #000)}
 .mytiers{margin-top:10px}.mytiers h3{margin:0 0 4px}.mytier{display:flex;align-items:center;gap:8px;width:100%;text-align:left;margin:2px 0;padding:4px 8px}.mytier .mtflags{margin-left:auto;display:flex;gap:2px}.mytier .mtflags .ico{width:14px;height:14px}.mytier .mtflags .unit{width:16px;height:16px}
 .pflags{position:absolute;left:46%;top:80%;display:flex;gap:4px;align-items:flex-end}.pflags .ico{width:18px;height:18px;filter:drop-shadow(0 0 2px #000)}.pflags .unit{width:22px;height:22px;object-fit:contain;filter:drop-shadow(0 0 2px #000)}
 .reader .head{border-bottom:1px solid var(--rule);padding-bottom:8px;margin-bottom:10px}.reader .meta{font-size:13px;color:var(--dim)}.reader h2{margin:6px 0 2px}
@@ -801,6 +804,7 @@ const unitImg = (n, cls = 'unit', colour = null) => {
   const img = h('img', { class: cls, src: `/img/units/${n}.webp`, alt: '' });
   return colour ? h('span', { class: 'tint', style: `--c:${colour};--m:url(/img/units/${n}.webp)` }, img) : img;
 };
+const SURFACE = ['squad', 'tank', 'artillery', 'squad', 'bunker', 'relay']; // ground forces shown around a world, only readable when the map is zoomed
 const TIER_UNITS = ['banner', 'tank', 'flyer', 'titan', 'titan', 'titan']; // the unit planted for the 1st, 2nd... tier won by a camp
 Promise.all(['ship-1', 'ship-2', 'ship-3', 'pod', ...new Set(TIER_UNITS)].flatMap((k) => ['ly', 'rn'].map((c) => k.startsWith('ship') ? `${k.replace('-', '-' + c + '-')}` : `${k}-${c}`)).map((n) => new Promise((ok) => { const im = new Image(); im.onload = () => { UNITS.add(n); ok(); }; im.onerror = ok; im.src = `/img/units/${n}.webp`; }))).then(() => { fleetSig = ''; if (lastFleet) drawFleet(lastFleet); });
 // tiny ships orbit the planets (more of them as a camp's points grow), flags mark the tiers won, and ships cross the map for the players who still hold points
@@ -814,7 +818,7 @@ function drawFleet(f) {
   const sig = JSON.stringify([f.planets.map((p) => [p.id, p.x, p.y, p.ships, p.flags, p.fleets]), Math.min(f.idle, 10), (f.fx || []).map((x) => x.id)]);
   if (sig === fleetSig) return;
   fleetSig = sig;
-  fleetEl.querySelectorAll('.orbit-w,.orbit,.roam,.flags,.smoke,.bomb,.scorch').forEach((e) => e.remove());
+  fleetEl.querySelectorAll('.surf,.orbit-w,.orbit,.roam,.flags,.smoke,.bomb,.scorch').forEach((e) => e.remove());
   const nodes = [];
   f.planets.forEach((p, pi) => {
     for (const side of ['loyalist', 'renegade']) {
@@ -830,6 +834,16 @@ function drawFleet(f) {
         const ship = unitImg(`ship-${side === 'loyalist' ? 'ly' : 'rn'}-${1 + Math.floor(R() * 3)}`, '', col), dur = 200 + R() * 360, rev = R() < 0.5;
         nodes.push(h('div', { class: 'orbit-w', 'data-p': p.id, 'data-s': side, 'data-c': col, style: `left:${p.x}%;top:${p.y}%;--tilt:${(R() * 180).toFixed(0)}deg;--e:${(0.45 + R() * 0.55).toFixed(2)}` },
           h('div', { class: 'orbit ' + campCls + (rev ? ' rev' : ''), style: `color:${col};--t:${dur.toFixed(0)}s;--r:${(32 + R() * 38 + i * 2).toFixed(0)}px;animation-delay:-${(R() * dur).toFixed(1)}s;animation-direction:${rev ? 'reverse' : 'normal'}` }, ship ? h('i', { class: 'sp' }, ship) : h('i'))));
+      }
+    }
+    // surface forces: ground units of each camp around the world, one more per level of the fleet (squads, tanks, guns, bunkers, relays)
+    for (const side of ['loyalist', 'renegade']) {
+      const legs = p.fleets?.[side] || [];
+      for (let i = 0; i < Math.min(6, p.ships[side]); i++) {
+        const R = rng(hashStr('surf' + p.id + side + i)), kind = SURFACE[(i + pi + (side === 'loyalist' ? 0 : 3)) % SURFACE.length];
+        const col = ARMY_COLORS[legs[i % Math.max(1, legs.length)]] || (side === 'loyalist' ? '#e6c36a' : '#e0452f');
+        const a = R() * Math.PI * 2, r = 3 + R() * 11, img = h('img', { src: `/img/units/micro-map/${kind}.webp`, alt: '', onerror: (e) => e.target.parentElement.remove() });
+        nodes.push(h('div', { class: 'surf', style: `left:calc(${p.x}% + ${(Math.cos(a) * r).toFixed(1)}px);top:calc(${p.y}% + ${(Math.sin(a) * r * 0.85).toFixed(1)}px)` }, h('span', { class: 'tint', style: `--c:${col};--m:url(/img/units/micro-map/${kind}.webp)` }, img)));
       }
     }
     const flags = flagNodes(p.flags, p.fleets);

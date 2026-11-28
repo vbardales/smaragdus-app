@@ -496,6 +496,17 @@ test('the page script parses and defines the functions it relies on', async () =
   }
 });
 
+test('the online help is served and spoils nothing of the campaign', async () => {
+  const res = await fetch(base + '/aide.html');
+  assert.equal(res.status, 200);
+  const html = await res.text();
+  assert.match(html, /Observateur/);
+  assert.ok(!/Razorback|Redeemer|Stormraven|Repulsor|Tempest|Malcador|Tzeentch|Mk ?VI|Vortex|Fabius|Karazantor|Sintarius|Magnificat/i.test(html), 'a secret of the campaign is in the help');
+  assert.ok(!/ADMIN_PASSWORD|api[_-]?key|token/i.test(html), 'a credential word is in the help');
+  const img = await fetch(base + '/img/help/obs-accueil.jpg');
+  assert.equal(img.status, 200);
+});
+
 test('the visitor history of a subject: plain sentences, no player, no figure', async () => {
   const p = byFaction('renegade')[3];
   await give(p, 5);

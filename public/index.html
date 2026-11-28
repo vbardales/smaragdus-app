@@ -375,6 +375,7 @@ dialog.reader{width:min(720px,94vw);max-height:88vh;overflow-x:hidden;overflow-y
 .csmoke{position:absolute;width:34px;height:50px;margin:-25px 0 0 -17px;background:radial-gradient(ellipse at 50% 100%,rgba(130,130,130,.6),rgba(80,80,80,.25) 45%,transparent 70%);filter:blur(2px);opacity:0;pointer-events:none;animation:csmoke var(--d,9s) ease-out infinite}
 @keyframes csmoke{0%{transform:translateY(8px) scale(.6);opacity:0}22%{opacity:.85}100%{transform:translateY(-34px) scale(1.6);opacity:0}}
 @media(prefers-reduced-motion:reduce){.cflash,.csmoke,.boom,.puff{display:none}}
+a.btnlink{display:inline-block;padding:6px 8px;border:1px solid var(--line);color:var(--gold);background:var(--input);text-decoration:none;font:inherit}a.btnlink:hover{background:var(--hover);box-shadow:0 0 9px rgba(224,159,62,.35)}
 .mytiers{margin-top:10px}.mytiers h3{margin:0 0 4px}.mytier{display:flex;align-items:center;gap:8px;width:100%;text-align:left;margin:2px 0;padding:4px 8px}.mytier .mtflags{margin-left:auto;display:flex;gap:2px}.mytier .mtflags .ico{width:14px;height:14px}.mytier .mtflags .unit{width:16px;height:16px}
 .pflags{position:absolute;left:46%;top:80%;display:flex;gap:4px;align-items:flex-end}.pflags .ico{width:18px;height:18px;filter:drop-shadow(0 0 2px #000)}.pflags .unit{width:22px;height:22px;object-fit:contain;filter:drop-shadow(0 0 2px #000)}
 .reader .head{border-bottom:1px solid var(--rule);padding-bottom:8px;margin-bottom:10px}.reader .meta{font-size:13px;color:var(--dim)}.reader h2{margin:6px 0 2px}
@@ -442,7 +443,7 @@ body.mapview .spot{pointer-events:none}
   <p class="dim">Présentez votre sigil d'accès (ou la clef du Maître de Campagne) au cogitateur.</p>
   <div class="row"><div class="pw"><input id="code" type="password" placeholder="Sigil d'accès" autocomplete="off"><button id="peek" type="button" aria-label="Révéler le sigil" aria-pressed="false" title="Révéler le sigil"></button></div><button id="go">Accéder</button></div>
   <div id="lerr" role="alert"></div>
-  <p style="margin:8px 0 0"><a href="#" id="lost-link" class="dim">Sigil perdu ?</a></p>
+  <p style="margin:8px 0 0"><a href="#" id="lost-link" class="dim">Sigil perdu ?</a> · <a href="/aide.html" class="dim" target="_blank" rel="noopener">Aide</a></p>
   <form id="lost" class="hide" style="margin-top:8px">
     <p class="dim">Indiquez l'adresse mail de votre inscription : si elle est connue du système, vous recevrez un mail avec votre sigil.</p>
     <div class="row"><input id="lost-mail" type="email" placeholder="Adresse mail" autocomplete="email" style="flex:1"><button id="lost-go">Recevoir</button></div>
@@ -590,7 +591,7 @@ async function refreshSpectator() {
   $('#login').classList.add('hide'); $('#app').classList.remove('hide');
   document.body.classList.add('spectator'); document.body.classList.remove('isadmin');
   applyEnded(pub.ended);
-  $('#who').replaceChildren(roleBadge('Observateur'), h('button', { onclick: leaveSpectator }, 'Quitter la console'));
+  $('#who').replaceChildren(roleBadge('Observateur'), helpLink('observateur'), h('button', { onclick: leaveSpectator }, 'Quitter la console'));
   applyLabels();
   const map = $('#map'); map.querySelectorAll('.spot').forEach((e) => e.remove()); fitFleet();
   for (const p of pub.planets) { // no figure: the name and the balance bar only
@@ -1029,9 +1030,11 @@ function lotsPlayerDialog() {
   document.body.append(dlg); dlg.showModal();
 }
 
+// the online help (a static page, no secret in it): one tab per part of the application
+const helpLink = (anchor) => h('a', { class: 'btnlink', href: '/aide.html#' + anchor, target: '_blank', rel: 'noopener' }, 'Aide');
 function render() {
   const s = state, isAdmin = s.role === 'admin';
-  $('#who').replaceChildren(...[roleBadge(isAdmin ? 'Maître de Campagne' : 'Joueur · ' + state.me.name), isAdmin ? h('button', { onclick: lotsDialog }, '🎡 Lots') : (state.ended ? h('button', { onclick: lotsPlayerDialog }, '🎡 Lots') : (state.wheel ? h('button', { onclick: () => showWheel(state.wheel, false) }, '🎡 Roue') : null)),
+  $('#who').replaceChildren(...[roleBadge(isAdmin ? 'Maître de Campagne' : 'Joueur · ' + state.me.name), helpLink(isAdmin ? 'maitre' : 'joueur'), isAdmin ? h('button', { onclick: lotsDialog }, '🎡 Lots') : (state.ended ? h('button', { onclick: lotsPlayerDialog }, '🎡 Lots') : (state.wheel ? h('button', { onclick: () => showWheel(state.wheel, false) }, '🎡 Roue') : null)),
     isAdmin ? h('button', { onclick: () => (state.ended ? act('POST', '/api/admin/campaign-reopen') : confirm('Clore la campagne ? Les investissements seront fermés pour tous, la carte s’arrête et la page des lots s’ouvre pour les joueurs. Vous pourrez la rouvrir.') && act('POST', '/api/admin/campaign-end')) }, state.ended ? '↺ Rouvrir la campagne' : '🏁 Fin de campagne') : null, isAdmin ? h('button', { id: 'cfg-toggle', 'aria-expanded': String(configOpen), onclick: toggleConfig }, configOpen ? 'Replier la configuration ▴' : 'Configuration ▾') : null, h('button', { onclick: () => { localStorage.removeItem('smg-token'); token = ''; location.href = location.pathname; } }, 'Quitter la console')].filter(Boolean));
 
   const map = $('#map'); map.querySelectorAll('.spot').forEach((e) => e.remove()); fitFleet();

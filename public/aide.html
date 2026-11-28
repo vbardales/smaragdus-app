@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Aide — Système Smaragdus</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Cinzel";font-weight:600;font-display:swap;src:url(/fonts/cinzel-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Cinzel";font-weight:700;font-display:swap;src:url(/fonts/cinzel-latin-700-normal.woff2) format("woff2")}
+:root{--display:"Cinzel",Georgia,serif;--bg:#0b0a0d;--panel:#16131a;--line:#4a3d2a;--gold:#c9a96a;--text:#e7dcc4;--dim:#a99c83;--ly:#e6c36a;--rn:#e0605f}
+:root[data-theme="light"]{--bg:#f4ecd8;--panel:#fffaf0;--line:#b9a37a;--gold:#7a5a1a;--text:#2a2218;--dim:#6b5d44;--ly:#8a6a12;--rn:#a8322f}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f4ecd8;--panel:#fffaf0;--line:#b9a37a;--gold:#7a5a1a;--text:#2a2218;--dim:#6b5d44;--ly:#8a6a12;--rn:#a8322f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 Georgia,"Times New Roman",serif}
+a{color:var(--gold)}
+header{padding:18px 16px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between}
+header h1{margin:0;font:700 clamp(20px,4vw,28px) var(--display);letter-spacing:.06em;color:var(--gold)}
+header a.back{font-size:14px}
+nav.tabs{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+nav.tabs a{padding:6px 14px;border:1px solid var(--line);text-decoration:none;font:600 13px var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--text)}
+nav.tabs a:hover,nav.tabs a:focus-visible{border-color:var(--gold);color:var(--gold)}
+main{max-width:860px;margin:0 auto;padding:8px 16px 60px}
+section{padding-top:28px}
+h2{font:700 22px var(--display);letter-spacing:.08em;color:var(--gold);border-bottom:1px solid var(--line);padding-bottom:6px}
+h3{font:600 16px var(--display);letter-spacing:.06em;color:var(--gold);margin:22px 0 4px}
+figure{margin:14px 0;border:1px solid var(--line);background:var(--panel);padding:8px}
+figure img{display:block;width:100%;height:auto}
+figcaption{font-size:13px;color:var(--dim);padding:6px 4px 0}
+.note{border-left:3px solid var(--gold);background:var(--panel);padding:8px 12px;margin:14px 0;font-size:15px}
+.ly{color:var(--ly)}.rn{color:var(--rn)}
+kbd{font:13px Consolas,monospace;border:1px solid var(--line);padding:0 5px;background:var(--panel)}
+footer{text-align:center;color:var(--dim);font-size:13px;padding:20px 16px 40px;border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Aide — Système Smaragdus</h1>
+  <a class="back" href="/">← Retour à la console</a>
+</header>
+<nav class="tabs" aria-label="Sections de l’aide">
+  <a href="#principes">Principes</a>
+  <a href="#observateur">Observateur</a>
+  <a href="#joueur">Joueur</a>
+  <a href="#maitre">Maître de Campagne</a>
+  <a href="#questions">Questions</a>
+</nav>
+<main>
+
+<section id="principes">
+  <h2>Principes</h2>
+  <p>Deux camps, les <b class="ly">Loyalistes</b> et les <b class="rn">Renégats</b>, se disputent sept mondes isolés. Chaque joueur dispose de points qu’il envoie sur un monde, du côté de son camp. Plus un camp s’engage sur un monde, plus il en apprend sur lui.</p>
+  <div class="note">Ce que l’on découvre n’est jamais annoncé à l’avance : ni le nombre de découvertes possibles sur un monde, ni leur contenu, ni ce qu’il faut pour les obtenir. Chaque camp ne lit que ce que son propre camp a découvert.</div>
+  <p>Cette aide décrit comment utiliser l’application. Elle ne contient aucun secret de la campagne.</p>
+</section>
+
+<section id="observateur">
+  <h2>Observateur</h2>
+  <p>Aucun code n’est nécessaire : sur la page d’accueil, choisissez « vue observateur ». C’est une vue en lecture seule, faite pour suivre la campagne sans rien savoir des joueurs.</p>
+  <figure><img src="/img/help/obs-accueil.jpg" alt="Vue observateur : chroniques des deux scribes et carte du système" loading="lazy"><figcaption>La vue d’accueil : les deux chroniqueurs commentent le front, puis la carte du système.</figcaption></figure>
+  <h3>La carte</h3>
+  <ul>
+    <li>Cliquez sur un monde pour zoomer dessus et ouvrir sa fiche.</li>
+    <li>Les boutons <b>+</b> et <b>−</b>, le bouton de vue complète, ou <kbd>Ctrl</kbd> + la molette, règlent le zoom. Glissez la carte pour la déplacer une fois zoomée.</li>
+    <li><b>Masquer les animations</b> arrête les vaisseaux, les flammes et les fumées. <b>Masquer les annotations</b> allège la carte.</li>
+    <li>La barre sous la carte montre la part de chaque camp, sans aucun chiffre.</li>
+  </ul>
+  <figure><img src="/img/help/obs-fiche.jpg" alt="Fiche d’un monde ouverte sur la carte zoomée" loading="lazy"><figcaption>La fiche d’un monde : ce que l’on sait de lui, l’avis des chroniqueurs et le registre de campagne.</figcaption></figure>
+  <h3>Les fiches</h3>
+  <ul>
+    <li><b>Nature du monde :</b> « inconnue » tant qu’elle n’a pas été découverte.</li>
+    <li><b>Avis des chroniqueurs :</b> le Frère Hesper (loyaliste) et le Scribe de la Fosse (renégat) donnent leur avis. Le bouton « Demander l’avis des chroniqueurs » les sollicite à nouveau (ils ne répondent pas plus d’une fois toutes les dix minutes pour un même sujet).</li>
+    <li><b>Registre de campagne :</b> les événements récents, racontés sans nom de joueur ni chiffre.</li>
+  </ul>
+  <figure><img src="/img/help/obs-sujets.jpg" alt="Panneau Mondes, Camps et Légions" loading="lazy"><figcaption>Sous la carte : les mondes, les camps et les légions, chacun avec sa fiche.</figcaption></figure>
+  <h3>Mondes, camps et légions</h3>
+  <p>Chaque portrait de monde, chaque camp et chaque légion ouvre sa fiche. Une légion apparaît avec les mondes où elle est engagée, par un niveau (faible, notable, forte) et jamais par un chiffre. Une légion qui ne compte qu’un joueur n’est jamais détaillée.</p>
+  <div class="note">L’observateur ne voit jamais de score, de nom de joueur ni de contenu de rapport.</div>
+  <h3>Fin de campagne</h3>
+  <p>Quand le Maître de Campagne clôt la campagne, un bandeau « Campagne terminée » s’affiche et les mouvements sur la carte s’arrêtent.</p>
+</section>
+
+<section id="joueur">
+  <h2>Joueur</h2>
+  <p>Chaque joueur reçoit un <b>sigil d’accès</b> personnel (un lien, ou un code à saisir sur la page d’accueil). Si vous le perdez, « Sigil perdu ? » vous le renvoie par mail, à l’adresse de votre inscription.</p>
+  <figure><img src="/img/help/joueur-accueil.jpg" alt="Vue joueur : fiche, boîte de transmissions et carte" loading="lazy"><figcaption>La vue joueur : votre fiche et vos points à droite, la carte à gauche.</figcaption></figure>
+  <h3>Votre fiche</h3>
+  <ul>
+    <li>Votre nom de légende, votre légion, votre camp et les <b>points à allouer</b>.</li>
+    <li>Votre légion peut vous donner un avantage sur un monde, ou un pouvoir. La fiche le rappelle quand il existe.</li>
+  </ul>
+  <h3>Allouer des points</h3>
+  <figure><img src="/img/help/joueur-allouer.jpg" alt="Fenêtre d’un monde avec le choix du montant à allouer" loading="lazy"><figcaption>Cliquez sur un monde : choisissez le montant, puis « Allouer ».</figcaption></figure>
+  <ol>
+    <li>Cliquez sur un monde de la carte.</li>
+    <li>Choisissez le montant avec les boutons <b>−</b> et <b>+</b>, ou tapez-le.</li>
+    <li>Si vous n’êtes pas lié à un camp, choisissez celui qui reçoit vos points. Sinon, il est fixé.</li>
+    <li>Cliquez sur <b>Allouer</b>.</li>
+  </ol>
+  <div class="note">Une allocation est définitive. Réfléchissez au monde sur lequel vous voulez engager votre camp.</div>
+  <h3>Vox-transmissions</h3>
+  <p>Quand votre camp franchit une étape sur un monde, un compte rendu arrive dans votre boîte de transmissions. Cliquez dessus pour le lire. « Tout marquer comme déchiffré » les marque comme lus. L’autre camp ne reçoit qu’un court extrait, sans rien du contenu.</p>
+  <h3>Paliers déverrouillés</h3>
+  <p>Sur votre fiche, la liste des mondes où des découvertes ont été faites. Cliquez sur un monde pour l’ouvrir.</p>
+  <h3>Registre de campagne</h3>
+  <p>Les nouvelles qui concernent votre camp. Vous n’y trouverez jamais les points des autres joueurs.</p>
+  <h3>Fin de campagne</h3>
+  <p>À la clôture, les investissements sont fermés. Un bouton « Lots » peut s’ouvrir : s’il y a une attribution, tous les joueurs concernés voient la roue tourner en direct sur leur écran.</p>
+</section>
+
+<section id="maitre">
+  <h2>Maître de Campagne</h2>
+  <p>On se connecte avec le mot de passe d’administration sur la page d’accueil.</p>
+  <figure><img src="/img/help/admin-accueil.jpg" alt="Vue du Maître de Campagne : carte et panneau Chroniques" loading="lazy"><figcaption>La vue du Maître de Campagne : la carte avec les scores, le panneau des chroniqueurs à droite, les actions dans l’en-tête.</figcaption></figure>
+  <h3>L’en-tête</h3>
+  <ul>
+    <li><b>Lots :</b> la liste des lots à attribuer. Chaque lot débloqué peut être tiré à la roue ; « Montrer la roue » rejoue le même résultat ; « Déverrouiller » annule un tirage (par exemple si le gagnant est exclu).</li>
+    <li><b>Fin de campagne :</b> ferme les investissements, affiche le bandeau, arrête les mouvements et ouvre la page des lots aux joueurs. « Rouvrir la campagne » annule tout.</li>
+    <li><b>Configuration :</b> le panneau d’édition, replié par défaut.</li>
+  </ul>
+  <h3>Les joueurs</h3>
+  <figure><img src="/img/help/admin-joueurs.jpg" alt="Tableau des joueurs avec leurs points et leurs actions" loading="lazy"><figcaption>Le tableau des joueurs (ici des joueurs fictifs) : points disponibles / total et actions par joueur.</figcaption></figure>
+  <ul>
+    <li><b>Filtre :</b> par nom, légion, faction, code ou adresse.</li>
+    <li><b>+pts :</b> ajoute des points au joueur (montant dans la case à gauche).</li>
+    <li><b>lien :</b> copie le lien personnel du joueur. <b>✉ mail</b> : l’envoie par mail (le bouton n’apparaît que si le joueur a une adresse).</li>
+    <li><b>⚠ pts :</b> corrige le total d’un joueur (jamais en dessous de ce qu’il a déjà investi).</li>
+    <li><b>Créer un joueur</b> et <b>×</b> : ajouter ou retirer un joueur.</li>
+  </ul>
+  <h3>Allouer pour un joueur</h3>
+  <p>Dans la fenêtre d’un monde, choisissez le joueur : son camp se verrouille s’il est lié à un camp, et reste libre pour un joueur non aligné.</p>
+  <h3>Chroniques</h3>
+  <ul>
+    <li><b>Notes :</b> écrivez ce que vous voyez sur le terrain. Les chroniqueurs l’ajoutent à leur contexte (les six dernières heures). Rien n’est affiché tel quel aux observateurs. Tapez <kbd>@</kbd> pour citer un joueur, une légion, une faction, un camp ou un monde.</li>
+    <li><b>Focus sur un sujet :</b> les chroniqueurs donnent leur avis sur un sujet précis.</li>
+    <li><b>Derniers commentaires :</b> chaque commentaire indique sa fiche et le numéro du registre auquel il répond ; ✕ le retire de la carte.</li>
+  </ul>
+  <h3>Configuration (panneau replié)</h3>
+  <ul>
+    <li><b>Factions et légions :</b> bonus (+25 % sur un monde) ou pouvoir de destruction passif.</li>
+    <li><b>Mondes et paliers :</b> seuils, titres, rapports et lots. Les modifications se sauvegardent automatiquement ; baisser un seuil sous un score déjà atteint le débloque aussitôt.</li>
+    <li><b>Import / export :</b> importer un fichier de mondes, de joueurs ou une configuration complète. L’import conserve les points, les investissements et les paliers déjà gagnés.</li>
+    <li><b>Services :</b> test d’envoi de mail et test des chroniqueurs.</li>
+  </ul>
+  <h3>Registre de campagne</h3>
+  <p>Toutes les entrées, numérotées (#n), du plus récent au plus ancien. Les investissements d’un même joueur sur un même monde, à moins d’une minute d’écart, sont regroupés.</p>
+  <div class="note">Avant tout changement important, faites un export de la configuration : c’est votre sauvegarde.</div>
+</section>
+
+<section id="questions">
+  <h2>Questions fréquentes</h2>
+  <h3>Je ne vois pas les points des autres joueurs.</h3>
+  <p>C’est voulu : personne ne voit les points des autres. Seul le Maître de Campagne a le détail.</p>
+  <h3>Pourquoi ne sais-je pas combien il y a de découvertes à faire ?</h3>
+  <p>Cela fait partie du jeu : on ne les découvre qu’en les obtenant.</p>
+  <h3>J’ai perdu mon sigil.</h3>
+  <p>Sur la page d’accueil, « Sigil perdu ? », puis l’adresse mail de votre inscription. Si vous n’avez pas donné d’adresse, demandez le lien au Maître de Campagne.</p>
+  <h3>La carte est trop animée.</h3>
+  <p>Utilisez « Masquer les animations » au-dessus de la carte. Si votre appareil demande de réduire les animations, elles sont déjà coupées.</p>
+  <h3>Un point ne s’affiche pas comme attendu.</h3>
+  <p>Rechargez la page (<kbd>Ctrl</kbd> + <kbd>F5</kbd>). Si le problème continue, signalez-le au Maître de Campagne avec l’heure et ce que vous faisiez.</p>
+</section>
+
+</main>
+<footer>Ordo Astronomica ◆ Archives du Segmentum Pacificus ◆ M31</footer>
+</body>
+</html>

@@ -64,6 +64,7 @@ Last update: 2026-11-28.
 - [x] Much slower: one orbit takes 50 to 140 s (was 5 to 10 s); idle ships take 70 s and more to cross the map.
 - [x] The lonely oversized banner: flags are now planted on the planet (9 px, sprites 13 px) instead of floating 38 px above it.
 - [ ] Check the speed and size by eye on the live site, tune `--t` and sizes if needed.
+- [x] Drop pods much smaller (2.4 px plain shape, 5 px sprite, short fall, small flash) to match the ship scale.
 
 ## Tier content update (owner's new table and research texts)
 

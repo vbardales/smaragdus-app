@@ -169,10 +169,10 @@ body:not(.spectator) #front{display:none!important} /* the big slider is for the
 .flags .unit{width:calc(13px*var(--u,1));height:calc(13px*var(--u,1));object-fit:contain;filter:drop-shadow(0 0 2px #000)}
 /* a drop pod falls from orbit onto the planet, flashes, then waits for the next drop */
 .pod{position:absolute;width:0;height:0;animation:podfall var(--d,9s) ease-in infinite}
-.pod>*{position:absolute;left:calc(-8px*var(--u,1));top:calc(-8px*var(--u,1));width:calc(16px*var(--u,1));height:calc(16px*var(--u,1));object-fit:contain;filter:drop-shadow(0 0 3px #000)}
-.pod>i{background:currentColor;clip-path:polygon(50% 100%,10% 15%,90% 15%)}
-.pod::after{content:"";position:absolute;left:-14px;top:-14px;width:28px;height:28px;border-radius:50%;background:radial-gradient(circle,#fff 0,currentColor 40%,transparent 70%);opacity:0;animation:podflash var(--d,9s) ease-out infinite;animation-delay:inherit}
-@keyframes podfall{0%{transform:translate(var(--dx,-40px),-110px);opacity:0}6%{opacity:1}36%{transform:translate(0,0);opacity:1}40%{transform:translate(0,0) scale(.6);opacity:0}100%{opacity:0;transform:translate(0,0)}}
+.pod>*{position:absolute;left:calc(-2.5px*var(--u,1));top:calc(-2.5px*var(--u,1));width:calc(5px*var(--u,1));height:calc(5px*var(--u,1));object-fit:contain;filter:drop-shadow(0 0 3px #000)}
+.pod>i{left:calc(-1.2px*var(--u,1));top:calc(-1.2px*var(--u,1));width:calc(2.4px*var(--u,1));height:calc(2.4px*var(--u,1));background:currentColor;clip-path:polygon(50% 100%,10% 15%,90% 15%)}
+.pod::after{content:"";position:absolute;left:calc(-7px*var(--u,1));top:calc(-7px*var(--u,1));width:calc(14px*var(--u,1));height:calc(14px*var(--u,1));border-radius:50%;background:radial-gradient(circle,#fff 0,currentColor 40%,transparent 70%);opacity:0;animation:podflash var(--d,9s) ease-out infinite;animation-delay:inherit}
+@keyframes podfall{0%{transform:translate(var(--dx,-20px),-55px);opacity:0}6%{opacity:1}36%{transform:translate(0,0);opacity:1}40%{transform:translate(0,0) scale(.6);opacity:0}100%{opacity:0;transform:translate(0,0)}}
 @keyframes podflash{0%,35%{opacity:0;transform:scale(.3)}38%{opacity:.9;transform:scale(1)}52%,100%{opacity:0;transform:scale(1.6)}}
 @media(prefers-reduced-motion:reduce){.orbit,.roam,.pod{animation:none}.pod::after{animation:none}}
 .docs .doc{border-left:2px solid var(--line);padding-left:8px;margin:6px 0}
@@ -755,7 +755,7 @@ function drawFleet(f) {
       }
     }
     const flags = ['loyalist', 'renegade'].flatMap((side) => Array.from({ length: Math.min(p.flags[side], 6) }, (_, k) => h('span', { class: side === 'loyalist' ? 'fleet-ly' : 'fleet-rn' }, unitImg(`${TIER_UNITS[k]}-${side === 'loyalist' ? 'ly' : 'rn'}`) || ico('flag'))));
-    for (const side of ['loyalist', 'renegade']) if (p.ships[side] > 0) nodes.push(h('div', { class: 'pod ' + (side === 'loyalist' ? 'fleet-ly' : 'fleet-rn'), style: `left:${p.x}%;top:${p.y}%;--d:${8 + ((pi * 3 + (side === 'loyalist' ? 0 : 2)) % 5)}s;--dx:${side === 'loyalist' ? -40 : 40}px;animation-delay:-${(pi * 1.9 + (side === 'loyalist' ? 0 : 3.1)).toFixed(1)}s` }, unitImg(`pod-${side === 'loyalist' ? 'ly' : 'rn'}`, '') || h('i')));
+    for (const side of ['loyalist', 'renegade']) if (p.ships[side] > 0) nodes.push(h('div', { class: 'pod ' + (side === 'loyalist' ? 'fleet-ly' : 'fleet-rn'), style: `left:${p.x}%;top:${p.y}%;--d:${8 + ((pi * 3 + (side === 'loyalist' ? 0 : 2)) % 5)}s;--dx:${side === 'loyalist' ? -20 : 20}px;animation-delay:-${(pi * 1.9 + (side === 'loyalist' ? 0 : 3.1)).toFixed(1)}s` }, unitImg(`pod-${side === 'loyalist' ? 'ly' : 'rn'}`, '') || h('i')));
     // smoke over the fighting: one more cloud for each tier won on the planet
     for (let i = 0; i < Math.min(4, p.flags.loyalist + p.flags.renegade); i++) nodes.push(h('div', { class: 'smoke', style: `left:calc(${p.x}% + ${(i % 2 ? 16 : -34) + i * 4}px);top:calc(${p.y}% + ${-6 + i * 7}px);--d:${8 + i * 2}s` }));
     if (flags.length) nodes.push(h('div', { class: 'flags', style: `left:${p.x}%;top:calc(${p.y}% + 2px)` }, ...flags));

@@ -387,6 +387,18 @@ test('legion power (World Eaters): for every 2 points invested, 1 enemy point is
   assert.ok(!JSON.stringify(pub).includes(v1.name), 'the visitor never learns who was hit');
 });
 
+test('registry filtering: a power used shows no name nor figure to players, and a one-player legion is not named to visitors', async () => {
+  const v1 = byFaction('loyalist')[3], we = roster.find((q) => q.army === 'World Eaters');
+  const seen = (await api(v1.code, 'GET', '/api/state')).json.log.map((l) => l.text);
+  const line = seen.find((x) => /détruisent des points des Loyalistes sur Draco/.test(x));
+  assert.ok(line, 'players can read that a power was used');
+  assert.ok(!line.includes(we.name) && !/[0-9]/.test(line) && !/World Eaters/.test(line), 'no name, no figure, no one-player legion: ' + line);
+  const pub = (await api('', 'GET', '/api/public')).json;
+  assert.ok(!JSON.stringify(pub).includes('World Eaters') || pub.legions.find((l) => l.name === 'World Eaters')?.planets.length === 0, 'a legion with one player shows no presence to visitors');
+  assert.ok(!JSON.stringify(pub.planets.map((p) => p.history)).includes('World Eaters'), 'nor in the history of a world');
+  assert.ok(!JSON.stringify(pub.planets.map((p) => p.fleets)).includes('World Eaters'), 'nor in the colours of the fleets');
+});
+
 test('legion power (Collegia Titanica): hits the camp opposed to the player', async () => {
   const col = roster.find((q) => q.army === 'Collegia Titanica'), v = byFaction('loyalist')[5];
   await give(v, 3); await invest(v, 'phoenix-loyalist', 3); await give(col, 10);

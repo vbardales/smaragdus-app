@@ -249,7 +249,8 @@ function passiveStrike(p, planet, amount) {
   }
   if (!used) return 0;
   for (const [q, n] of lost) logEvt(`Tes ${n} point${n > 1 ? 's' : ''} sur ${planet.name} ${n > 1 ? 'ont' : 'a'} été détruit${n > 1 ? 's' : ''} par ${p.name}`, q.id);
-  logEvt(`${p.name} (${p.army}) détruit des points des ${SIDE_NAME[side]} sur ${planet.name} : ${used} points détruits`, 'public');
+  logEvt(`${p.name} (${p.army}) détruit des points des ${SIDE_NAME[side]} sur ${planet.name} : ${used} points détruits`, 'admin'); // the detail, for the organizer only
+  logEvt(`${armyLabel(p.army) ? 'Les ' + p.army : 'Des forces ' + (side === 'loyalist' ? 'renégates' : 'loyalistes')} détruisent des points des ${SIDE_NAME[side]} sur ${planet.name}`, 'public'); // what every player may read: no name, no figure
   if (!(S.fx || []).some((x) => x.planetId === planet.id && Date.now() - x.t < 60_000)) (S.fx ??= []).push({ t: Date.now(), type: 'bomb', planetId: planet.id }); // one bomb per planet and minute
   S.fx.splice(0, Math.max(0, S.fx.length - 20));
   stimulate('power', { planet, side: fixedSide(p) });
@@ -371,7 +372,7 @@ function chronicle(planets, tot) {
 // What the map shows to everyone, without any score: the share of each camp, a fleet level (0..6) per camp and planet that grows with the points
 // against the highest tier of the planet, the tiers won (flags), and how many players still hold points to invest (ships on the move).
 // the legions that have points on a camp's gauge of a planet (names only, no figure): their colours tint the ships
-const fleetsOf = (t) => Object.fromEntries(['loyalist', 'renegade'].map((side) => [side, [...new Set(Object.values(S.players).filter((p) => p.army && (p.alloc[gaugeOf(t, side)?.id] || 0) > 0).map((p) => p.army))].sort()]));
+const fleetsOf = (t) => Object.fromEntries(['loyalist', 'renegade'].map((side) => [side, [...new Set(Object.values(S.players).filter((p) => p.army && (p.alloc[gaugeOf(t, side)?.id] || 0) > 0).map((p) => p.army).filter((a) => armyCount(a) >= 2))].sort()]));
 function frontOf() {
   const events = publicEvents();
   const lvl = (n, top) => (n > 0 ? Math.min(6, Math.max(1, Math.ceil((6 * n) / top))) : 0);
@@ -416,7 +417,7 @@ function legionsOf(planets, events = []) {
       const pts = players.reduce((n, p) => n + ['loyalist', 'renegade'].reduce((m, side) => m + (p.alloc[gaugeOf(t, side)?.id] || 0), 0), 0);
       return pts > 0 ? { id: t.id, name: t.name, level: Math.min(3, Math.max(1, Math.ceil((3 * pts) / top))) } : null;
     }).filter(Boolean);
-    return { id: slug(a.name), name: a.name, side: sides.size === 1 ? [...sides][0] : null, planets: present, opinions: opinionsOfSubject('legion:' + slug(a.name)), history: historyFor(events, (e) => e.army === a.name) };
+    return { id: slug(a.name), name: a.name, side: sides.size === 1 ? [...sides][0] : null, planets: players.length < 2 ? [] : present, opinions: opinionsOfSubject('legion:' + slug(a.name)), history: historyFor(events, (e) => e.army === a.name) };
   }).filter(Boolean);
 }
 function campsOf(planets, events = []) {
@@ -428,6 +429,9 @@ function campsOf(planets, events = []) {
 }
 // The campaign log as the visitor may read it: events turned into plain sentences (no player, no amount, no tier name), newest first,
 // the same sentence repeated within two minutes counted once. Each event knows its planet, camp and legion, to filter the card of a subject.
+// a legion with a single player would name him: it is only shown to visitors once at least two players belong to it
+const armyCount = (a) => Object.values(S.players).filter((q) => q.army === a).length;
+const armyLabel = (a) => (a && armyCount(a) >= 2 ? a : null);
 function publicEvents() {
   const armyOf = new Map(Object.values(S.players).map((p) => [p.name, p.army]));
   const out = [];
@@ -436,9 +440,12 @@ function publicEvents() {
     if ((m = /^PALIER (.+?) « .* » \(\d+\) franchi par les (Loyalistes|Renégats)/.exec(l.text))) e = { planet: m[1], side: m[2] === 'Loyalistes' ? 'loyalist' : 'renegade', text: `Une étape est franchie sur ${m[1]} par les ${m[2].toLowerCase()}` };
     else if ((m = /^Premier contact établi sur (.+)$/.exec(l.text))) e = { planet: m[1], text: `Premier contact établi sur ${m[1]}` };
     else if ((m = /^(.+?) → (.+?) · (Loyaliste|Renégat|Traître) : \+/.exec(l.text))) {
-      const army = armyOf.get(m[1]) || null, side = m[3] === 'Loyaliste' ? 'loyalist' : 'renegade';
+      const army = armyLabel(armyOf.get(m[1])), side = m[3] === 'Loyaliste' ? 'loyalist' : 'renegade';
       e = { planet: m[2], side, army, text: army ? `Les ${army} envoient des renforts sur ${m[2]}` : `Des renforts ${side === 'loyalist' ? 'loyalistes' : 'renégats'} arrivent sur ${m[2]}` };
-    } else if ((m = /^(.+?) \((.+?)\) détruit (?:les|des) points des (Loyalistes|Renégats) sur (.+?) :/.exec(l.text))) e = { planet: m[4], side: m[3] === 'Loyalistes' ? 'loyalist' : 'renegade', army: m[2], text: `Les ${m[2]} détruisent des points des ${m[3].toLowerCase()} sur ${m[4]}` };
+    } else if ((m = /^(.+?) \((.+?)\) détruit (?:les|des) points des (Loyalistes|Renégats) sur (.+?) :/.exec(l.text))) {
+      const army = armyLabel(m[2]), victims = m[3] === 'Loyalistes' ? 'loyalist' : 'renegade';
+      e = { planet: m[4], side: victims, army, text: `${army ? 'Les ' + army : 'Des forces ' + (victims === 'loyalist' ? 'renégates' : 'loyalistes')} détruisent des points des ${m[3].toLowerCase()} sur ${m[4]}` };
+    }
     if (!e) continue;
     if (out.some((o) => o.text === e.text && Math.abs(o.t - l.t) < 120_000)) continue;
     out.push({ ...e, t: l.t });

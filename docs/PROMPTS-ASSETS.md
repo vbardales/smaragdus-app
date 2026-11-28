@@ -167,3 +167,35 @@ transparent background, 1024x1024. Negative: text, letters, border, frame, scene
 | `militia-imperialis.webp` | a simple imperial eagle head over crossed rifles, khaki and brown |
 
 Send them back in a folder, any format (PNG/WEBP). I will resize and convert.
+
+## 7. 30K units (replace the plain silhouettes of sections 3 and 4)
+
+The map now uses real Horus Heresy units when the files exist in `public/img/units/` (transparent webp or png, square, 256x256, full colour,
+no recolouring). A missing file keeps the old plain shape, so they can arrive one by one. Livery: Loyalists in gold/ivory with imperial
+purple-blue accents, Renegades in blood red/black/bronze with spikes and corruption. Shown at 16 to 26 px: bold silhouette, strong
+contrast, no tiny detail.
+
+| File | What | View |
+|---|---|---|
+| `ship-ly-1/2/3.webp`, `ship-rn-1/2/3.webp` | Loyalist / Renegade warships orbiting a planet: 1 frigate, 2 cruiser with a dorsal spine, 3 battleship | top-down, nose pointing right |
+| `pod-ly.webp`, `pod-rn.webp` | Dreadclaw / Space Marine drop pod falling to the surface | side view, nose pointing down |
+| `banner-ly.webp`, `banner-rn.webp` | 1st tier won: planted legion banner | front view |
+| `tank-ly.webp`, `tank-rn.webp` | 2nd tier won: Land Raider or Predator | 3/4 front view |
+| `flyer-ly.webp`, `flyer-rn.webp` | 3rd tier won: Storm Eagle / Thunderhawk gunship (or Fire Raptor) | 3/4 front view, in flight |
+| `titan-ly.webp`, `titan-rn.webp` | 4th tier won and beyond: Warhound / Warlord Titan | front view, tall |
+
+Template (replace `<SUBJECT>` and `<LIVERY>`):
+
+```
+<SUBJECT>, Warhammer 30,000 Horus Heresy, grimdark gothic military design, <LIVERY>, bold readable silhouette,
+thick shapes, strong contrast, slightly worn metal, centred, single object, transparent background, 1024x1024.
+Negative: text, letters, logo, border, frame, scenery, star field, multiple objects, thin lines, blurry.
+```
+
+Subjects:
+- Ships (top-down, nose right): `an Imperial Navy gothic frigate` / `an Imperial Navy cruiser with a long dorsal spine` / `an Imperial Navy battleship with a huge armoured prow`; renegade: `a renegade corrupted frigate with a hooked bladed prow` / `... cruiser covered in spikes` / `... battleship with a jagged cathedral hull`.
+- Pods: `a Space Marine drop pod, five-sided, falling nose down, with a thin trail of fire` (loyalist livery) / `a Dreadclaw assault pod with clawed petals and a thin trail of fire` (renegade livery).
+- Banners: `a tall planted Space Marine legion banner, long gold-fringed pennant with an eagle` / `a ragged planted renegade banner with a staring eye, spiked pole`.
+- Tanks: `a Land Raider` / `a Land Raider Proteus with renegade spikes and a skull on the prow`.
+- Flyers: `a Storm Eagle gunship in flight` / `a Thunderhawk gunship in flight with renegade spikes and skulls`.
+- Titans: `an Imperial Warhound Titan, bipedal, front view` / `a renegade Warlord Titan with spiked shoulders, front view`.

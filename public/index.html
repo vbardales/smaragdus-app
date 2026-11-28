@@ -109,7 +109,7 @@ main{--mapw:100%}
 @keyframes bub{0%{opacity:0}3%{opacity:1}90%{opacity:1}100%{opacity:0;visibility:hidden}}
 #daylight{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;transition:background 2s}
 body.zoomable #map{cursor:grab}
-#map.nofx .orbit,#map.nofx .roam,#map.nofx .flags,#map.nofx .smoke,#map.nofx .bomb,#map.nofx .scorch,#map.nofx .bubble,#map.nofx #daylight{display:none}
+#map.nofx .orbit,#map.nofx .pod,#map.nofx .roam,#map.nofx .flags,#map.nofx .smoke,#map.nofx .bomb,#map.nofx .scorch,#map.nofx .bubble,#map.nofx #daylight{display:none}
 #map .spot{scale:calc(var(--k,1) / var(--z,1))}
 #map .bubble{scale:calc(var(--k,1) / var(--z,1));transform-origin:50% 100%}
 body.spectator main{grid-template-columns:1fr}
@@ -159,7 +159,17 @@ body:not(.spectator) #front{display:none!important} /* the big slider is for the
 .flags .ico{width:13px;height:13px;filter:drop-shadow(0 0 2px #000)}
 .flags{position:absolute;transform:translate(-50%,-100%);display:flex;gap:1px;font-size:11px;line-height:1;text-shadow:0 0 3px #000}
 #sun{position:absolute;left:38%;top:49%;width:9%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:none;border:0;padding:0;cursor:default;pointer-events:auto}
-@media(prefers-reduced-motion:reduce){.orbit,.roam{animation:none}}
+.orbit i.sp{background:none;clip-path:none;top:0;width:calc(26px*var(--u,1));height:calc(26px*var(--u,1));margin:calc(-13px*var(--u,1)) 0 0 calc(-13px*var(--u,1))}
+.orbit i.sp img{width:100%;height:100%;object-fit:contain;transform:rotate(90deg);filter:drop-shadow(0 0 3px #000)}.orbit.rev i.sp img{transform:rotate(-90deg)}
+.flags .unit{width:24px;height:24px;object-fit:contain;filter:drop-shadow(0 0 2px #000)}
+/* a drop pod falls from orbit onto the planet, flashes, then waits for the next drop */
+.pod{position:absolute;width:0;height:0;animation:podfall var(--d,9s) ease-in infinite}
+.pod>*{position:absolute;left:calc(-8px*var(--u,1));top:calc(-8px*var(--u,1));width:calc(16px*var(--u,1));height:calc(16px*var(--u,1));object-fit:contain;filter:drop-shadow(0 0 3px #000)}
+.pod>i{background:currentColor;clip-path:polygon(50% 100%,10% 15%,90% 15%)}
+.pod::after{content:"";position:absolute;left:-14px;top:-14px;width:28px;height:28px;border-radius:50%;background:radial-gradient(circle,#fff 0,currentColor 40%,transparent 70%);opacity:0;animation:podflash var(--d,9s) ease-out infinite;animation-delay:inherit}
+@keyframes podfall{0%{transform:translate(var(--dx,-40px),-110px);opacity:0}6%{opacity:1}36%{transform:translate(0,0);opacity:1}40%{transform:translate(0,0) scale(.6);opacity:0}100%{opacity:0;transform:translate(0,0)}}
+@keyframes podflash{0%,35%{opacity:0;transform:scale(.3)}38%{opacity:.9;transform:scale(1)}52%,100%{opacity:0;transform:scale(1.6)}}
+@media(prefers-reduced-motion:reduce){.orbit,.roam,.pod{animation:none}.pod::after{animation:none}}
 .docs .doc{border-left:2px solid var(--line);padding-left:8px;margin:6px 0}
 .docs .doc textarea{width:100%}
 .reader figure{margin:8px 0}.reader figure img{max-width:180px;max-height:140px;display:block;border:1px solid var(--line)}.reader figcaption{font-size:12px;color:var(--dim)}
@@ -701,22 +711,30 @@ const fitFleet = () => {
   mapEl.style.setProperty('--k', Math.min(1, Math.max(0.6, wrap.clientWidth / 760)).toFixed(2)); // labels shrink on a small screen, down to 60 %
 };
 fitFleet(); window.addEventListener('resize', fitFleet);
-let fleetSig = '';
+let fleetSig = '', lastFleet = null;
+// 30K sprites: /img/units/<kind>-<ly|rn>[-n].webp, probed once; a kind without a file keeps the plain shape
+const UNITS = new Set();
+const unitImg = (n, cls = 'unit') => UNITS.has(n) ? h('img', { class: cls, src: `/img/units/${n}.webp`, alt: '' }) : null;
+const TIER_UNITS = ['banner', 'tank', 'flyer', 'titan', 'titan', 'titan']; // the unit planted for the 1st, 2nd... tier won by a camp
+Promise.all(['ship-1', 'ship-2', 'ship-3', 'pod', ...new Set(TIER_UNITS)].flatMap((k) => ['ly', 'rn'].map((c) => k.startsWith('ship') ? `${k.replace('-', '-' + c + '-')}` : `${k}-${c}`)).map((n) => new Promise((ok) => { const im = new Image(); im.onload = () => { UNITS.add(n); ok(); }; im.onerror = ok; im.src = `/img/units/${n}.webp`; }))).then(() => { fleetSig = ''; if (lastFleet) drawFleet(lastFleet); });
 // tiny ships orbit the planets (more of them as a camp's points grow), flags mark the tiers won, and ships cross the map for the players who still hold points
 function drawFleet(f) {
+  lastFleet = f;
   const sig = JSON.stringify([f.planets.map((p) => [p.id, p.x, p.y, p.ships, p.flags]), Math.min(f.idle, 10), (f.fx || []).map((x) => x.id)]);
   if (sig === fleetSig) return;
   fleetSig = sig;
-  fleetEl.querySelectorAll('.orbit,.roam,.flags,.smoke,.bomb,.scorch').forEach((e) => e.remove());
+  fleetEl.querySelectorAll('.orbit,.pod,.roam,.flags,.smoke,.bomb,.scorch').forEach((e) => e.remove());
   const nodes = [];
   f.planets.forEach((p, pi) => {
     for (const side of ['loyalist', 'renegade']) {
       for (let i = 0; i < p.ships[side]; i++) {
+        const ship = unitImg(`ship-${side === 'loyalist' ? 'ly' : 'rn'}-${1 + ((i + pi) % 3)}`, '');
         const dur = 5 + ((i * 3 + pi * 2 + (side === 'loyalist' ? 0 : 5)) % 6);
-        nodes.push(h('div', { class: 'orbit ' + (side === 'loyalist' ? 'fleet-ly' : 'fleet-rn'), style: `left:${p.x}%;top:${p.y}%;--t:${dur}s;--r:${46 + i * 5 + (side === 'loyalist' ? 0 : 3)}px;animation-delay:-${(i * 2.3 + pi + (side === 'loyalist' ? 0 : 1.7)).toFixed(1)}s;animation-direction:${side === 'loyalist' ? 'normal' : 'reverse'}` }, h('i')));
+        nodes.push(h('div', { class: 'orbit ' + (side === 'loyalist' ? 'fleet-ly rev0' : 'fleet-rn rev'), style: `left:${p.x}%;top:${p.y}%;--t:${dur}s;--r:${46 + i * 5 + (side === 'loyalist' ? 0 : 3)}px;animation-delay:-${(i * 2.3 + pi + (side === 'loyalist' ? 0 : 1.7)).toFixed(1)}s;animation-direction:${side === 'loyalist' ? 'normal' : 'reverse'}` }, ship ? h('i', { class: 'sp' }, ship) : h('i')));
       }
     }
-    const flags = ['loyalist', 'renegade'].flatMap((side) => Array.from({ length: Math.min(p.flags[side], 6) }, () => h('span', { class: side === 'loyalist' ? 'fleet-ly' : 'fleet-rn' }, ico('flag'))));
+    const flags = ['loyalist', 'renegade'].flatMap((side) => Array.from({ length: Math.min(p.flags[side], 6) }, (_, k) => h('span', { class: side === 'loyalist' ? 'fleet-ly' : 'fleet-rn' }, unitImg(`${TIER_UNITS[k]}-${side === 'loyalist' ? 'ly' : 'rn'}`) || ico('flag'))));
+    for (const side of ['loyalist', 'renegade']) if (p.ships[side] > 0) nodes.push(h('div', { class: 'pod ' + (side === 'loyalist' ? 'fleet-ly' : 'fleet-rn'), style: `left:${p.x}%;top:${p.y}%;--d:${8 + ((pi * 3 + (side === 'loyalist' ? 0 : 2)) % 5)}s;--dx:${side === 'loyalist' ? -40 : 40}px;animation-delay:-${(pi * 1.9 + (side === 'loyalist' ? 0 : 3.1)).toFixed(1)}s` }, unitImg(`pod-${side === 'loyalist' ? 'ly' : 'rn'}`, '') || h('i')));
     // smoke over the fighting: one more cloud for each tier won on the planet
     for (let i = 0; i < Math.min(4, p.flags.loyalist + p.flags.renegade); i++) nodes.push(h('div', { class: 'smoke', style: `left:calc(${p.x}% + ${(i % 2 ? 16 : -34) + i * 4}px);top:calc(${p.y}% + ${-6 + i * 7}px);--d:${8 + i * 2}s` }));
     if (flags.length) nodes.push(h('div', { class: 'flags', style: `left:${p.x}%;top:calc(${p.y}% - 38px)` }, ...flags));

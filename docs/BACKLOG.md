@@ -10,6 +10,7 @@ Last update: 2026-11-28.
 - [?] Players list: what moved since the 26/11 HelloAsso export? (CSV and `seed-players.json` are identical; Loïc Le Bigot and Damien Zarka share one e-mail.)
 - [?] Saturday table pasted by the owner: "Nico S" is not in the roster; "Antoine B" is Night Lords in the roster but listed under Solar. Confirm the changes (new player, army change) and what the figures 65 86 8 54 86 mean.
 - [?] Second slice of the table: "Thibault B" is not in the roster either; Fred L (Ultramarines in the roster) sits under Dark Angels. Rows 1..5 and figures (29 27 131 62 23) unexplained: table numbers? Decide: add players, or a tables feature, or notes only.
+- [?] Current points pasted by the owner (22 players, saved in `docs/points-actuels.csv`): 3 not in the roster (Nico S 65, Thibault B 62, Noé P 70), 9 roster players absent from the paste (Voyer, Bailloux, Caillet, Deruche, Dourneau, Ceccacci, Jouveneaux, Peltier, Bardales). Confirm they are at 0 / not present, then load the points (admin set-points) on the live site.
 
 ## Observer page (UX/UI pass)
 

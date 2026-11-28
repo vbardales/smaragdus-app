@@ -74,6 +74,13 @@ Last update: 2026-11-28.
 - [?] Research texts of the owner not mapped one by one (Scorpius text 2, Cancer notes, Draco none): keep the current reports or replace them with the owner's wording?
 - [ ] Apply on the live site: admin Import of `seed-planets.json` (no tier won yet, so safe before the game starts).
 
+## Players data (second export: e-mails and Discord pseudos)
+
+- [x] Discord pseudos of 23 players added to `seed-players.json`; the player import now keeps the `discord` field (admin only, tested). Existing e-mails all match.
+- [?] E-mail of Sylvain Ceccacci ends in `hotmail.fe` (probably `.fr`), same typo in the roster and in the export: correct it?
+- [?] New in this export: Frédéric Brisson (Death Guard loyalist, fbrisson92@gmail.com, Vardek), Nicolas Strek (nicstrek@gmail.com, Valladar), Thibault Bardales (thibault_bardales@yahoo.fr, Sgt Furius), Julien Plat (julien.plat170@gmail.com; same person as Julien Marchina of the Collegia Titanica line?). Not in this export: Noé Peri, Mickaël Hamelet, Guillaume Le Flahec, Julien Marchina (no e-mail yet).
+- [ ] Apply the discord pseudos on the live site (admin Import of `seed-players.json`).
+
 ## Rules and editor
 
 - [?] Finalisation of the points calculation: what exactly? (owner mentioned it; to clarify: end-of-campaign total, tie-break between camps, bonuses and wipes in the final score, ranking of players)

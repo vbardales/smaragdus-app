@@ -623,6 +623,7 @@ function importPlayers(list) {
     if (factionId) fields.factionId = factionId;
     if (x.fluffName !== undefined) fields.fluffName = String(x.fluffName).trim().slice(0, 200);
     if (x.email !== undefined) fields.email = String(x.email).trim();
+    if (x.discord !== undefined) fields.discord = String(x.discord).trim().slice(0, 60);
     if (x.army !== undefined) fields.army = String(x.army);
     return { x, code, existing, fields };
   });

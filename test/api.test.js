@@ -197,6 +197,14 @@ test('a configuration cannot drop a faction that players still use', async () =>
   assert.match(r.json.error, /encore utilisée/);
 });
 
+test('importing players keeps the Discord pseudo and shows it to the admin only', async () => {
+  const p = roster[0];
+  assert.equal((await admin('POST', '/api/admin/import-players', { players: [{ id: p.id, name: p.name, code: p.code, discord: 'Pseudo-Test' }] })).status, 200);
+  assert.equal((await admin('GET', '/api/state')).json.players.find((q) => q.id === p.id).discord, 'Pseudo-Test');
+  assert.ok(!JSON.stringify((await api(p.code, 'GET', '/api/state')).json).includes('Pseudo-Test'), 'not sent to players');
+  assert.ok(!JSON.stringify((await api('', 'GET', '/api/public')).json).includes('Pseudo-Test'), 'not sent to visitors');
+});
+
 test('importing players refuses duplicate codes before changing anything', async () => {
   const r = await admin('POST', '/api/admin/import-players', { players: [{ name: 'A', code: 'dupcode1' }, { name: 'B', code: 'dupcode1' }] });
   assert.match(r.json.error, /deux joueurs/);

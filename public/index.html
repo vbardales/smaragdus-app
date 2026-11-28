@@ -120,6 +120,9 @@ body.spectator main>aside{display:none!important}
 body:not(.spectator) #worlds{display:none!important}
 #worlds{padding:10px 12px}
 .aico{width:22px;height:22px;object-fit:contain;vertical-align:middle;margin-right:6px}h2 .aico{width:30px;height:30px}
+button.ask.busy{display:inline-flex;align-items:center;gap:8px;cursor:progress;opacity:1;border-color:var(--gold);color:var(--gold);background:linear-gradient(100deg,transparent 30%,rgba(230,195,106,.18) 50%,transparent 70%) 0 0/250% 100%,var(--panel,#14110c);animation:sheen 2.2s linear infinite}
+button.ask.busy .tb{display:inline-flex;animation:pulse 1.6s ease-in-out infinite}button.ask.busy .tb.b{animation-delay:.8s}
+@keyframes sheen{to{background-position:-150% 0}}
 .thinking{display:flex;align-items:center;gap:8px;color:var(--dim);font-style:italic;padding:6px 0}
 .thinking .tb{display:inline-flex;animation:pulse 1.6s ease-in-out infinite}.thinking .tb.b{animation-delay:.8s}
 @keyframes pulse{0%,100%{opacity:.2;transform:scale(.88)}50%{opacity:1;transform:scale(1.08)}}
@@ -633,15 +636,16 @@ const opinionNodes = (list, key) => (list || []).length ? (delete pendingAsk[key
 // asks the scribes for an opinion (the server decides: one per subject every ten minutes, a limit for the whole site)
 function askButton(key) {
   const note = h('p', { class: 'dim' }, askNotes[key] || '');
-  const btn = h('button', { onclick: async (e) => {
-    e.target.disabled = true;
+  const waiting = Date.now() - (pendingAsk[key] || 0) < 45_000;
+  const btn = h('button', { class: 'ask' + (waiting ? ' busy' : ''), ...(waiting ? { disabled: true } : {}), 'aria-busy': waiting ? 'true' : 'false', onclick: async (e) => {
+    e.currentTarget.disabled = true; e.currentTarget.classList.add('busy');
     try {
       const r = await api('POST', '/api/public/ask', { key });
       if (r.busy) askNotes[key] = 'Les chroniqueurs sont très sollicités : réessayez dans un moment.';
       else { askNotes[key] = ''; pendingAsk[key] = Date.now(); }
     } catch (err) { askNotes[key] = err.message; }
-    note.textContent = askNotes[key]; e.target.disabled = false; fillSpecPlanet();
-  } }, 'Demander l’avis des chroniqueurs');
+    note.textContent = askNotes[key]; fillSpecPlanet();
+  } }, ...(waiting ? [h('span', { class: 'tb' }, ico('loyalist', true)), h('span', { class: 'tb b' }, ico('renegade', true)), 'Les chroniqueurs écrivent', h('span', { class: 'dots' }, h('i'), h('i'), h('i'))] : ['Demander l’avis des chroniqueurs']));
   return [btn, note];
 }
 function fillSpecPlanet() {
@@ -1563,11 +1567,10 @@ function fillChron(force) {
 const renderChron = () => fillChron(false);
 
 // ---------- configuration (admin, under the map) ----------
-let configOpen = false;
-try { configOpen = localStorage.getItem('smg-config-open') === '1'; } catch {}
+let configOpen = false; // folded at every load, on purpose
+try { localStorage.removeItem('smg-config-open'); } catch {}
 function toggleConfig() {
   configOpen = !configOpen;
-  try { localStorage.setItem('smg-config-open', configOpen ? '1' : '0'); } catch {}
   const b = $('#cfg-toggle');
   if (b) { b.textContent = configOpen ? 'Replier la configuration ▴' : 'Configuration ▾'; b.setAttribute('aria-expanded', String(configOpen)); }
   renderAdmin();

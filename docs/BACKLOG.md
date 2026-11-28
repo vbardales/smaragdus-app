@@ -1,0 +1,57 @@
+# Smaragdus backlog
+
+Tick each line once checked on the live site. `[x]` done and pushed, `[ ]` to do, `[?]` waiting for a decision.
+Last update: 2026-11-28.
+
+## Decisions waiting
+
+- [?] Admin planet pop-in: choosing a player locks the camp, or the admin keeps a free camp choice?
+- [?] End of campaign: button to close it, final lottery (at the end, or at each tier unlock), narrative epilogue per planet. Rules to check by the owner.
+- [?] Players list: what moved since the 26/11 HelloAsso export? (CSV and `seed-players.json` are identical; Loïc Le Bigot and Damien Zarka share one e-mail.)
+
+## Observer page (UX/UI pass)
+
+- [x] Planet / camp / legion cards with scribes' opinion, throbber, sanitized campaign register.
+- [x] Throbber on the "Demander l'avis des chroniqueurs" button (two emblems pulsing, sheen, disabled while the scribes write).
+- [ ] Legions list: 18 buttons wrap on several lines; group by camp (Loyalistes / Renégats / Non alignés) or make a scrollable row.
+- [ ] Card `#pzoom` on a small screen: check height and scroll with the opinion, button and register.
+- [ ] Empty states: no opinion yet, no register, campaign not started.
+- [ ] Throbber ends by itself after 45 s (today it waits for the next refresh): re-render at the end of the delay.
+- [ ] Check keyboard focus order and `aria-busy` on the ask button, contrast of the busy state.
+- [ ] Mobile pass on the whole observer page (strip of worlds, subjects panel, chronicles).
+
+## Art and animations
+
+- [x] Faction symbol slot: `public/img/armies/<slug>.webp` (legion buttons, legion card, player card). Prompts: `docs/PROMPTS-ASSETS.md` section 6.
+- [ ] Generate and drop the 18 faction symbols.
+- [x] 30K unit sprites on the map (ships orbiting, drop pods falling, banner / tank / flyer / titan per tier won), old shapes kept until files exist. Prompts: section 7.
+- [ ] Generate and drop `public/img/units/*.webp` (ship-ly/rn-1..3, pod, banner, tank, flyer, titan, both camps).
+- [ ] Check ship sizes and speeds with real sprites on a wide screen; tune `--u` scale and orbit durations.
+- [ ] Smoke and bomb art (current ones are CSS only).
+- [ ] Wire the 7 `public/*_ambiance.wav` (untracked) to the planets (play on zoom, mute toggle, off by default).
+- [ ] 30K version of the footer seal (prompts already given).
+- [ ] Which animations are still missing? (owner to list)
+
+## Rules and editor
+
+- [ ] Per-tier points interval in the planet editor.
+- [ ] Apply the `Répartition CdH21` xlsx changes (tiers, legion bonuses, Collegia Titanica power) if they are newer than `seed-planets.json`.
+- [ ] Hide legion presence for legions with fewer than 2 players (privacy).
+
+## Scribes (LLM)
+
+- [ ] Shorten the sentences in the prompt.
+- [ ] Group rapid note edits into one comment.
+
+## Deploy and ops (Azure)
+
+- [ ] `KEEP_STATE=1` when the game starts.
+- [ ] Admin Import of `seed-planets.json` to apply Phoenix `lbl: up` on the live site.
+- [ ] Delete unused GitHub secrets `AZURE_CLIENT_ID`, `AZURE_SUBSCRIPTION_ID` and the Entra app `smaragdus-github`.
+- [ ] Check the themed mails in Gmail and Outlook.
+- [ ] Check the admin Chroniques panel on mobile.
+- [x] Admin: configuration panel folded at every load (no memory of the open state).
+
+## Cleanup
+
+- [ ] Untracked source images at the repo root (planet captures, `horus2`, `horusEye`, aquila files, `players.csv` which is unrelated code): confirm, then delete or move out.

@@ -668,6 +668,7 @@ const opinionNodes = (list, key) => (list || []).length ? (delete pendingAsk[key
 function askButton(key) {
   const note = h('p', { class: 'dim' }, askNotes[key] || '');
   const waiting = Date.now() - (pendingAsk[key] || 0) < 45_000;
+  if (waiting) setTimeout(fillSpecPlanet, 45_000 - (Date.now() - pendingAsk[key]) + 200); // the throbber and the button come back by themselves if no answer arrives
   const btn = h('button', { class: 'ask' + (waiting ? ' busy' : ''), ...(waiting ? { disabled: true } : {}), 'aria-busy': waiting ? 'true' : 'false', onclick: async (e) => {
     e.currentTarget.disabled = true; e.currentTarget.classList.add('busy');
     try {
@@ -720,7 +721,7 @@ function renderSubjects(pub) {
     section('Mondes', pub.planets.map((p) => h('button', { type: 'button', class: 'world ' + (p.lead === 'loyalist' ? 'ly' : p.lead === 'renegade' ? 'rn' : ''), title: p.name, onclick: open('planet', p) },
       Object.assign(h('img', { src: `/img/planets/${p.id}.webp`, alt: '', loading: 'lazy' }), { onerror: (e) => e.target.remove() }), h('span', {}, p.name)))),
     section('Camps', (pub.camps || []).map((x) => h('button', { type: 'button', class: 'camp-btn ' + (x.id === 'loyalist' ? 'ly' : 'rn'), onclick: open('camp', x) }, ico(x.id === 'loyalist' ? 'loyalist' : 'renegade', true), x.name))),
-    section('Légions', (pub.legions || []).map((l) => h('button', { type: 'button', class: 'legion ' + (l.side === 'loyalist' ? 'ly' : l.side === 'renegade' ? 'rn' : ''), onclick: open('legion', l) }, armyIcon(l.name), l.side ? ico(l.side === 'loyalist' ? 'loyalist' : 'renegade', true) : null, l.name))));
+    ...[['loyalist', 'Légions loyalistes'], ['renegade', 'Légions renégates'], [null, 'Légions non alignées']].map(([side, title]) => ((pub.legions || []).filter((l) => (l.side || null) === side).length ? section(title, (pub.legions || []).filter((l) => (l.side || null) === side).map((l) => h('button', { type: 'button', class: 'legion ' + (l.side === 'loyalist' ? 'ly' : l.side === 'renegade' ? 'rn' : ''), onclick: open('legion', l) }, armyIcon(l.name), l.side ? ico(l.side === 'loyalist' ? 'loyalist' : 'renegade', true) : null, l.name))) : null)).filter(Boolean));
 }
 window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && (specPlanetId || specOther) && !document.querySelector('dialog[open]')) resetZoom(); });
 function openSpecPlanet(p) {

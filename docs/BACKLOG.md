@@ -72,6 +72,8 @@ Last update: 2026-11-28.
 - [x] Legion livery applied to every sprite (ships, pods, banners, tanks, flyers, titans): a colour veil blended with "color" inside the sprite outline, so the details stay.
 - [x] Sprites of `public/img/units/` (10 files) and faction symbols of `public/img/armies/` (21 files) committed so they ship on deploy.
 - [x] Tier markers (banner / tank / flyer / titan) shown on the planet portrait of the cards; the veil behind the texts now hugs the text (fit-content).
+- [x] Eight micro-map unit sprites generated at `public/img/units/micro-map/` (squad, tank, gunship, artillery, bunker, drop pod, titan, relay).
+- [ ] Place micro-map sprites at 8–12 px in stable, sparse positions; review clutter and legibility on the live map.
 
 ## Lots (prize draws, one winner each; a wheel page is planned)
 
@@ -140,3 +142,4 @@ Last update: 2026-11-28.
 - [x] End of campaign: admin button "🏁 Fin de campagne" (and "↺ Rouvrir la campagne"): investments closed for everyone (server refuses), banner "Campagne terminée" on the map for all, ships and orbits frozen, no more pods, scribes speak a last time, the lots page opens for the players (winners by fluff name, never what the lot is). Tested.
 - [x] Phoenix: the new Fabius Bile visual (Numa) attached to the Apothecary tier with its caption; the secret master note (`docs/FLUFF-PALIERS.md`) is git-ignored and never published.
 - [x] Player sheet (right column): list of the unlocked tiers per world (first contact, number of tiers won, flags), a click opens the world.
+- [x] Passive effects on the world cards (observer card, player/admin dialog): the portrait turns very slowly, and a quiet layer behind the text per world (heat shimmer at Leo, rising jade motes at Grus, spores at Phoenix, falling ash at Scorpius, warp swirl at Cancer, wind streaks at Unicornis, aurora at Draco); none under reduced motion. More ideas to place: banner shimmer, pulse on a tier just won, planets slightly breathing on the map.

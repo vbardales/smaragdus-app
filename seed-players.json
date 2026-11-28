@@ -386,13 +386,26 @@
  },
  {
   "id": "4a0633af-9652-483c-b716-2c20881976bc",
-  "name": "Nicolas Strek",
+  "name": "Nicolas Strek (samedi)",
   "fluffName": "",
   "email": "nicstrek@gmail.com",
-  "factionId": "neutral",
+  "factionId": "renegade",
   "army": "Blood Angels",
   "code": "valladarba9",
   "points": 65,
+  "alloc": {},
+  "abilityUsed": false,
+  "discord": "Valladar"
+ },
+ {
+  "id": "d0386670-13f9-4741-8a7d-1564a57eb94a",
+  "name": "Nicolas Strek (dimanche)",
+  "fluffName": "",
+  "email": "nicstrek@gmail.com",
+  "factionId": "loyalist",
+  "army": "Blood Angels",
+  "code": "strekblood9",
+  "points": 0,
   "alloc": {},
   "abilityUsed": false,
   "discord": "Valladar"

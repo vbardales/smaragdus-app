@@ -227,25 +227,34 @@ const campScope = (sides) => (sides.length === 1 ? `camp:${sides[0]}` : 'public'
 const revealedNature = (planet, viewer) => planet.tiers.filter((pa) => pa.unlocked && pa.nature && (!viewer || servedBy(viewer, pa))).sort((a, b) => b.threshold - a.threshold)[0]?.nature || '';
 const natureOf = (planet, viewer) => revealedNature(planet, viewer) || planet.nature || '';
 
-// Legion power "wipe", once per player: destroys every other player's points invested on one camp's gauge of a planet.
-// The points are lost for good: the victims' quota shrinks by the wiped amount. Tiers already won stay won.
-function wipe(p, planet) {
+// Legion power "strike", once per player: the points of the player become negative points on one camp's gauge of a planet.
+// They remove as many points (never more than the other players invested there), taken at random: every invested point has the same chance
+// to go, whoever owns it. The points are spent for good, and the victims' quota shrinks by what they lost. Tiers already won stay won.
+function strike(p, planet, amount) {
   const side = wipeSide(p);
   if (!side) throw new Error('Ta légion n\'a pas ce pouvoir');
   if (p.abilityUsed) throw new Error('Pouvoir déjà utilisé');
+  if (!Number.isInteger(amount) || amount <= 0) throw new Error('Montant invalide');
+  const avail = p.points - spent(p);
+  if (amount > avail) throw new Error(`Réserve insuffisante (${avail} point${avail > 1 ? 's' : ''} disponible${avail > 1 ? 's' : ''})`);
   const g = gaugeOf(planet, side);
   if (!g) throw new Error('Jauge introuvable');
-  let total = 0;
-  for (const q of Object.values(S.players)) {
-    const n = q.alloc[g.id] || 0;
-    if (q === p || n === 0) continue;
-    q.points -= n; // alloc is cleared too, so the points still available to q are unchanged
-    delete q.alloc[g.id];
-    total += n;
-    logEvt(`Tes ${n} points sur ${planet.name} ont été détruits par ${p.name}`, q.id);
+  const pool = Object.values(S.players).filter((q) => q !== p && (q.alloc[g.id] || 0) > 0);
+  const sum = () => pool.reduce((n, q) => n + (q.alloc[g.id] || 0), 0);
+  const total = sum();
+  if (!total) throw new Error('Aucun point adverse à détruire ici');
+  const used = Math.min(amount, total), lost = new Map();
+  for (let i = 0; i < used; i++) {
+    let r = crypto.randomInt(sum());
+    const q = pool.find((x) => (r -= (x.alloc[g.id] || 0)) < 0);
+    q.alloc[g.id]--; if (!q.alloc[g.id]) delete q.alloc[g.id];
+    q.points--; // the victim's available points are unchanged: the invested point and the quota go together
+    lost.set(q, (lost.get(q) || 0) + 1);
   }
-  p.abilityUsed = true;
-  logEvt(`${p.name} (${p.army}) détruit les points des ${SIDE_NAME[side]} sur ${planet.name} : ${total} points détruits`, 'public');
+  p.points -= used; p.abilityUsed = true;
+  for (const [q, n] of lost) logEvt(`Tes ${n} point${n > 1 ? 's' : ''} sur ${planet.name} ${n > 1 ? 'ont' : 'a'} été détruit${n > 1 ? 's' : ''} par ${p.name}`, q.id);
+  logEvt(`${p.name} (${p.army}) détruit des points des ${SIDE_NAME[side]} sur ${planet.name} : ${used} points détruits`, 'public');
+  return used;
 }
 
 // ---------- views ----------
@@ -392,7 +401,7 @@ function publicEvents() {
     else if ((m = /^(.+?) → (.+?) · (Loyaliste|Renégat|Traître) : \+/.exec(l.text))) {
       const army = armyOf.get(m[1]) || null, side = m[3] === 'Loyaliste' ? 'loyalist' : 'renegade';
       e = { planet: m[2], side, army, text: army ? `Les ${army} envoient des renforts sur ${m[2]}` : `Des renforts ${side === 'loyalist' ? 'loyalistes' : 'renégats'} arrivent sur ${m[2]}` };
-    } else if ((m = /^(.+?) \((.+?)\) détruit les points des (Loyalistes|Renégats) sur (.+?) :/.exec(l.text))) e = { planet: m[4], side: m[3] === 'Loyalistes' ? 'loyalist' : 'renegade', army: m[2], text: `Les ${m[2]} détruisent les points des ${m[3].toLowerCase()} sur ${m[4]}` };
+    } else if ((m = /^(.+?) \((.+?)\) détruit (?:les|des) points des (Loyalistes|Renégats) sur (.+?) :/.exec(l.text))) e = { planet: m[4], side: m[3] === 'Loyalistes' ? 'loyalist' : 'renegade', army: m[2], text: `Les ${m[2]} détruisent des points des ${m[3].toLowerCase()} sur ${m[4]}` };
     if (!e) continue;
     if (out.some((o) => o.text === e.text && Math.abs(o.t - l.t) < 120_000)) continue;
     out.push({ ...e, t: l.t });
@@ -446,7 +455,7 @@ function recentEvents() {
     if ((m = /^PALIER (.+?) « .* » \(\d+\) franchi par les (Loyalistes|Renégats)/.exec(l.text))) e = `un palier a été franchi sur ${m[1]} par les ${m[2].toLowerCase()}`;
     else if ((m = /^Premier contact établi sur (.+)$/.exec(l.text))) e = `premier contact établi sur ${m[1]}`;
     else if ((m = /→ (.+?) · (Loyaliste|Renégat|Traître) : \+/.exec(l.text))) e = `des renforts ${m[2] === 'Traître' ? 'renégat' : m[2].toLowerCase()}s arrivent sur ${m[1]}`;
-    else if ((m = /détruit les points des (Loyalistes|Renégats) sur (.+?) :/.exec(l.text))) e = `les points des ${m[1].toLowerCase()} ont été détruits sur ${m[2]}`;
+    else if ((m = /détruit (?:les|des) points des (Loyalistes|Renégats) sur (.+?) :/.exec(l.text))) e = `des points des ${m[1].toLowerCase()} ont été détruits sur ${m[2]}`;
     if (e && !seen.has(e)) { seen.add(e); out.push(e); }
   }
   return out;
@@ -730,7 +739,7 @@ http.createServer(async (req, res) => {
         if (!p) throw new Error('Joueur inconnu');
         const t = S.targets.find((x) => x.id === b.targetId);
         if (!t || t.kind !== 'planet') throw new Error('Planète inconnue');
-        wipe(p, t);
+        strike(p, t, Number(b.amount));
         (S.fx ??= []).push({ t: Date.now(), type: 'bomb', planetId: t.id }); S.fx.splice(0, Math.max(0, S.fx.length - 20));
         stimulate('power', { planet: t, side: fixedSide(p), force: true });
       } else if (a.role !== 'admin') {

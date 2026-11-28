@@ -849,6 +849,16 @@ function fillLog() {
   $('#log').replaceChildren(...list.map((l) => h('div', {}, h('span', { class: 'dim' }, (l.n ? `#${l.n} · ` : '') + new Date(l.t).toLocaleTimeString() + ' '), isAdmin && names[l.scope] && !l.text.includes(names[l.scope]) ? h('b', {}, names[l.scope] + ' — ') : null, l.text)), ...(isAdmin && !list.length ? [h('p', { class: 'dim' }, 'Aucune entrée.')] : []));
 }
 
+// the power of destruction: the player chooses how many of their points become negative points on the enemy (once, whatever the number)
+function strikeDialog(t, me, playerId) {
+  const max = me ? me.points : null, side = me ? SIDE[me.wipe] : 'adverses';
+  const answer = prompt(`Combien de points transformer en points négatifs sur ${t.name} ?\nIls détruisent autant de points ${me ? 'des ' : ''}${side}, tirés au hasard parmi ceux qui sont investis là, et sont dépensés.\nATTENTION : ce pouvoir ne peut servir qu'une seule fois, quel que soit le nombre de points.${max !== null ? `\nDisponibles : ${max}` : ''}`, max !== null ? String(max) : '');
+  if (answer === null) return;
+  const amount = Number(answer);
+  if (!Number.isInteger(amount) || amount <= 0) return alert('Entrez un nombre entier de points.');
+  act('POST', '/api/ability', { targetId: t.id, playerId: me ? undefined : playerId, amount });
+}
+
 function render() {
   const s = state, isAdmin = s.role === 'admin';
   $('#who').replaceChildren(...[roleBadge(isAdmin ? 'Maître de Campagne' : 'Joueur · ' + state.me.name), isAdmin ? h('button', { id: 'cfg-toggle', 'aria-expanded': String(configOpen), onclick: toggleConfig }, configOpen ? 'Replier la configuration ▴' : 'Configuration ▾') : null, h('button', { onclick: () => { localStorage.removeItem('smg-token'); token = ''; location.href = location.pathname; } }, 'Quitter la console')].filter(Boolean));
@@ -943,7 +953,7 @@ function planetNodes(t, sel) {
       : h('p', {}, campName('loyalist', true), ` : ${gaugeOf(t, 'loyalist')?.total ?? 0}`, '   ', campName('renegade', true), ` : ${gaugeOf(t, 'renegade')?.total ?? 0}`),
     sel, isAdmin ? null : tierBlocks(t), investRow(t, sel));
   if (isAdmin || s.me?.wipe) {
-    out.push(h('button', { style: 'margin-top:10px;color:var(--red)', onclick: () => confirm(`Ordonner la purge des points ${isAdmin ? 'adverses' : `des ${SIDE[s.me.wipe]}`} sur ${t.name} ? (usage unique)`) && act('POST', '/api/ability', { targetId: t.id, playerId: sel?.value }) }, isAdmin ? 'Pouvoir de destruction du joueur choisi (1 fois)' : ['Ordonner la purge des ', campName(s.me.wipe), ' (usage unique)']));
+    out.push(h('button', { style: 'margin-top:10px;color:var(--red)', onclick: () => strikeDialog(t, isAdmin ? null : s.me, sel?.value) }, isAdmin ? 'Pouvoir de destruction du joueur choisi (1 fois)' : ['Détruire des points des ', campName(s.me.wipe), ' (usage unique)']));
   }
   if (isAdmin) {
     const gl = gaugeOf(t, 'loyalist'), gr = gaugeOf(t, 'renegade');
@@ -1027,7 +1037,7 @@ function renderMe() {
   const d = h('details', { class: 'ed' }, h('summary', { class: 'hero' }, h('span', { class: 'emblem' }, ...(m.gauges || []).map((g) => h('span', { class: g === 'loyalist' ? 'ly' : 'rn' }, ico(g === 'loyalist' ? 'loyalist' : 'renegade', true)))), h('div', { class: 'names' }, ...title), h('span', { class: 'pts' + (m.points > 0 ? ' some' : ''), title: 'Points à allouer' }, h('b', {}, m.points), ' pt' + (m.points > 1 ? 's' : ''))), ...[
     [m.army, f].filter(Boolean).length ? h('p', {}, m.army ? armyIcon(m.army) : null, [m.army, f].filter(Boolean).join(' - ')) : null,
     h('p', { style: m.points > 0 ? 'font-size:1.5em' : '' }, h('b', {}, `${m.points} point${m.points > 1 ? 's' : ''}`), ' à allouer'),
-    m.wipe ? h('p', { class: 'dim' }, 'Directive de légion disponible : purger les points des ', campName(m.wipe), ' sur un monde (usage unique).') : null].filter(Boolean));
+    m.wipe ? h('p', { class: 'dim' }, 'Directive de légion disponible : transformer vos points en points négatifs contre les ', campName(m.wipe), ' sur un monde, au nombre de votre choix (usage unique).') : null].filter(Boolean));
   try { d.open = localStorage.getItem('smg-me-open') !== '0'; } catch { d.open = true; }
   d.ontoggle = () => { try { localStorage.setItem('smg-me-open', d.open ? '1' : '0'); } catch {} };
   box.replaceChildren(d);
@@ -1251,7 +1261,7 @@ function buildEditor() {
   editorEl.replaceChildren(h('h3', {}, 'Partie I — Seuils des paliers'),
     h('p', { class: 'dim' }, 'Points à atteindre par un camp pour remporter chaque palier (✓ = déjà remporté). La valeur s\'applique en quittant le champ : un seuil abaissé remporte aussitôt les paliers désormais atteints ; un palier déjà remporté le reste. 0 supprime le palier ; les seuils restent en ordre croissant.'),
     grid, h('h3', { style: 'margin-top:12px' }, 'Partie II — Contenu des paliers'), ...details,
-    h('h3', { style: 'margin-top:12px' }, 'Partie III — Bonus des légions'), h('p', { class: 'dim' }, 'Un seul bonus par légion : +25 % sur les points investis sur une planète, ou un pouvoir de destruction (1 fois par joueur). Tout s\'enregistre à la volée.'), armies);
+    h('h3', { style: 'margin-top:12px' }, 'Partie III — Bonus des légions'), h('p', { class: 'dim' }, 'Un seul bonus par légion : +25 % sur les points investis sur une planète, ou un pouvoir de destruction (1 fois par joueur : ses points deviennent des points négatifs tirés au hasard chez l\'adversaire). Tout s\'enregistre à la volée.'), armies);
 }
 
 // Mail to a player with their personal link, opened in the default mail client (mailto). The closing depends on the camp.

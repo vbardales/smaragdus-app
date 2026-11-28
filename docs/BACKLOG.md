@@ -35,7 +35,8 @@ Last update: 2026-11-28.
 
 ## Special powers (tests)
 
-- [?] NEW RULE of the "destroy" power (owner): the player's points become negative points on the enemy: they remove random points from the enemy gauge. To specify: amount, once or repeatable, who loses (see the proposal), then rewrite `wipe()`, the UI, the tests and `lore.txt`.
+- [x] NEW RULE of the destroy power (owner): once per player, whatever the number of points, the player chooses an amount of points that become negative points on the enemy gauge of a planet; they remove as many invested points, taken at random (never more than the enemy invested there). Spent for good; victims keep their available points. Done: server `strike()`, prompt on the planet card, tests, `lore.txt`.
+- [?] Assumption to confirm: the points are removed one by one at random over all the enemy points on the gauge (so a player with more points there loses more), not one random victim at a time.
 
 - [x] Wipe power refused to a legion without it; once per player; victims keep their available points; victim is told; public log line; bomb shown on the visitor map; visitor never learns who was hit (World Eaters).
 - [x] Collegia Titanica hits the camp opposed to the player.
@@ -44,7 +45,7 @@ Last update: 2026-11-28.
 - [ ] Alpha Legion: "pick the camp at each investment" works, but "steal the loyalists' bonus when a threshold is reached" (xlsx) is not implemented. Rule to confirm.
 - [ ] Space Wolves wipe (Traîtres): no player in the roster, not tested end to end.
 - [ ] Admin firing a power on behalf of a player, and the power button on the player page (UI): to test by hand on the live site.
-- [ ] Collegia Titanica wording in the xlsx changed ("détruire des points" without "adverses/négatifs"): confirm the rule.
+- [ ] (power rule changed, see above) Collegia Titanica wording in the xlsx changed ("détruire des points" without "adverses/négatifs"): confirm the rule.
 
 ## Art and animations
 

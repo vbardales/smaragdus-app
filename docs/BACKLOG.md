@@ -8,6 +8,7 @@ Last update: 2026-11-28.
 - [?] Admin planet pop-in: choosing a player locks the camp, or the admin keeps a free camp choice?
 - [?] End of campaign: button to close it, final lottery (at the end, or at each tier unlock), narrative epilogue per planet. Rules to check by the owner.
 - [?] Players list: what moved since the 26/11 HelloAsso export? (CSV and `seed-players.json` are identical; Loïc Le Bigot and Damien Zarka share one e-mail.)
+- [?] Saturday table pasted by the owner: "Nico S" is not in the roster; "Antoine B" is Night Lords in the roster but listed under Solar. Confirm the changes (new player, army change) and what the figures 65 86 8 54 86 mean.
 
 ## Observer page (UX/UI pass)
 
@@ -43,9 +44,9 @@ Last update: 2026-11-28.
 ## Art and animations
 
 - [x] Faction symbol slot: `public/img/armies/<slug>.webp` (legion buttons, legion card, player card). Prompts: `docs/PROMPTS-ASSETS.md` section 6.
-- [ ] Generate and drop the 18 faction symbols.
+- [ ] Generate and drop the 18 faction symbols. 2026-11-28: 21 transparent 256 px webp are in `public/img/armies/` (the 18, plus Emperor's Children, Space Wolves and Raven Guard, which are in `data.json`). Not committed. World Eaters is a fanged skull split by an axe, not a hound skull.
 - [x] 30K unit sprites on the map (ships orbiting, drop pods falling, banner / tank / flyer / titan per tier won), old shapes kept until files exist. Prompts: section 7.
-- [ ] Generate and drop `public/img/units/*.webp` (ship-ly/rn-1..3, pod, banner, tank, flyer, titan, both camps).
+- [ ] Generate and drop `public/img/units/*.webp` (ship-ly/rn-1..3, pod, banner, tank, flyer, titan, both camps). 2026-11-28: the 16 files are in the folder, transparent, 256 px, nose right for the ships. Not committed.
 - [ ] Check ship sizes and speeds with real sprites on a wide screen; tune `--u` scale and orbit durations.
 - [ ] Smoke and bomb art (current ones are CSS only).
 - [ ] Wire the 7 `public/*_ambiance.wav` (untracked) to the planets (play on zoom, mute toggle, off by default).

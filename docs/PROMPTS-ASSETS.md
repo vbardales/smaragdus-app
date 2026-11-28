@@ -2,6 +2,7 @@
 
 Prompts for an image generator (Numa, Orée, Coda). They are in English because the generators follow it better.
 Common rules: no text, no letters, no watermark, no border, flat black or transparent background as said below.
+The setting is the 31st millennium. Marks of corruption are rare, and when one appears it stays at the margin. Do not cover a subject in spikes, flesh, tentacles, chains, blood, ragged daemon-cloth, a biohazard trefoil, or an eight-pointed chaos star. Traitor colours are paint on Imperial hardware. A skull, an eye, or an eagle used as a legion badge is heraldry, not corruption.
 
 ## 1. Camp logos (priority)
 
@@ -152,11 +153,11 @@ transparent background, 1024x1024. Negative: text, letters, border, frame, scene
 | `blood-angels.webp` | a blood-red winged droplet with angelic wings, on black |
 | `ultramarines.webp` | a gold capital letter Omega inside a laurel wreath, on ultramarine blue |
 | `white-scars.webp` | a red lightning bolt crossing a white field, with a small horse-tail motif |
-| `death-guard.webp` | three biohazard-style circles in a trefoil, sickly green-bone colours, rust and plague |
+| `death-guard.webp` | one plain forward-facing skull, off-white bone on olive drab, no decay and no biohazard |
 | `thousand-sons.webp` | a stylised eye of Horus-like Egyptian eye inside a sun disc, azure and gold |
 | `sons-of-horus.webp` | a bold almond eye with a tear stroke, on a sea-green field |
-| `world-eaters.webp` | a stylised snarling dog skull split by an axe, blood red and bone |
-| `word-bearers.webp` | an open book / scroll with a stylised star of chaos eight arrows, dark red and black |
+| `world-eaters.webp` | a snarling hound head, white and blue on a deep red field, no axe and no blood |
+| `word-bearers.webp` | an open book with plain pages, dark red and black, no star |
 | `night-lords.webp` | a winged skull with lightning, blue-black with bone white |
 | `iron-warriors.webp` | an iron cog with a skull-face, steel grey with yellow-black hazard stripe |
 | `alpha-legion.webp` | a twin-headed hydra serpent coiled, teal and silver scales |
@@ -164,7 +165,7 @@ transparent background, 1024x1024. Negative: text, letters, border, frame, scene
 | `chevaliers-questoris.webp` | a knight helm over a heraldic shield with a cog crest, house colours red and black |
 | `collegia-titanica.webp` | a titan head silhouette with a cog and a skull, bronze and red |
 | `solar-auxilia.webp` | a sunburst with a stylised imperial eagle's wing, gold on dark red |
-| `militia-imperialis.webp` | a simple imperial eagle head over crossed rifles, khaki and brown |
+| `militia-imperialis.webp` | a simple imperial eagle head over two crossed blocky lasguns, khaki and brown |
 
 Send them back in a folder, any format (PNG/WEBP). I will resize and convert.
 
@@ -172,7 +173,7 @@ Send them back in a folder, any format (PNG/WEBP). I will resize and convert.
 
 The map now uses real Horus Heresy units when the files exist in `public/img/units/` (transparent webp or png, square, 256x256, full colour,
 no recolouring). A missing file keeps the old plain shape, so they can arrive one by one. Livery: Loyalists in gold/ivory with imperial
-purple-blue accents, Renegades in blood red/black/bronze with spikes and corruption. Shown at 16 to 26 px: bold silhouette, strong
+purple-blue accents, Renegades in blood red/black/bronze on clean Imperial hardware. Shown at 16 to 26 px: bold silhouette, strong
 contrast, no tiny detail.
 
 | File | What | View |

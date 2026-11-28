@@ -9,6 +9,7 @@ Last update: 2026-11-28.
 - [?] End of campaign: button to close it, final lottery (at the end, or at each tier unlock), narrative epilogue per planet. Rules to check by the owner.
 - [?] Players list: what moved since the 26/11 HelloAsso export? (CSV and `seed-players.json` are identical; Loïc Le Bigot and Damien Zarka share one e-mail.)
 - [?] Saturday table pasted by the owner: "Nico S" is not in the roster; "Antoine B" is Night Lords in the roster but listed under Solar. Confirm the changes (new player, army change) and what the figures 65 86 8 54 86 mean.
+- [?] Second slice of the table: "Thibault B" is not in the roster either; Fred L (Ultramarines in the roster) sits under Dark Angels. Rows 1..5 and figures (29 27 131 62 23) unexplained: table numbers? Decide: add players, or a tables feature, or notes only.
 
 ## Observer page (UX/UI pass)
 

@@ -28,7 +28,8 @@
     "title": "Un poème",
     "fluff": "PIÈCE JOINTE : transcription d'un feuillet retrouvé dans la bibliothèque centrale ; origine inconnue.\n\nNe demande pas quelle créature hurle dans la nuit,\nNe questionne pas ce qui t'attend dans l'ombre.\nCe sont mes hurlements qui te réveillent la nuit,\nEt mon corps qui est tapi dans l'ombre.\nJe suis Tzeentch et tu es le pantin\nQui danse sur ma musique.\n\n— Karazantor le Vil, le Traître de Xian\n\nPlusieurs membres de l'équipe disent avoir entendu un murmure dans les galeries après la lecture. Le nom n'apparaît dans aucun registre impérial consulté.",
     "images": [
-     "/img/grus-library.jpg"
+     "/img/grus-library.jpg",
+     "/img/evidence/grus-poem-report-01.jpg"
     ],
     "rules": "",
     "nature": "",
@@ -112,7 +113,8 @@
     "title": "Une étude sur les organes Primaris",
     "fluff": "PIÈCE JOINTE : dossier génétique extrait du laboratoire ; plusieurs sections volontairement purgées.\n\nLes notes décrivent le Magnificat, implant destiné à soutenir la croissance et à renforcer d'autres organes Astartes. Le dossier le présente comme la moitié d'une glande Immortis conçue pour les Primarques. Les plans de la seconde moitié, le Sintarius, ont été effacés. L'auteur attribue ces recherches à une lignée de travaux interdits.",
     "images": [
-     "/img/phoenix-lab.jpg"
+     "/img/phoenix-lab.jpg",
+     "/img/evidence/phoenix-genetics-report-01.jpg"
     ],
     "rules": "",
     "nature": "Laboratoire génétique (type ρ)",
@@ -192,7 +194,9 @@
     "label": "Palier 3",
     "title": "Bunker de Télémétrie Profonde",
     "fluff": "PIÈCE JOINTE : archive de commandement récupérée sous le cratère Zéro ; tables de tir et clé de chiffrement.\n\nLa salle de contrôle consigne une ultime série d'essais d'une arme à rayon navale, capable de percer la croûte d'un monde-forteresse. Les tests furent interrompus en urgence peu avant le début de l'Hérésie.\n\nLes tables de tir comportent aussi une clé de chiffrement militaire conçue pour coordonner frappes orbitales et reconnaissances dans tout le système Smaragdus. Son destinataire n'est pas indiqué.",
-    "images": [],
+    "images": [
+     "/img/evidence/scorpius-telemetry-report-01.jpg"
+    ],
     "rules": "",
     "nature": "",
     "teaser": "SCORPIUS IV : ARCHIVES DU CRATÈRE ZÉRO\nLe bunker central du polygone de tir a livré les journaux d'une arme orbitale expérimentale et des clés de commandement."
@@ -252,7 +256,8 @@
     "title": "L'explosion d'un moteur Warp a agrandi la faille. Les démons sont jouables",
     "fluff": "PIÈCE JOINTE : alerte de quarantaine, secteur des cales sèches.\n\nUne nouvelle secousse, attribuée à l'explosion d'un moteur Warp, a élargi la faille. Des démons franchissent désormais son seuil et ont engagé les équipes de sécurité dans les cales. Le commandement reçoit la confirmation que ces entités peuvent être déployées au combat ; les unités de défense réclament des protocoles de confinement et d'engagement.",
     "images": [
-     "/img/cancer-rift.jpg"
+     "/img/cancer-rift.jpg",
+     "/img/evidence/cancer-warp-breach-report-01.jpg"
     ],
     "rules": "La faille Warp s'est ouverte : les Démons de la Tempête de la Ruine sont désormais jouables.",
     "nature": "Faille Warp (type Ω)",
@@ -264,7 +269,9 @@
     "label": "Palier 4",
     "title": "Stormraven",
     "fluff": "PIÈCE JOINTE : rapport de récupération de la cale sèche 9 ; journal de bord fragmentaire.\n\nUn Stormraven est encore suspendu dans ses berceaux. Le sas est soudé et la coque tordue, mais l'appareil paraît récupérable. Son journal s'arrête sur un ordre de décollage qui ne figure pas dans les chronologies de flotte consultées.",
-    "images": [],
+    "images": [
+     "/img/evidence/cancer-stormraven-report-01.jpg"
+    ],
     "rules": "Gain : un Stormraven.",
     "nature": "",
     "teaser": "CANCER : UN CANONNIÈRE DANS LA GLACE\nSous les décombres des cales sèches, une canonnière lourde attendait, intacte, moteurs en stase."
@@ -404,7 +411,9 @@
     "label": "Palier 4",
     "title": "Émission d'un signal-code inconnu. Code impérial",
     "fluff": "PIÈCE JOINTE : transcription vox-astropathique, émission spontanée de la flèche centrale.\n\nASTROPATHE : Le phare vient de s'allumer. Le code nous est inconnu, mais l'en-tête d'authentification est impérial — Première Fondation.\n\nOPÉRATEUR : Réception confirmée. Écho longue portée détecté au-delà du système.\n\n[Fin de la transmission. Origine de l'écho non identifiée.]",
-    "images": [],
+    "images": [
+     "/img/evidence/draco-signal-report-01.jpg"
+    ],
     "rules": "",
     "nature": "",
     "teaser": "DRACO : CODE IMPÉRIAL ÉMIS !\nLa flèche centrale de Draco s'est réveillée seule et vient d'émettre un signal-code impérial inconnu vers le vide profond."
@@ -492,7 +501,8 @@
     "title": "Localisation de la Forteresse-Monastère",
     "fluff": "PIÈCE JOINTE : rapport de l'escadrille de reconnaissance, canyon nord.\n\nVisuel confirmé : forteresse-monastère Astartes taillée dans la falaise. Les batteries automatisées sont actives. Nous avons dû rompre l'approche sous le feu des tourelles ; aucune identification de l'occupant n'a été possible. Coordonnées transmises au commandement.",
     "images": [
-     "/img/leo-fortress.jpg"
+     "/img/leo-fortress.jpg",
+     "/img/evidence/leo-fortress-report-01.jpg"
     ],
     "rules": "",
     "nature": "Monde-forteresse Astartes",

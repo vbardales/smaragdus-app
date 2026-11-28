@@ -1275,6 +1275,31 @@ function fluffNodes(text, vox) {
   });
 }
 // a short screen glitch when a new Leo archive arrives
+// easter eggs (idea of Mousse): three clicks on the seal of the footer reveal a ciphered message of the Tech-Priests, and from time to time the page "corrupts" for a blink
+function techMessage() {
+  if (document.querySelector('dialog.techmsg')) return;
+  const text = "TRANSMISSION CHIFFRÉE — SYNODE DE MARS\n\nQue l’Omnissiah veille sur les données.\nChaque bit est une prière, chaque erreur une offrande.\nCe que le cogitateur oublie, la forge s’en souvient.\n\n— un Tech-Prêtre sans nom"
+  const out = h('pre', { style: 'white-space:pre-wrap;font:14px/1.6 var(--mono);color:#b8e6c8;text-align:left;min-height:11em;margin:8px 0' });
+  const dlg = h('dialog', { class: 'techmsg' }, h('h2', {}, '⚙ Signal intercepté'), out, h('button', { onclick: () => dlg.close() }, 'Fermer'));
+  dlg.onclose = () => { clearInterval(tm); dlg.remove(); };
+  document.body.append(dlg); dlg.showModal();
+  const noise = '01▒░#@%$', t0 = performance.now();
+  const tm = setInterval(() => {
+    const k = Math.min(1, (performance.now() - t0) / 4200), n = Math.floor(text.length * k);
+    out.textContent = text.slice(0, n) + [...text.slice(n)].map((c) => (c === '\n' || c === ' ' ? c : noise[Math.floor(Math.random() * noise.length)])).join('');
+    if (k >= 1) clearInterval(tm);
+  }, 70);
+}
+(function sealEgg() {
+  const f = document.querySelector('footer.foot');
+  if (!f) return;
+  let n = 0, last = 0;
+  f.addEventListener('click', (e) => { if (e.target !== f || e.offsetY > 104) return; const now = Date.now(); n = now - last < 1500 ? n + 1 : 1; last = now; if (n >= 3) { n = 0; techMessage(); } });
+})();
+(function corruption() {
+  const blink = () => { if (!document.hidden && !matchMedia('(prefers-reduced-motion: reduce)').matches && !document.querySelector('dialog[open]') && Math.random() < 0.6) { document.body.classList.add('glitch'); setTimeout(() => document.body.classList.remove('glitch'), 380); } setTimeout(blink, 120000 + Math.random() * 180000); };
+  setTimeout(blink, 90000 + Math.random() * 90000);
+})();
 function glitch() {
   if (!document.body.classList.contains('amb')) return; // the ambiance only starts once a message has been opened
   document.body.classList.add('glitch');

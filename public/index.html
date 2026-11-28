@@ -233,7 +233,7 @@ body.spectator main{grid-template-columns:1fr}
 .dim{color:var(--dim);font-size:13px}
 button,input,select,textarea{background:var(--input);color:var(--text);border:1px solid var(--line);padding:6px 8px;font:inherit}
 button{cursor:pointer;color:var(--gold);transition:background .15s,box-shadow .15s,transform .08s}button:hover{background:var(--hover);box-shadow:0 0 9px rgba(224,159,62,.35)}
-button:active:not(:disabled){transform:translateY(1px)}
+button:active:not(:disabled):not(.spot){transform:translateY(1px)}
 button:disabled{cursor:not-allowed;opacity:.45;box-shadow:none}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 input:focus-visible,select:focus-visible,textarea:focus-visible{outline-offset:0;box-shadow:0 0 0 3px rgba(201,169,106,.25)}

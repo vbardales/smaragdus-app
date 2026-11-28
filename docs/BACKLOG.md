@@ -19,6 +19,8 @@ Last update: 2026-11-28.
 - [ ] Throbber ends by itself after 45 s (today it waits for the next refresh): re-render at the end of the delay.
 - [ ] Check keyboard focus order and `aria-busy` on the ask button, contrast of the busy state.
 - [ ] Mobile pass on the whole observer page (strip of worlds, subjects panel, chronicles).
+- [x] Planet zones no longer jump on click (`button:active` transform overrode the centring translate).
+- [?] Planet zones slightly offset at rest: owner to confirm after the fix (which planets, which screen).
 
 ## Art and animations
 

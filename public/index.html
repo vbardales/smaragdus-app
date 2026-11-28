@@ -119,6 +119,7 @@ body.spectator #spec{order:-3}
 body.spectator main>aside{display:none!important}
 body:not(.spectator) #worlds{display:none!important}
 #worlds{padding:10px 12px}
+.aico{width:22px;height:22px;object-fit:contain;vertical-align:middle;margin-right:6px}h2 .aico{width:30px;height:30px}
 .thinking{display:flex;align-items:center;gap:8px;color:var(--dim);font-style:italic;padding:6px 0}
 .thinking .tb{display:inline-flex;animation:pulse 1.6s ease-in-out infinite}.thinking .tb.b{animation-delay:.8s}
 @keyframes pulse{0%,100%{opacity:.2;transform:scale(.88)}50%{opacity:1;transform:scale(1.08)}}
@@ -530,6 +531,9 @@ const PUBLIC_URL = /^(localhost|127\.|\[::1\])/.test(location.hostname) ? 'https
 // position of the label of a planet (field lbl): under it by default, 'up' above it, 'middle' on it
 const lblClass = (l) => (l === 'up' ? ' up' : l === 'middle' ? ' mid' : '');
 // a title without its leading article ("Le Maréchal-Prétorien…" becomes "Maréchal-Prétorien…"), for display only
+const slug = (s) => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+// faction symbol: /img/armies/<slug>.webp, silently absent until the file exists
+const armyIcon = (name) => h('img', { class: 'aico', src: `/img/armies/${slug(name)}.webp`, alt: '', onerror: (e) => e.target.remove() });
 const noArticle = (t) => String(t).trim().replace(/^(les|le|la|l['’])\s*/i, '').replace(/^./, (c) => c.toUpperCase());
 const SIDE = { loyalist: 'Loyalistes', renegade: 'Renégats' };
 // the name of a camp with its emblem: the simple one inside a sentence, the fine one (big) on its own line
@@ -643,7 +647,7 @@ function fillSpecPlanet() {
         h('p', {}, h('b', {}, 'Étapes franchies : '), { none: 'aucune', some: 'quelques-unes', many: 'nombreuses' }[camp.tiers]),
         h('h3', { style: 'margin:10px 0 4px' }, 'Avis des chroniqueurs'), ...opinionNodes(camp.opinions, 'camp:' + camp.id), ...askButton('camp:' + camp.id), ...historyNodes(camp.history));
     } else {
-      box.replaceChildren(h('div', { class: 'row', style: 'justify-content:space-between' }, h('h2', { style: 'margin:0' }, leg.name), close),
+      box.replaceChildren(h('div', { class: 'row', style: 'justify-content:space-between' }, h('h2', { style: 'margin:0' }, armyIcon(leg.name), leg.name), close),
         leg.side ? h('p', {}, h('b', {}, 'Camp : '), campName(leg.side)) : null,
         h('p', {}, h('b', {}, 'Présence : '), leg.planets.length ? leg.planets.map((p) => `${p.name} (${LEVEL_WORD[p.level]})`).join(', ') : 'aucune pour l’instant'),
         h('h3', { style: 'margin:10px 0 4px' }, 'Avis des chroniqueurs'), ...opinionNodes(leg.opinions, 'legion:' + leg.id), ...askButton('legion:' + leg.id), ...historyNodes(leg.history));
@@ -671,7 +675,7 @@ function renderSubjects(pub) {
     section('Mondes', pub.planets.map((p) => h('button', { type: 'button', class: 'world ' + (p.lead === 'loyalist' ? 'ly' : p.lead === 'renegade' ? 'rn' : ''), title: p.name, onclick: open('planet', p) },
       Object.assign(h('img', { src: `/img/planets/${p.id}.webp`, alt: '', loading: 'lazy' }), { onerror: (e) => e.target.remove() }), h('span', {}, p.name)))),
     section('Camps', (pub.camps || []).map((x) => h('button', { type: 'button', class: 'camp-btn ' + (x.id === 'loyalist' ? 'ly' : 'rn'), onclick: open('camp', x) }, ico(x.id === 'loyalist' ? 'loyalist' : 'renegade', true), x.name))),
-    section('Légions', (pub.legions || []).map((l) => h('button', { type: 'button', class: 'legion ' + (l.side === 'loyalist' ? 'ly' : l.side === 'renegade' ? 'rn' : ''), onclick: open('legion', l) }, l.side ? ico(l.side === 'loyalist' ? 'loyalist' : 'renegade', true) : null, l.name))));
+    section('Légions', (pub.legions || []).map((l) => h('button', { type: 'button', class: 'legion ' + (l.side === 'loyalist' ? 'ly' : l.side === 'renegade' ? 'rn' : ''), onclick: open('legion', l) }, armyIcon(l.name), l.side ? ico(l.side === 'loyalist' ? 'loyalist' : 'renegade', true) : null, l.name))));
 }
 window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && (specPlanetId || specOther) && !document.querySelector('dialog[open]')) resetZoom(); });
 function openSpecPlanet(p) {
@@ -948,7 +952,7 @@ function renderMe() {
   const parts = noArticle(m.fluffName || m.name).split(',').map((x) => x.trim()).filter(Boolean);
   const title = parts.map((x, i) => h('span', { class: 'hn hn' + Math.min(i, 3), style: `font-size:${Math.max(0.74, 1.25 * 0.84 ** i).toFixed(2)}em` }, x.replace(/-/g, '‑'))); // non-breaking hyphens: "L'Archimagos-Domina" stays on one line
   const d = h('details', { class: 'ed' }, h('summary', { class: 'hero' }, h('span', { class: 'emblem' }, ...(m.gauges || []).map((g) => h('span', { class: g === 'loyalist' ? 'ly' : 'rn' }, ico(g === 'loyalist' ? 'loyalist' : 'renegade', true)))), h('div', { class: 'names' }, ...title), h('span', { class: 'pts' + (m.points > 0 ? ' some' : ''), title: 'Points à allouer' }, h('b', {}, m.points), ' pt' + (m.points > 1 ? 's' : ''))), ...[
-    [m.army, f].filter(Boolean).length ? h('p', {}, [m.army, f].filter(Boolean).join(' - ')) : null,
+    [m.army, f].filter(Boolean).length ? h('p', {}, m.army ? armyIcon(m.army) : null, [m.army, f].filter(Boolean).join(' - ')) : null,
     h('p', { style: m.points > 0 ? 'font-size:1.5em' : '' }, h('b', {}, `${m.points} point${m.points > 1 ? 's' : ''}`), ' à allouer'),
     m.wipe ? h('p', { class: 'dim' }, 'Directive de légion disponible : purger les points des ', campName(m.wipe), ' sur un monde (usage unique).') : null].filter(Boolean));
   try { d.open = localStorage.getItem('smg-me-open') !== '0'; } catch { d.open = true; }

@@ -130,3 +130,40 @@ Negative: text, letters, shadow, 3D, multiple colours, background, ground.
 - **Smoke clouds** (over the fighting): `Soft grey smoke cloud, billowing, top-down view, semi-transparent, black background removed, 256x256` (3 variants).
 - **Bomb flash**: `Bright orange and white explosion flash seen from above, circular blast, transparent background, 256x256`.
 - **Scorch mark**: `Black scorched crater with a faint orange glow at the edge, seen from above, soft edges, transparent background, 256x256`.
+
+## 6. Faction symbols (18 armies in play)
+
+Where they appear: observer legion buttons (22 px), legion card title (30 px), player card (22 px). Files go in
+`public/img/armies/<slug>.webp` (transparent background, square, 256x256 is enough). The page shows them as soon as the file exists;
+until then nothing is displayed. Colour: keep each army's own colours, but bold shapes, readable at 22 px.
+
+Common prompt (replace `<MOTIF>`):
+
+```
+Heraldic shoulder-pad insignia of <MOTIF>, Warhammer 30,000 Horus Heresy Space Marine legion style, bold simple shapes,
+thick outlines, flat colours with a slight worn metal texture, centred, symmetrical, readable at 22 pixels,
+transparent background, 1024x1024. Negative: text, letters, border, frame, scenery, 3D render, thin lines.
+```
+
+| File (slug) | Motif |
+|---|---|
+| `dark-angels.webp` | a downward-pointing sword with outstretched feathered wings, bone white on dark green |
+| `imperial-fists.webp` | a black clenched gauntlet fist, on a yellow field |
+| `blood-angels.webp` | a blood-red winged droplet with angelic wings, on black |
+| `ultramarines.webp` | a gold capital letter Omega inside a laurel wreath, on ultramarine blue |
+| `white-scars.webp` | a red lightning bolt crossing a white field, with a small horse-tail motif |
+| `death-guard.webp` | three biohazard-style circles in a trefoil, sickly green-bone colours, rust and plague |
+| `thousand-sons.webp` | a stylised eye of Horus-like Egyptian eye inside a sun disc, azure and gold |
+| `sons-of-horus.webp` | a bold almond eye with a tear stroke, on a sea-green field |
+| `world-eaters.webp` | a stylised snarling dog skull split by an axe, blood red and bone |
+| `word-bearers.webp` | an open book / scroll with a stylised star of chaos eight arrows, dark red and black |
+| `night-lords.webp` | a winged skull with lightning, blue-black with bone white |
+| `iron-warriors.webp` | an iron cog with a skull-face, steel grey with yellow-black hazard stripe |
+| `alpha-legion.webp` | a twin-headed hydra serpent coiled, teal and silver scales |
+| `taghmata-omnissiah.webp` | a skull-cog (Mechanicus cog with half-skull) in red and white |
+| `chevaliers-questoris.webp` | a knight helm over a heraldic shield with a cog crest, house colours red and black |
+| `collegia-titanica.webp` | a titan head silhouette with a cog and a skull, bronze and red |
+| `solar-auxilia.webp` | a sunburst with a stylised imperial eagle's wing, gold on dark red |
+| `militia-imperialis.webp` | a simple imperial eagle head over crossed rifles, khaki and brown |
+
+Send them back in a folder, any format (PNG/WEBP). I will resize and convert.

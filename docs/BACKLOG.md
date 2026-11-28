@@ -70,7 +70,6 @@ Last update: 2026-11-28.
 - [x] Drop pods much smaller (2.4 px plain shape, 5 px sprite, short fall, small flash) to match the ship scale.
 - [x] Drop pods now leave an orbiting ship (script-driven, every 2.5-7 s, at most 4 at once) and fall on the planet with a flash; none under reduced motion or when animations are hidden.
 - [x] Legion livery applied to every sprite (ships, pods, banners, tanks, flyers, titans): a colour veil blended with "color" inside the sprite outline, so the details stay.
-- [ ] Re-drop the 6 sprite files overwritten by mistake: banner-ly, pod-ly, ship-ly-1, ship-ly-2, ship-ly-3, tank-ly (the folder has 10 files, not 16; the old shapes fill the gaps meanwhile).
 - [x] Sprites of `public/img/units/` (10 files) and faction symbols of `public/img/armies/` (21 files) committed so they ship on deploy.
 - [x] Tier markers (banner / tank / flyer / titan) shown on the planet portrait of the cards; the veil behind the texts now hugs the text (fit-content).
 

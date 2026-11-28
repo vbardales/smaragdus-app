@@ -81,7 +81,7 @@ Last update: 2026-11-28.
 - [x] Cancer 20 Bonus Legions Imperialis, 30 Tempest blueprint (hangar), 40 warp explosion (nature Faille Warp moved to 40), 50 Stormraven. The old "Cimetière des Cales Sèches" report was dropped.
 - [x] Unicornis 30 Razorback (nature "Monde féodal" now revealed at 30), 40 Anachronisme (Kane, Vethorel), 50 Land Raider Redeemer.
 - [x] Draco 30 Chœur Astropathique (set in the Illumination chambers, the old chamber report is folded into it), 40 Archives stay as a story tier.
-- [ ] New reports written by me to proof-read: Cancer Stormraven, Cancer Tempest (hangar), Unicornis Anachronisme and Redeemer (from the owner's texts, lightly adapted), Draco Chœur, Scorpius cache.
+- [x] Tier reports replaced by the texts proposed by Numa (35 reports, each with a "PIÈCE JOINTE" header line), incorporating the owner's corrections (full poem, feudal clans at Unicornis 30, Bunker at Scorpius 50, Cancer 40 title kept). Titles, rules, natures, images, thresholds and prizes unchanged. Teasers (short notices for the other players) are still the old ones: rewrite them in the same tone?
 - [x] Unicornis 30 Razorback: the reward is the right to field a Razorback in Heresy games from now on. The spec sheets (Razorback, Redeemer) are NOT published: they are handed over in person to the winner of each lot (owner's rule).
 - [x] Prize draws on Unicornis Razorback (30) and Redeemer (50): the lot is the model itself, for one player of the winning camp (weighted draw by points invested). Confirmed by the owner for both.
 - [x] Redeemer (Unicornis 50): same as the Razorback, playable in later games (rules text updated).

@@ -13,7 +13,7 @@
     "label": "Premier contact",
     "title": "Rapport de reconnaissance — Cité de Xian",
     "shared": true,
-    "fluff": "CLASSIFICATION : AMBRE // PROVENANCE : Avant-Garde Cartographiae — Secteur Grus\nDÉSIGNATION PLANÉTAIRE : GRUS (Relevé de Premier Contact)\nSTATUT URBAIN : Métropole « Xian » intacte — Niveau d'autosuffisance atteint\nDÉMOGRAPHIE RELEVÉE : 0 signe vital humain sur l'ensemble du périmètre urbain\n\nRapport des éclaireurs :\n\nDécouverte d'une planète civilisée d'une élégance rare, articulée autour d'un vaste centre urbain baptisé « Xian » et de plusieurs installations secondaires disséminées sur le continent. Les infrastructures civiques, les aqueducs et les réseaux d'énergie fonctionnent encore en boucle autonome.\n\nPourtant, la ville est absolument vide. Aucun cratère d'artillerie, aucune trace de siège, aucun corps dans les avenues de pierre blanche : tout se présente comme si des millions d'habitants avaient posé leurs outils et quitté les lieux en une seule nuit.\n\n[00:00:08] ++ CANAL VOX — ÉQUIPE D'ÉCLAIREURS « GRUS-ALPHA » ++\n[00:00:11] GRUS-ALPHA : Orbite, ici Alpha. On traverse la grande place de Xian. Les portes sont ouvertes, les fontaines sont sèches, et il n'y a pas un bruit. Pas même un oiseau.\n[00:00:19] ORBITE : Des signes de lutte ? Raid xenos ? Bombardement viral ?\n[00:00:24] GRUS-ALPHA : Négatif. C'est propre. Trop propre. Nous demandons l'autorisation formelle d'enquêter sur cette disparition.",
+    "fluff": "PIÈCE JOINTE : rapport de reconnaissance de Grus-Alpha, relevé urbain de Xian.\n\nLa cité est intacte et ses réseaux d'énergie fonctionnent encore. Nous n'avons détecté aucun signe vital humain, aucun corps et aucune trace de siège. Les habitants semblent avoir quitté les lieux sans emporter leurs effets personnels. Demande l'autorisation d'enquêter sur cette disparition.",
     "images": [
      "/img/grus-xian.jpg"
     ],
@@ -26,7 +26,7 @@
     "threshold": 35,
     "label": "Palier 1",
     "title": "Un poème",
-    "fluff": "CLASSIFICATION : VERMILLON // ARCHIVE EXTRAITE — GRANDE BIBLIOTHÈQUE DE XIAN\n\nEn inspectant les galeries silencieuses de la bibliothèque centrale de Xian, nos équipes ont découvert des centaines de pupitres où les codex étaient restés ouverts en plein milieu d'un paragraphe. Dans l'alcôve nord, sur un parchemin isolé que la poussière semblait éviter, figurait le texte suivant — recopié ici sous protocole de précaution mémétique :\n\n++ TRANSCRIPTION D'ARCHIVE — SOURCE NON CONFORME ++\nNe demande pas quelle créature hurle dans la nuit,\nNe questionne pas ce qui t'attend dans l'ombre.\nCe sont mes hurlements qui te réveillent la nuit,\nEt mon corps qui est tapi dans l'ombre.\nJe suis Tzeentch et tu es le pantin\nQui danse sur ma musique.\n\n— Karazantor le Vil, le Traître de Xian\n++ FIN DE TRANSCRIPTION [++ ANOMALIE COGNITIVE DÉTECTÉE ++] ++\n\nNote de l'officier de renseignement : plusieurs éclaireurs ayant lu ce fragment rapportent entendre un faible murmure dans les couloirs de pierre dès la tombée du crépuscule. Le nom de « Karazantor » n'apparaît dans aucun registre impérial officiel.",
+    "fluff": "PIÈCE JOINTE : transcription d'un feuillet retrouvé dans la bibliothèque centrale ; origine inconnue.\n\nNe demande pas quelle créature hurle dans la nuit,\nNe questionne pas ce qui t'attend dans l'ombre.\nCe sont mes hurlements qui te réveillent la nuit,\nEt mon corps qui est tapi dans l'ombre.\nJe suis Tzeentch et tu es le pantin\nQui danse sur ma musique.\n\n— Karazantor le Vil, le Traître de Xian\n\nPlusieurs membres de l'équipe disent avoir entendu un murmure dans les galeries après la lecture. Le nom n'apparaît dans aucun registre impérial consulté.",
     "images": [
      "/img/grus-library.jpg"
     ],
@@ -39,7 +39,7 @@
     "threshold": 80,
     "label": "Palier 2",
     "title": "Population indigène",
-    "fluff": "CLASSIFICATION : VERMILLON // RAPPORT D'EXPÉDITION — CONTREFORTS EST DE XIAN\n\nEn explorant les formations rocheuses situées à 150 kilomètres à l'est de Xian, nos équipes de reconnaissance ont enfin retrouvé la trace de la population disparue de la cité !\n\nLe constat est stupéfiant : les anciens citoyens de Xian ont totalement régressé à un stade pré-féodal et adopté un mode de vie troglodyte dans les réseaux de grottes. Vêtus de lambeaux de soieries urbaines nouées comme des peaux de bêtes, armés de lames de fortune et de pierres taillées, ils se sont montrés d'une agressivité fulgurante dès notre approche.\n\n[00:00:05] ++ ALERTE CONTACT — PATROUILLE EST-04 ++\n[00:00:08] EST-04 : Contact ! Ils sortent des failles par dizaines ! Ils ne parlent pas, ils hurlent — [++ INTERFÉRENCE VOX ++] — ils chargent droit sur nos lignes sans craindre les tirs de sommation !\n[00:00:16] EST-04 : Repli ordonné vers les transports. Deux blessés légers. Ce ne sont plus des citadins, ce sont des bêtes traquées.\n\nRecommandation officielle : reclasser immédiatement ce monde en type ɸλ (Monde sauvage).",
+    "fluff": "PIÈCE JOINTE : compte rendu de la patrouille Est-04, contreforts à 150 kilomètres de Xian.\n\nNous avons retrouvé les habitants dans des cavernes. Ils portent des vêtements faits de soieries anciennes, parlent une langue inconnue et ont attaqué dès notre approche. Leur équipement est rudimentaire, mais ils connaissent parfaitement le terrain. Recommandation jointe : reclasser Grus en monde sauvage, type ɸλ.",
     "images": [],
     "rules": "",
     "nature": "Monde sauvage (type ɸλ)",
@@ -50,7 +50,7 @@
     "threshold": 180,
     "label": "Palier 3",
     "title": "Recrues Astartes",
-    "fluff": "CLASSIFICATION : AMBRE // RAPPORT D'ÉVALUATION MARTIALE — CAMP AVANCÉ DE GRUS\n\nLes tests d'aptitude physique et comportementale menés sur les captifs indigènes issus des cavernes orientales se sont révélés extraordinairement prometteurs.\n\nSi leurs facultés intellectuelles supérieures semblent atrophiées, leur seuil de tolérance à la douleur, leur vitesse de réaction et leur férocité au corps à corps dépassent largement les standards humains ordinaires. Une fois correctement canalisée par nos officiers d'encadrement ou intégrée aux protocoles d'endoctrinement rapide, leur agressivité devient un atout redoutable sur le champ de bataille.",
+    "fluff": "PIÈCE JOINTE : évaluation martiale du camp avancé ; sujets issus des tribus orientales.\n\nLes tests révèlent une endurance et une agressivité très supérieures aux standards humains. Leur comportement reste difficile à contrôler, mais nos instructeurs estiment qu'un encadrement strict pourrait transformer cette férocité en avantage tactique. Recommandations de recrutement transmises au commandement.",
     "images": [],
     "rules": "Choisissez une unité ayant les Traits Solar Auxilia, Imperialis Militia ou la règle spéciale Inductii. Elle gagne la règle spéciale Feral Warriors (voir Liber Militia p.6).",
     "nature": "",
@@ -61,7 +61,7 @@
     "threshold": 330,
     "label": "Palier 4",
     "title": "Tout est faux",
-    "fluff": "CLASSIFICATION : ÉCARLATE // MÉMORANDUM CONFIDENTIEL — DESTINATAIRE UNIQUE\n\nMes recherches sur les archives de Xian et l'examen neurologique des tribus troglodytes aboutissent à une conclusion aussi terrifiante qu'indiscutable : nous assistons aux suites de l'effondrement brutal d'une civilisation autrefois tournée vers les arts et le meilleur de l'Humanité.\n\nSi de telles décadences ont déjà été rencontrées au cours de la Grande Croisade, aucune ne s'est jamais produite dans un laps de temps aussi fulgurant. Les esprits des autochtones ne se sont pas érodés au fil des siècles : ils ont été tranchés net et réduits à leur plus simple expression, comme si l'on avait voulu cacher quelque chose. Ou, plus exactement, comme si l'on avait souhaité arracher quelque chose à leur mémoire collective.\n\n++ NOTE FINALE DE L'ENQUÊTEUR — CHIFFREMENT PERSONNEL ++\nJe ne connais qu'un seul individu dans toute la galaxie capable d'un tel exploit psychique à l'échelle d'un monde entier, en dehors de l'Empereur lui-même. Je parle bien sûr de son âme damnée, le tristement célèbre Malcador…",
+    "fluff": "PIÈCE JOINTE : mémorandum confidentiel de l'enquêteur principal ; chiffrement personnel.\n\nLa chute de Xian fut trop rapide pour être une décadence ordinaire. Les souvenirs des habitants semblent avoir été arrachés plutôt que lentement effacés. Je ne connais qu'un seul homme, hormis l'Empereur, capable d'un tel acte à cette échelle : Malcador. Je déconseille toute circulation de cette note hors du commandement.",
     "images": [],
     "rules": "",
     "nature": "",
@@ -84,7 +84,7 @@
     "label": "Premier contact",
     "title": "Rapport de reconnaissance — Biosphère de Phoenix",
     "shared": true,
-    "fluff": "CLASSIFICATION : AMBRE // RELEVÉ CARTOGRAPHIQUE — SYSTÈME PHOENIX\nINDICE ATMOSPHÉRIQUE : Pur (0,00 % de pollution industrielle détectée)\nOBSTACLE ORBITAL : Ceinture d'astéroïdes dense ceinturant l'approche extérieure\n\nRapport des équipes d'analyse :\n\nLes relevés cartographiques font état d'une planète à l'écosystème remarquablement préservé. Les paysages sont harmonieux et variés : zones côtières paisibles, vastes forêts tempérées et chaînes de montagnes moyennes baignées de brume.\n\nUne question demeure pourtant sur toutes les lèvres au sein de l'état-major : pourquoi un monde aussi idéal n'a-t-il jamais été colonisé ni exploité ? La seule hypothèse rationnelle avancée jusqu'ici est que la ceinture d'astéroïdes qui l'isole du reste du système aurait découragé les flottes marchandes et contribué à l'abandon d'un monde autrement prometteur.\n\nNote d'auspex secondaire : une anomalie géométrique très faible a été relevée sous le couvert végétal d'une falaise côtière. À vérifier lors des phases d'exploration approfondie.",
+    "fluff": "PIÈCE JOINTE : relevé cartographique et atmosphérique du système Phoenix.\n\nForêts tempérées, plaines côtières, chaînes de montagnes modérées : la biosphère est remarquablement préservée et aucune pollution industrielle n'a été détectée. Une ceinture d'astéroïdes rend l'approche extérieure périlleuse. Aucune installation n'est visible depuis l'orbite ; nous recommandons une reconnaissance au sol.",
     "images": [
      "/img/phoenix-world.jpg"
     ],
@@ -97,7 +97,7 @@
     "threshold": 40,
     "label": "Palier 1",
     "title": "Un slot d'Apothicaire gratuit dans le Détachement Principal",
-    "fluff": "CLASSIFICATION : VERMILLON // REQUÊTE SCIENTIFIQUE — MAÎTRE APOTHICAIRE ASCLÉPIOS\n\nMon seigneur,\n\nNous avons suivi l'hypothèse formulée par le Maître Apothicaire Asclépios, lui-même disciple des théories audacieuses du seigneur Fabius Bile (réf. IIIème Légion). Ce qui nous semblait une anomalie géographique prend soudain tout son sens : un environnement totalement libre de toute pollution constitue la chambre stérile idéale pour conduire des expériences génétiques de grande ampleur.\n\nUn tel laboratoire — et je suis désormais convaincu qu'il existe, dissimulé quelque part sous ces côtes paisibles — abriterait sans nul doute des avancées scientifiques majeures. Toutefois, le champ de recherche est particulièrement vaste. Je vous prie d'appuyer ma requête afin que mes confrères Apothicaires se joignent diligemment à cette quête.",
+    "fluff": "PIÈCE JOINTE : requête du Maître Apothicaire Asclépios au commandement.\n\nJe demande l'autorisation de mobiliser un Apothicaire pour rechercher un laboratoire génétique sur Phoenix. Un environnement aussi peu pollué permettrait d'étudier les implants transhumains sans les variables propres aux mondes industriels. Les coordonnées du site restent à établir ; je requiers l'appui de confrères spécialisés.",
     "images": [
      "/img/phoenix-apothecary.jpg"
     ],
@@ -110,7 +110,7 @@
     "threshold": 95,
     "label": "Palier 2",
     "title": "Une étude sur les organes Primaris",
-    "fluff": "CLASSIFICATION : ÉCARLATE // TRANSMISSION URGENTE — COMPLEXE SOUTERRAIN DE PHOENIX\n\nMon seigneur, pardonnez-moi cette intrusion, mais nous avons trouvé le laboratoire ! Enfoui sous la roche côtière, alimenté, stérile… et étrangement intact. À l'intérieur, nous avons fait une découverte majeure : les cuves étaient encore sous tension et les banques de données étaient là, librement accessibles, comme si elles nous attendaient depuis toutes ces années. (Seul détail troublant : de subtils motifs d'écailles et de serpents enroulés affleurent dans la gravure du sol, sans aucune signature impériale officielle.)\n\nJe vous envoie immédiatement le dossier extrait des cogitateurs, tant mon exaltation est grande :\n\n++ DOSSIER GÉNÉTIQUE — PROJET MAGNIFICAT ++\nMagnificat : le Magnificat, également appelé « l'Amplificateur », est un petit lobe de la taille d'une vignette inséré dans le cortex du cerveau. Il sécrète des hormones qui augmentent les fonctions de croissance de l'organisme tout en intensifiant celles des autres implants transhumains, en particulier le Bioscopea et l'Ossmodula. En conséquence, les Astartes soumis à l'implantation sont encore plus grands d'un pied terrien (environ 0,31 mètre) et physiquement plus forts que leurs homologues.\n\nEn vérité, le Magnificat n'est que la moitié de la véritable Glande Immortis à double valve (la soi-disant « créatrice de Dieu ») que l'Empereur a conçue pour ses primarques. Cependant, nous n'avons pu trouver que les matériaux et les plans génétiques pour construire le « lobe dextrophique » (la moitié droite de la glande Immortis), tandis que les plans du « Sintarius » (la moitié gauche), qui compléteraient le super-organe d'origine, auraient été entièrement éradiqués de l'Imperium. Que cela ait été fait de la propre main de l'Empereur ou par une source infâme, nous ne pouvons le dire.\n++ FIN DE DOSSIER ++",
+    "fluff": "PIÈCE JOINTE : dossier génétique extrait du laboratoire ; plusieurs sections volontairement purgées.\n\nLes notes décrivent le Magnificat, implant destiné à soutenir la croissance et à renforcer d'autres organes Astartes. Le dossier le présente comme la moitié d'une glande Immortis conçue pour les Primarques. Les plans de la seconde moitié, le Sintarius, ont été effacés. L'auteur attribue ces recherches à une lignée de travaux interdits.",
     "images": [
      "/img/phoenix-lab.jpg"
     ],
@@ -123,7 +123,7 @@
     "threshold": 210,
     "label": "Palier 3",
     "title": "Une unité Astartes de votre armée gagne la règle Expendable (1)",
-    "fluff": "CLASSIFICATION : VERMILLON // JOURNAL CLINIQUE — SUITE DES ESSAIS SUR LE LOBE DEXTROPHIQUE\n\n[00:00:03] ++ ENREGISTREMENT DE LABORATOIRE — SALLE DE STASE 04 ++\n[00:00:07] APOTHICAIRE : Sujet 14… rejet osseux massif. Hyper-croissance incontrôlée. Arrêtez la perfusion. [++ ALARME BIOMÉTRIQUE ++] Notez un nouvel échec.\n\nJe dois concéder que nos premières expériences sur le lobe du Magnificat se sont soldées par des échecs cuisants. Sans la moitié manquante de la glande, la mortalité des sujets demeure inacceptable, et je requiers l'assistance de mes pairs généticiens pour sortir de cette impasse.\n\nCependant, nos travaux n'ont pas été vains : les théories de maturation avancée tirées des banques de données sont extrêmement prometteuses. D'ici peu, je serai en mesure de les mettre en pratique pour accélérer drastiquement la création d'implants Space Marine de phase 3 — au prix, certes, d'une espérance de vie réduite pour ces nouvelles recrues d'assaut.",
+    "fluff": "PIÈCE JOINTE : extrait du journal clinique, essais du lobe dextrophique.\n\nLes essais sur le lobe ont échoué. Les sujets n'ont pas supporté la maturation accélérée. Pourtant, les données sur les implants de phase III restent prometteuses. Je demande l'assistance de mes pairs avant de reprendre les expériences. Aucun nouvel essai ne devra être lancé sans autorisation.",
     "images": [],
     "rules": "Une unité Astartes de votre armée gagne la règle spéciale Expendable (1) (Sacrifiable (1)).",
     "nature": "",
@@ -134,7 +134,7 @@
     "threshold": 380,
     "label": "Palier 4",
     "title": "Un Détachement Principal avec tous les choix de Troupes en Prime (comme pour les Primarques)",
-    "fluff": "CLASSIFICATION : ÉCARLATE // PERCÉE GÉNÉTIQUE MAJEURE — LABORATOIRE DE PHOENIX\n\n++ TRANSMISSION PRIORITAIRE — PROTOCOLE APOTHÉOSE ++\n\nLe seigneur Bile avait raison !\n\nAujourd'hui, les secrets les mieux gardés de la science génétique de l'Empereur paraissent enfin à portée de main ! Les protocoles de stabilisation cellulaire ont franchi le seuil critique et chaque nouvelle lignée d'implants répond avec une précision chirurgicale.\n\nTout ce qu'il nous reste à faire, c'est oser transgresser les interdits d'un autre âge — et nous aurons magnifié le travail des Séléniens de Luna eux-mêmes. Nos escouades de ligne ne seront plus de simples troupes : elles porteront le sceau d'une perfection transhumaine digne des Primarques.",
+    "fluff": "PIÈCE JOINTE : transmission prioritaire d'Asclépios, laboratoire de Phoenix.\n\nSeigneur Bile avait raison : les fragments retrouvés permettent enfin d'approcher les secrets génétiques de l'Empereur. Les chercheurs proposent un protocole de maturation qui bouleverserait l'organisation habituelle des forces Astartes. Les dernières lignes sont tachées et la transmission s'interrompt après : « Il ne reste qu'à oser transgresser les interdits. »",
     "images": [],
     "rules": "Tous les Choix de Troupes de votre Détachement Principal sont des Choix Principaux (comme pour les Primarques).",
     "nature": "",
@@ -156,7 +156,7 @@
     "label": "Premier contact",
     "title": "Rapport de reconnaissance — Plaines vitrifiées",
     "shared": true,
-    "fluff": "CLASSIFICATION : AMBRE // RELEVÉ ORBITAL — SCORPIUS IV\nÉTAT DE SURFACE : Plaines cendreuses intégralement cratérisées — Aucune biosphère\nANOMALIE BALISTIQUE : Distribution géométrique régulière des impacts\n\nRapport des équipes de reconnaissance :\n\nAu premier coup d'œil, Scorpius IV présente tous les stigmates d'un monde mort ravagé par un bombardement orbital prolongé. Pourtant, l'analyse balistique soulève une anomalie flagrante : les bombardements ne visaient aucune cible stratégique, aucune cité, aucune fortification de valeur.\n\nLes cratères sont espacés selon un quadrillage méthodique, ponctués de pylônes de calibration fondus et d'abris de télémétrie en béton armé. Cela ressemble bien davantage à un gigantesque pas de tir qu'à une bataille rangée.",
+    "fluff": "PIÈCE JOINTE : relevé orbital et consignes de déploiement.\n\nAucune civilisation n'est visible depuis l'espace. La surface est couverte de cratères et les relevés indiquent des radiations élevées. Nous avons divisé la planète en secteurs ; les équipes devront opérer par rotations courtes et éviter les plaines vitrifiées jusqu'à la fin des analyses.",
     "images": [
      "/img/scorpius-world.jpg"
     ],
@@ -169,7 +169,7 @@
     "threshold": 70,
     "label": "Palier 1",
     "title": "Espionnage",
-    "fluff": "CLASSIFICATION : VERMILLON // POSTE DE TÉLÉMÉTRIE NORD — SCORPIUS IV\n\nEn rétablissant l'alimentation d'un bunker d'observation enseveli sous la cendre, nos spécialistes des transmissions ont découvert que le réseau d'écoute de Scorpius IV ne se contentait pas de mesurer des impacts d'artillerie : ses paraboles longue portée couvrent l'ensemble du système Smaragdus.\n\n[00:00:05] ++ INTERCEPTION RÉUSSIE — BUNKER AUGUR-09 ++\n[00:00:09] OPÉRATEUR : Les relais passifs fonctionnent encore ! On capte les paquets vox rebondissant sur les autres mondes du secteur. [++ DÉCHIFFREMENT PARTIEL ++] Donnez-moi une cible et on aspire leur dernier rapport.",
+    "fluff": "PIÈCE JOINTE : journal récupéré dans un poste de télémétrie enseveli.\n\n« Les impacts ne correspondent à aucune position ennemie. Les corrections de tir suivent un quadrillage régulier. » La comparaison des coordonnées confirme que les bombardements visaient des secteurs d'essai et non des objectifs de valeur. Le poste contient aussi des relevés d'écoute dont la destination reste à identifier.",
     "images": [],
     "rules": "Peut récupérer une info d'une autre planète de rang équivalent.",
     "nature": "",
@@ -180,7 +180,7 @@
     "threshold": 155,
     "label": "Palier 2",
     "title": "Cache d'armes prohibées par décret impérial (Grenade Vortex)",
-    "fluff": "CLASSIFICATION : VERMILLON // RAPPORT D'EXPERTISE BALISTIQUE\n\nL'excavation de plusieurs ogives non explosées fichées dans le basalte vitrifié lève définitivement le voile sur l'histoire de Scorpius IV. Chaque culot d'obus porte le poinçon de l'Ordonnance Impériale de Terra et des numéros de séries expérimentaux datant du début de la Grande Croisade.\n\nScorpius IV n'a jamais connu d'ennemi : la planète entière a été réquisitionnée et sacrifiée comme pas de tir secret de l'artillerie impériale pour calibrer des pièces de siège de classe Titan et des batteries orbitales de rupture.\n\nRecommandation officielle : mettre à jour la désignation cartographique en « Pas de tir d'artillerie impériale ».\n\n++ ANNEXE — SOUTE SCELLÉE 7-C ++\nSous le plus ancien des cratères, une soute blindée portait les scellés d'un décret impérial d'interdiction. Elle renfermait des matrices de stase miniaturisées : des Grenades Vortex, des armes prohibées capables d'arracher un char super-lourd ou un escadron entier à la réalité en ouvrant une micro-brèche vers l'Immaterium. Le décret ordonnait leur destruction. Quelqu'un a préféré les cacher ici.",
+    "fluff": "PIÈCE JOINTE : inventaire d'une cache découverte dans le basalte vitrifié.\n\nLes ogives ont été entreposées avant le dernier bombardement. Une caisse contient une grenade vortex, matériel dont la détention est proscrite par décret impérial. Les scellés ont été rompus de l'intérieur. Le Magos demande que l'arme soit isolée et que l'inventaire reste classifié.",
     "images": [],
     "rules": "Gain : des Grenades Vortex.",
     "nature": "Pas de tir d'artillerie impériale",
@@ -191,7 +191,7 @@
     "threshold": 280,
     "label": "Palier 3",
     "title": "Bunker de Télémétrie Profonde",
-    "fluff": "CLASSIFICATION : ÉCARLATE // ARCHIVE DE COMMANDEMENT — CRATÈRE ZÉRO\n\nSous l'épicentre du plus vaste cratère de Scorpius IV, nos sapeurs ont atteint la salle de contrôle blindée du polygone. Les journaux de tir consignent une ultime série d'essais interrompue en urgence peu avant le déclenchement de l'Hérésie : des tests de focalisation d'une arme à rayon navale capable de fendre la croûte d'un monde-forteresse en une seule salve.\n\n++ NOTE DE RENSEIGNEMENT — PRIORITÉ ABSOLUE ++\nLes tables de tir récupérées comportent une clé de cryptage militaire de haut niveau, conçue pour coordonner les frappes orbitales et les reconnaissances à travers tout le système Smaragdus.",
+    "fluff": "PIÈCE JOINTE : archive de commandement récupérée sous le cratère Zéro ; tables de tir et clé de chiffrement.\n\nLa salle de contrôle consigne une ultime série d'essais d'une arme à rayon navale, capable de percer la croûte d'un monde-forteresse. Les tests furent interrompus en urgence peu avant le début de l'Hérésie.\n\nLes tables de tir comportent aussi une clé de chiffrement militaire conçue pour coordonner frappes orbitales et reconnaissances dans tout le système Smaragdus. Son destinataire n'est pas indiqué.",
     "images": [],
     "rules": "",
     "nature": "",
@@ -213,7 +213,7 @@
     "label": "Premier contact",
     "title": "Rapport de reconnaissance — Chantiers fracturés",
     "shared": true,
-    "fluff": "CLASSIFICATION : VERMILLON // ALERTE DE NAVIGATION — SYSTÈME CANCER\nANOMALIE DÉTECTÉE : Déchirure résiduelle du Warp en haute atmosphère\nCAUSE PROBABLE : Détonation catastrophique d'un moteur Warp en cale sèche\n\nRapport des éclaireurs :\n\nLes anciens chantiers navals de Cancer ne sont plus qu'un charnier d'acier tordu. L'explosion d'un moteur Warp de vaisseau capital a soufflé les cales sèches et laissé derrière elle une anomalie Warp étendue qui zèbre le ciel d'éclairs violets.\n\nLes lois physiques y flanchent par intermittence : des blocs de blindage flottent à quelques mètres du sol, les boussoles auspex s'affolent et plusieurs équipages de reconnaissance ont signalé des distorsions auditives sur les canaux fermés.",
+    "fluff": "PIÈCE JOINTE : alerte de navigation, approche du système Cancer.\n\nDéchirure résiduelle du Warp détectée en haute atmosphère. Les cartes anciennes signalent des chantiers navals, mais aucune infrastructure lourde n'est visible. Des fragments métalliques orbitent autour de la planète. Nous recommandons de suspendre les opérations de récupération jusqu'à identification de l'anomalie.",
     "images": [
      "/img/cancer-shipyards.jpg"
     ],
@@ -226,7 +226,7 @@
     "threshold": 30,
     "label": "Palier 1",
     "title": "Bonus Legions Imperialis",
-    "fluff": "CLASSIFICATION : AMBRE // RAPPORT DE RÉCUPÉRATION — DÉPÔT BLINDÉ K-04\n\nÀ l'abri d'une voûte de blindage naval épargnée par l'onde de choc, nos ingénieurs ont mis la main sur des réserves intactes destinées aux flottes d'expédition : modules de fortifications préfabriquées, bastions de débarquement et parcs de matériel lourd scellés en stase.\n\nL'extraction de ces dépôts offre un avantage logistique décisif pour soutenir nos déploiements massifs et nos opérations à grande échelle sur le théâtre de Smaragdus.",
+    "fluff": "PIÈCE JOINTE : inventaire du dépôt blindé K-04, signé par les ingénieurs de récupération.\n\nLa voûte a résisté à l'onde de choc. À l'intérieur : véhicules légers, pièces détachées et documents de déploiement pour Legions Imperialis. Les étiquettes d'expédition indiquent que le matériel attendait une flotte de renfort qui n'est jamais arrivée.",
     "images": [],
     "rules": "",
     "nature": "",
@@ -237,7 +237,7 @@
     "threshold": 70,
     "label": "Palier 2",
     "title": "Blueprint Land Speeder Tempest (dans un hangar)",
-    "fluff": "CLASSIFICATION : VERMILLON // RAPPORT TECHNIQUE — HANGAR DE MAINTENANCE H-12\n\nUn hangar de maintenance des chantiers navals, miraculeusement épargné par l'onde de choc, abritait une banque de schémas que personne n'avait songé à évacuer. Malgré les défenses automatisées qui ont coûté plusieurs hommes à l'escouade de pointe, les plans ont été récupérés intacts.\n\nIls détaillent la fabrication d'un chasseur-intercepteur antigrav au cockpit entièrement blindé, doté d'une puissance de feu frontale redoutable : le Land Speeder Tempest.",
+    "fluff": "PIÈCE JOINTE : journal du hangar H-12 et schémas extraits de l'atelier.\n\nUn Land Speeder Tempest incomplet a été retrouvé dans les berceaux de maintenance. Les plans précisent l'assemblage et les réparations de campagne. La poussière recouvre les établis, mais les portes du hangar ont été forcées depuis l'intérieur.",
     "images": [
      "/img/unicornis-tempest.webp"
     ],
@@ -250,7 +250,7 @@
     "threshold": 155,
     "label": "Palier 3",
     "title": "L'explosion d'un moteur Warp a agrandi la faille. Les démons sont jouables",
-    "fluff": "CLASSIFICATION : OMEGA // ALERTE MAXIMALE — RUPTURE DE LA RÉALITÉ SUR CANCER\n\nCe que nous redoutions vient de se produire. Les secousses répétées dans les chantiers navals ont provoqué une détonation secondaire du cœur Warp fracturé. Le ciel de Cancer s'est fendu de part en part en un maelström cramoisi et améthyste.\n\n[00:00:03] ++ ALERTE FLOTTE — TOUTES FRÉQUENCES OUVERTES ++\n[00:00:06] VEILLE ORBITALE : La faille vient de tripler de diamètre ! Les balises de détresse sautent les unes après les autres ! [++ HURLEMENT EMPYRÉEN ++]\n[00:00:14] VEILLE ORBITALE : Quelque chose traverse la brèche au-dessus des cales sèches ! Des silhouettes impossibles ! Les démons de la Tempête de la Ruine foulent désormais Smaragdus !",
+    "fluff": "PIÈCE JOINTE : alerte de quarantaine, secteur des cales sèches.\n\nUne nouvelle secousse, attribuée à l'explosion d'un moteur Warp, a élargi la faille. Des démons franchissent désormais son seuil et ont engagé les équipes de sécurité dans les cales. Le commandement reçoit la confirmation que ces entités peuvent être déployées au combat ; les unités de défense réclament des protocoles de confinement et d'engagement.",
     "images": [
      "/img/cancer-rift.jpg"
     ],
@@ -263,7 +263,7 @@
     "threshold": 280,
     "label": "Palier 4",
     "title": "Stormraven",
-    "fluff": "CLASSIFICATION : ÉCARLATE // PRISE DE GUERRE — CALE SÈCHE 9\n\nAu fond de la plus profonde des cales sèches, derrière un sas que la déflagration a soudé sans l'ouvrir, nos équipes ont découvert un Stormraven complet : une canonnière lourde d'assaut, coque intacte, armement scellé sous graisse sacrée.\n\n[00:00:05] ++ RAPPORT TECHMARINE — CALE 9 ++\n[00:00:09] TECHMARINE : Les esprits de la machine dorment, mais ils dorment bien. Un rituel d'éveil et il vole. Reste à savoir pourquoi un tel appareil attendait ici, dans un chantier naval qui ne devait construire que des coques.",
+    "fluff": "PIÈCE JOINTE : rapport de récupération de la cale sèche 9 ; journal de bord fragmentaire.\n\nUn Stormraven est encore suspendu dans ses berceaux. Le sas est soudé et la coque tordue, mais l'appareil paraît récupérable. Son journal s'arrête sur un ordre de décollage qui ne figure pas dans les chronologies de flotte consultées.",
     "images": [],
     "rules": "Gain : un Stormraven.",
     "nature": "",
@@ -286,7 +286,7 @@
     "label": "Premier contact",
     "title": "Rapport de reconnaissance — Steppes du Continent Sud",
     "shared": true,
-    "fluff": "CLASSIFICATION : AMBRE // RAPPORT D'INSERTION — UNICORNIS\nTOPOGRAPHIE : Steppes froides balayées par les vents — 11 complexes industriels identifiés\nALERTE PÉRIMÈTRE : Protocoles de défense automatisés actifs (Pertes estimées : 24 %)\n\nRapport des éclaireurs :\n\nNous avons atterri sur une planète faite de steppes balayées par les vents. La morne toponymie nous a permis de repérer aisément les onze installations industrielles réparties de manière singulièrement homogène sur l'ensemble du continent sud.\n\nATTENTION : les périmètres d'au moins trois de ces complexes sont défendus par des serviteurs en protocole Protector. La plus grande prudence est de mise lors de chaque tentative d'approche (pertes estimées : 24 %).\n\nIndice relevé par nos officiers : une forte présence du Mechanicum, tout à fait inhabituelle pour ce qui semblait être un domaine Astartes.",
+    "fluff": "PIÈCE JOINTE : compte rendu d'insertion et carte des onze complexes industriels.\n\nLes vents dégagent les lignes de vue sur les steppes. Onze installations sont réparties de façon régulière sur le continent sud. Au moins trois sont défendues par des serviteurs en protocole Protector. Pertes estimées à 24 % lors des approches précédentes ; chaque tentative devra être préparée avec soin.",
     "images": [],
     "rules": "",
     "nature": "",
@@ -297,7 +297,7 @@
     "threshold": 35,
     "label": "Palier 1",
     "title": "BluePrint Repulsor",
-    "fluff": "CLASSIFICATION : VERMILLON // RAPPORT D'INFILTRATION — COMPLEXE SUD-03\n\nAprès avoir neutralisé les tourelles de périmètre et contourné les patrouilles de serviteurs Protector, nos équipes ont pénétré dans les chambres d'archives du Complexe Sud-03.\n\nSous les sceaux conjoints d'un Magos-Artisan inconnu et d'un armurier Astartes, nous avons exhumé les plans complets d'un véhicule de transport et d'appui-feu révolutionnaire : un châssis lourdement blindé monté sur plaques répulsives antigrav, baptisé « Repulsor ».",
+    "fluff": "PIÈCE JOINTE : archives extraites de la chambre-forte du complexe sud-03.\n\nLe site servait à la recherche véhiculaire. Les plans d'un prototype lourd sont complets, mais les notes d'atelier signalent des problèmes de rendement et de maintenance. Un annotateur a ajouté : « L'idée est viable ; la machine, pas encore. »",
     "images": [
      "/img/unicornis-repulsor.jpg"
     ],
@@ -310,7 +310,7 @@
     "threshold": 80,
     "label": "Palier 2",
     "title": "Razorback",
-    "fluff": "CLASSIFICATION : VERMILLON // RAPPORT DE RECONNAISSANCE & ARCHIVE — CONTINENT NORD ET COMPLEXE SUD-09\n\nDeux découvertes majeures marquent cette phase d'exploration. D'une part, nos chaînes de reconnaissance au nord ont révélé la véritable nature d'Unicornis : hors des enclaves fortifiées du Mechanicum, la planète est peuplée de clans humains vivant dans un archaïsme féodal strictement maintenu à l'écart des onze forges. Unicornis n'est pas un arsenal impérial classique, mais un monde féodal (type μ) servant de couverture discrète.\n\nD'autre part, le Complexe Sud-09 renfermait une ligne d'assemblage opérationnelle dédiée à une variante lourdement armée du châssis Rhino, équipée d'une tourelle jumelée automatisée : le Razorback (modèle Vortimer).",
+    "fluff": "PIÈCE JOINTE : dossier de conception et relevé des exemplaires saisis, complexe sud-09.\n\nLes archives décrivent une variante du Predator destinée au transport et à l'appui-feu. Les avis des ingénieurs sont partagés : compromis utile pour les uns, véhicule inférieur aux modèles spécialisés pour les autres. Plusieurs exemplaires ont été construits, signe que le projet avait dépassé le stade des plans. Des clans humains féodaux occupent les vallées entre les complexes, vivant d'élevage et de cultures rudimentaires. Leurs anciens racontent que des chars dorment sous les steppes et se réveilleront si l'on ouvre les portes interdites.",
     "images": [
      "/img/unicornis-razorback.webp"
     ],
@@ -324,7 +324,7 @@
     "threshold": 180,
     "label": "Palier 3",
     "title": "Anachronisme du Fabricator-General Kane et de la techno-prêtresse Vethorel",
-    "fluff": "CLASSIFICATION : VERMILLON // NOTE PERSONNELLE DE L'ARCHIVISTE — COMPLEXE SUD-10\n\nUn nouveau site découvert, et toujours le même constat. Nous avons mis la main sur plusieurs SCS et autres trésors du Moyen-Âge Technologique dans un état de dégradation plus ou moins avancé. Ces éléments, ne fussent-ils que des bribes du passé, représentent un pas de plus dans la Quête du Savoir.\n\nToutefois, je dois vous avertir, mon maître : j'ai repéré un certain nombre d'anachronismes dans la chaîne d'événements qui nous a menés à ces reliques. Au moins quatre des dossiers retrouvés portent l'empreinte sécurisée de la techno-prêtresse Vethorel, qui, comme vous le savez, n'est autre que l'ambassadrice du Fabricator-General Kane au Conseil de Terra. Si le site est aussi ancien qu'il semble l'être, il m'est impossible d'établir comment une ordonnance de l'Adeptus Mechanicus, donc postérieure à la Succession Binaire, a pu se retrouver ici.",
+    "fluff": "PIÈCE JOINTE : note de l'archiviste en chef, complexe sud-10 ; sceaux joints pour authentification.\n\nPlusieurs dossiers portent l'empreinte sécurisée de la techno-prêtresse Vethorel, ambassadrice du Fabricator-General Kane au Conseil de Terra. Cette signature est postérieure à la datation supposée du site. Les sceaux semblent authentiques ; nous ne pouvons expliquer leur présence dans ces archives.",
     "images": [],
     "rules": "",
     "nature": "",
@@ -335,7 +335,7 @@
     "threshold": 330,
     "label": "Palier 4",
     "title": "Land Raider Redeemer",
-    "fluff": "CLASSIFICATION : ÉCARLATE // RAPPORT TECHNIQUE — COMPLEXE SUD-11\n\nVoici ce qui me semble être un développement intéressant. Nous sommes en présence d'une variante du Land Raider, conçue pour l'assaut et à destination des Legiones Astartes. Elle a fait l'objet de plusieurs modifications destinées à soutenir les guerriers qui lancent un assaut depuis sa trappe frontale.\n\nElle bénéficie par ailleurs d'une capacité de transport nettement accrue, rendue possible par le retrait d'une grande partie des générateurs d'énergie imposants nécessaires à l'alimentation des canons laser. Elle est en outre dotée de charges à fragmentation spéciales, capables de saturer l'espace devant elle de shrapnels mortels afin de couvrir les Space Marines lors de leur débarquement.",
+    "fluff": "PIÈCE JOINTE : schémas et fiche technique du complexe sud-11.\n\nLe dossier décrit une variante d'assaut du Land Raider. Les concepteurs ont augmenté la capacité de transport en réduisant une partie de l'armement lourd ; des charges à fragmentation couvrent le débarquement par la trappe frontale. La fiche porte un sceau de validation, sans date de mise en service.",
     "images": [],
     "rules": "Mise à disposition : le Land Raider Redeemer devient jouable dans l'Hérésie lors des parties suivantes. Son cahier des charges est remis en main propre au gagnant du lot.",
     "nature": "",
@@ -359,7 +359,7 @@
     "label": "Premier contact",
     "title": "Rapport de reconnaissance — Flèches du Crépuscule",
     "shared": true,
-    "fluff": "CLASSIFICATION : AMBRE // APPROCHE ORBITALE — SYSTÈME DRACO\nATMOSPHÈRE : Crépusculaire — Phénomènes auroraux convergents vers la flèche centrale\nSTATUT : Station de recherche (type ρ) silencieuse, alimentation auxiliaire active\n\nRapport des éclaireurs :\n\nDraco est un monde rocheux baigné d'un crépuscule perpétuel, couronné par une impressionnante station de recherche aux flèches d'obsidienne. Aucune garnison ne répond aux sommations orbitales, mais des lueurs ambrées filtrent encore derrière les hautes lancettes gothiques de l'observatoire central.\n\nFait troublant : les aurores magnétiques de la haute atmosphère ne suivent pas les pôles naturels de la planète ; elles s'incurvent toutes vers la plus haute tour de la station, comme attirées par un phare invisible.",
+    "fluff": "PIÈCE JOINTE : rapport d'approche orbitale du système Draco.\n\nLa station de recherche est silencieuse, mais son alimentation auxiliaire fonctionne. Des lueurs ambrées filtrent par les fenêtres de l'observatoire. Les aurores de la haute atmosphère convergent vers la flèche centrale au lieu de suivre les pôles ; aucun appel n'a reçu de réponse.",
     "images": [],
     "rules": "",
     "nature": "",
@@ -370,7 +370,7 @@
     "threshold": 25,
     "label": "Palier 1",
     "title": "Stations d'écoute",
-    "fluff": "CLASSIFICATION : VERMILLON // RAPPORT D'EXPLORATION — ANNEAUX PÉRIPHÉRIQUES\n\nLes crêtes entourant la flèche principale abritent une série de stations d'écoute astropathiques et vox d'une sensibilité hors norme. Contrairement aux relais impériaux classiques, leurs paraboles ne sont pas orientées vers Terra ni vers les routes Warp majeures.\n\nChaque station est verrouillée avec une précision chirurgicale sur les autres mondes du système Smaragdus : Leo, Grus, Phoenix, Scorpius, Unicornis et Cancer. Draco n'était pas une simple station isolée : c'était l'oreille silencieuse du secteur entier.",
+    "fluff": "PIÈCE JOINTE : relevé des antennes sur les crêtes périphériques.\n\nLes paraboles ne sont orientées ni vers Terra ni vers les routes Warp majeures. Chacune est verrouillée sur une planète du système Smaragdus : Leo, Grus, Phoenix, Scorpius, Unicornis ou Cancer. Les stations formaient un réseau d'écoute couvrant tout le secteur.",
     "images": [],
     "rules": "",
     "nature": "",
@@ -381,7 +381,7 @@
     "threshold": 60,
     "label": "Palier 2",
     "title": "Chœur Astropathique",
-    "fluff": "CLASSIFICATION : VERMILLON // RAPPORT D'ENQUÊTE — NIVEAUX SOUTERRAINS\n\nSous les stations d'écoute s'étendent des galeries circulaires baptisées « Chambres d'Illumination ». Leurs parois sont tapissées de cristaux psy-conducteurs sertis dans une pierre noire qui amortit les échos du Warp.\n\nAu centre de la plus vaste, des dizaines de sièges de transe disposés en cercle : un Chœur Astropathique complet, mort à son poste sans la moindre trace de violence. Les journaux fragmentaires évoquent des expériences menées sur la frontière entre le Materium et l'Empyrean : des psykers sanctionnés y observaient les courants psychiques à la recherche d'une lucidité absolue face aux ténèbres à venir.\n\nLes cristaux vibrent encore, comme s'ils attendaient qu'un chœur reprenne le chant.",
+    "fluff": "PIÈCE JOINTE : transcription partielle des chambres souterraines, déchiffrée par l'astropathe de bord.\n\nLes sièges du chœur sont occupés ; aucun survivant n'a été retrouvé. Les journaux parlent d'expériences à la frontière du Materium et de l'Empyrean, menées pour discerner un événement à venir. Les cristaux vibrent toujours. L'astropathe demande que l'équipe quitte la salle avant la prochaine résonance.",
     "images": [],
     "rules": "",
     "nature": "",
@@ -392,7 +392,7 @@
     "threshold": 135,
     "label": "Palier 3",
     "title": "Archives du Conclave Oublié",
-    "fluff": "CLASSIFICATION : ÉCARLATE // FRAGMENTS D'ARCHIVES — CŒUR DE LA FLÈCHE\n\nLes banques de données centrales de Draco révèlent enfin le fil rouge qui relie tout le système Smaragdus. Des décennies avant notre arrivée, un conclave clandestin d'archivistes, de généticiens et d'agents impériaux a consigné depuis Draco chaque projet mené dans le secteur : les prototypes d'armures de Leo, l'effacement de mémoire sur Grus, le laboratoire scellé de Phoenix, les essais balistiques de Scorpius et les forges secrètes d'Unicornis.\n\nToutes les entrées s'interrompent brutalement à la même date, suivies d'une unique instruction de veille : « Attendre le signal de rappel. Ne répondre qu'au Code Impérial. »",
+    "fluff": "PIÈCE JOINTE : fragments déchiffrés des banques centrales de la flèche.\n\nLes entrées relient les projets découverts sur les autres mondes : armures sur Leo, disparition de Xian, recherche génétique sur Phoenix, essais sur Scorpius et complexes d'Unicornis. Le conclave suivait ces dossiers depuis des décennies. Toutes les archives s'interrompent à la même date, sur une consigne : « Attendre le signal de rappel. »",
     "images": [],
     "rules": "",
     "nature": "",
@@ -403,7 +403,7 @@
     "threshold": 250,
     "label": "Palier 4",
     "title": "Émission d'un signal-code inconnu. Code impérial",
-    "fluff": "CLASSIFICATION : OMEGA // TRANSMISSION INTERCEPTÉE — FLÈCHE CENTRALE DE DRACO\n\nSans aucune intervention de nos équipes, les condensateurs de la flèche principale se sont brusquement chargés à pleine puissance. Un faisceau astropathique et vox d'une intensité colossale vient de percer le vide profond depuis Draco.\n\n[00:00:02] ++ ALERTE ÉMISSION — CANAL IMPÉRIAL DE PRIORITÉ ABSOLUE ++\n[00:00:06] ASTROPATHE : Le phare vient de s'allumer tout seul ! Il diffuse un signal-code inconnu… mais l'en-tête d'authentification est indiscutable : c'est un Code Impérial de la Première Fondation !\n[00:00:15] ASTROPATHE : [++ ÉCHO LONGUE PORTÉE ++] Attendez… quelque chose au-delà de la bordure du système vient d'accuser réception. Nous ne sommes plus seuls dans Smaragdus.",
+    "fluff": "PIÈCE JOINTE : transcription vox-astropathique, émission spontanée de la flèche centrale.\n\nASTROPATHE : Le phare vient de s'allumer. Le code nous est inconnu, mais l'en-tête d'authentification est impérial — Première Fondation.\n\nOPÉRATEUR : Réception confirmée. Écho longue portée détecté au-delà du système.\n\n[Fin de la transmission. Origine de l'écho non identifiée.]",
     "images": [],
     "rules": "",
     "nature": "",
@@ -425,7 +425,7 @@
     "label": "Rapport de la Flotte de Reconnaissance",
     "title": "Dossier de Reconnaissance",
     "shared": true,
-    "fluff": "WARNING\n\nCLASSIFICATION : VERMILLON // PROVENANCE : Sonde d'Avant-Garde Auspex-IX\nDÉSIGNATION PLANÉTAIRE : LEO (Système frontalier - Relevé de Palier 1)\nINDICE THERMIQUE : Critique (+68 °C à l'ombre des crêtes, pics > 140 °C en exposition directe)\nSATURATION ÉLECTROMAGNÉTIQUE : Sévère. Interférences coronales continues (Perte Vox estimée : 64 %)\n\nSynthèse des équipes d'exploration :\n\nLe monde désigné sous l'appellation Leo gravite dangereusement près d'une étoile instable dont les éruptions coronales balaient la surface à intervalles imprévisibles. À basse altitude, l'atmosphère n'est plus qu'un voile de poussière ferreuse surchauffée, parcouru d'arcs statiques bleuâtres qui aveuglent les auspex et grillent les circuits non blindés en quelques minutes.\n\nLes premières équipes déposées sur les crêtes d'obsidienne confirment que toute campagne prolongée sur Leo mettra à rude épreuve les systèmes de refroidissement des armures énergétiques comme des châssis blindés. Les liaisons orbitales sont instables, les balises de téléportation dérivent sous l'orage ionique et chaque déploiement exige de lire le ciel avant de lire le terrain.\n\nPourtant, à travers la brume incandescente des plaines cendreuses, les pict-captures de longue portée ont révélé ce que les vents solaires n'ont pas réussi à effacer : des pylônes d'antennes anciens et des structures à demi ensevelies, orientés vers un point précis de la vallée. Quelque chose (ou quelqu'un) a bâti sur cet enfer bien avant notre arrivée.",
+    "fluff": "PIÈCE JOINTE : relevé auspex de l'Avant-Garde, secteur des crêtes orientales.\n\nLes vents solaires saturent nos instruments et rendent toute progression à découvert dangereuse. Sous la poussière brûlante, nous avons repéré plusieurs pylônes anciens, tous orientés vers la même vallée. Ils semblent hors service, mais un signal régulier pulse sous la roche. Demande autorisation de descendre à la prochaine accalmie coronale.",
     "images": [
      "/img/leo-recon.jpg"
     ],
@@ -439,7 +439,7 @@
     "label": "Premier contact",
     "title": "Fragment Vox Récupéré (Canal 44-Thêta)",
     "shared": true,
-    "fluff": "Enregistrement extrait d'une balise de secours récupérée à l'orée des crêtes noires. Bande fortement dégradée par le rayonnement solaire.\n\n[00:00:04] ++ SIGNAL ACCROCHÉ — ÉQUIPE DE RECO « ÉCLAIREUR-SEPT » ++\n[00:00:07] ÉCLAIREUR-SEPT : ...ici Sept. On a posé le pied sur la crête est. Les thermomètres d'armure clignotent déjà dans l'ambre et la poussière grésille sur les visières.\n[00:00:14] ORBITE : Reçu Sept. Maintenez le relevé [++ PARASITE SOLAIRE ++] ...ne descendez pas dans la cuvette avant la fin de la fenêtre coronale.\n[00:00:21] ÉCLAIREUR-SEPT : Négatif Orbite, vous devez voir ça. Les pylônes au fond du ravin... ce ne sont pas juste des ruines. L'auspex capte un cycle régulier sous la roche. Un vieux transpondeur. Il pulse toutes les dix secondes.\n[00:00:32] ORBITE : Identifiez la signature. Impériale ? Mechanicum ? Pré-Unification ?\n[00:00:37] ÉCLAIREUR-SEPT : Impossible à [++ CRÉPITEMENT ÉLECTROMAGNÉTIQUE ++] ...le ciel vire au blanc. Nouvelle éruption ! Les arcs frappent les antennes et—\n[00:00:43] ++ SURTENSION DÉTECTÉE — COUPLAGE VOX ROMPU ++\n[00:00:46] ++ ...bip... bip... bip... [SIGNAL RÉSIDUEL NON IDENTIFIÉ] ... ++",
+    "fluff": "PIÈCE JOINTE : enregistrement récupéré sur une balise de secours, bande endommagée.\n\nÉCLAIREUR-SEPT : Les pylônes ne sont pas de simples ruines. L'auspex capte un cycle sous la vallée… un transpondeur, peut-être. Il pulse toutes les dix secondes.\n\nORBITE : Identifiez la signature et décrochez avant la prochaine éruption.\n\n[Parasite solaire — liaison rompue]",
     "images": [],
     "rules": "",
     "nature": "",
@@ -450,7 +450,7 @@
     "threshold": 45,
     "label": "Palier 1",
     "title": "Baraquement-Chapelle + Blue print armure Mk6",
-    "fluff": "CLASSIFICATION : VERMILLON // RAPPORT D'EXCAVATION — SECTEUR DES PYLÔNES\n\nEn progressant dans le sillage des antennes à demi ensevelies, nos équipes de reconnaissance ont dégagé les vestiges d'un baraquement-chapelle taillé à même le basalte. Les bannières suspendues aux voûtes sont calcinées et l'héraldique des plaques murales a été soigneusement effacée au sablage — impossible d'identifier la Légion qui y a jadis monté la garde.\n\nEn revanche, le coffre blindé au plomb encastré sous l'autel tactique a résisté aux siècles d'orages solaires. À l'intérieur reposaient des plaques de données intactes contenant les plans complets d'un prototype d'armure énergétique avancée : le modèle Mk VI (« Corvus »), doté d'une suite de capteurs frontaux allongée et d'une signature acoustique remarquablement réduite.",
+    "fluff": "PIÈCE JOINTE : rapport de fouille, secteur des pylônes ; plaques de données mises sous scellés.\n\nLe baraquement-chapelle était taillé dans le basalte. Les bannières ont brûlé et les insignes ont été martelés. Un coffre sous l'autel tactique a résisté aux vents : il contient les plans d'une armure Mk VI, ainsi que des annotations sur la discrétion des capteurs et les tempêtes ioniques.",
     "images": [
      "/img/leo-mk6.webp"
     ],
@@ -463,7 +463,7 @@
     "threshold": 105,
     "label": "Palier 2",
     "title": "Armurerie + Blue print armure Mk7",
-    "fluff": "CLASSIFICATION : VERMILLON // RAPPORT TECHNIQUE — ARMURERIE SOUTERRAINE\n\nProfitant d'une accalmie de quarante minutes entre deux tempêtes coronales, nos sapeurs ont forcé les sas blindés d'une véritable armurerie Astartes enfouie sous les dunes vitrifiées. Les râteliers d'armes ont été vidés de longue date, mais les ateliers de forge ont conservé un trésor autrement plus précieux pour nos Techmarines.\n\nDans les archives de l'armurier, nos équipes ont exhumé les schémas détaillés d'un second prototype d'armure énergétique, encore plus ambitieux que le précédent : le modèle Mk VII, pensé pour encaisser des tirs directs sur le plastron renforcé tout en simplifiant l'entretien sur le terrain. Un tel projet ne figure encore sur aucune chaîne de production de Mars.",
+    "fluff": "PIÈCE JOINTE : extraction des archives de l'armurerie souterraine ; authentification en cours.\n\nLes râteliers sont vides, mais les ateliers n'ont pas été pillés. Les schémas retrouvés décrivent une armure Mk VII, avec plastron renforcé et entretien simplifié en campagne. Aucun ordre de production correspondant n'apparaît dans les registres consultés.",
     "images": [
      "/img/leo-mk7.webp",
      "/img/leo-components.webp"
@@ -477,7 +477,7 @@
     "threshold": 235,
     "label": "Palier 3",
     "title": "Artefact Sacré",
-    "fluff": "CLASSIFICATION : ÉCARLATE // RELEVÉ D'ANOMALIE — CHAMBRE RELIQUAIRE EFFONDRÉE\n\nSous les fondations de l'armurerie, nos équipes ont atteint les décombres d'une chambre blindée d'un alliage noir inconnu, aux parois vitrifiées de l'intérieur. Le socle central est brisé, mais les signatures résiduelles de rayonnement chronologique et gravimétrique ne laissent aucun doute aux savants du Mechanicum : ce site a autrefois abrité une authentique relique du Moyen-Âge Technologique.\n\n[00:00:02] ++ RELEVÉ AUSPEX — ÉQUIPE « CHERCHEUR-DEUX » ++\n[00:00:06] CHERCHEUR-DEUX : Les compteurs Geiger restent muets, mais nos chronomètres viennent de reculer de douze secondes en approchant du piédestal.\n[00:00:13] MAGOS-OBSERVATEUR : Ne touchez plus aux débris. [++ DISTORSION SOLAIRE ++] Quoi qui ait dormi dans ce berceau avant la Grande Croisade, quelqu'un a bâti toute cette base uniquement pour le garder… ou pour l'étudier.",
+    "fluff": "PIÈCE JOINTE : relevé d'anomalie du Magos-Observateur, chambre sous l'armurerie.\n\nLe socle central est brisé et la relique absente. À proximité, nos chronomètres ont reculé de douze secondes ; les parois portent des traces de vitrification depuis l'intérieur. Le Magos conclut que l'objet conservé ici précédait l'Imperium et demande que personne ne touche aux débris.",
     "images": [],
     "rules": "",
     "nature": "",
@@ -488,7 +488,7 @@
     "threshold": 430,
     "label": "Palier 4",
     "title": "Localisation de la Forteresse-Monastère",
-    "fluff": "CLASSIFICATION : ÉCARLATE // ALERTE TACTIQUE — CANYON BASALTIQUE NORD\n\nEn triangulant enfin le signal résiduel qui pulsait depuis notre premier contact, nos sondes orbitales ont percé le voile incandescent du canyon nord… et révélé la véritable nature de Leo I.\n\nTaillée à même la falaise volcanique, cuirassée de céramite grise et de bronze brûlé par les vents solaires, se dresse une colossale Forteresse-Monastère Astartes ! Mais le site n'est pas mort : ses batteries de défense automatisées et ses tourelles antiaériennes restent pleinement opérationnelles. Toutes nos tentatives d'approche ont été brutalement repoussées sous un déluge de tirs de barrage.\n\n[00:00:04] ++ ALERTE VOL — ESCADRILLE DE RECO « RAPACE-TROIS » ++\n[00:00:07] RAPACE-TROIS : Visuel confirmé sur le canyon nord ! Par le Trône, c'est une forteresse entière dans la montagne ! Les bastions s'ouvrent—\n[00:00:13] RAPACE-TROIS : [++ VERROUILLAGE RADAR MULTI-CIBLES ++] Tirs de flak ! On décroche ! Impossible d'approcher à moins de dix kilomètres sans se faire pulvériser !",
+    "fluff": "PIÈCE JOINTE : rapport de l'escadrille de reconnaissance, canyon nord.\n\nVisuel confirmé : forteresse-monastère Astartes taillée dans la falaise. Les batteries automatisées sont actives. Nous avons dû rompre l'approche sous le feu des tourelles ; aucune identification de l'occupant n'a été possible. Coordonnées transmises au commandement.",
     "images": [
      "/img/leo-fortress.jpg"
     ],

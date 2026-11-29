@@ -367,70 +367,242 @@
     "threshold": 1,
     "label": "Premier contact",
     "title": "Rapport de reconnaissance : Chantiers fracturés",
-    "shared": true,
-    "fluff": "À partir du spatioport, il est possible de rayonner autour de la planète pour l’explorer facilement. Plusieurs stations d’observation sont présentes en orbite mais ne sont qu’un maigre réconfort vis-à-vis de l’orbite blafarde de l’anomalie Warp qui balafre le ciel. Ce monde me donne la chair de poule.",
-    "images": [
-     "/img/cancer-shipyards.jpg",
-     "/img/cancer-rift.jpg"
+    "docs": [
+     {
+      "id": "cancer-0-d0",
+      "type": "fluff",
+      "title": "",
+      "text": "À partir du spatioport, il est possible de rayonner autour de la planète pour l’explorer facilement. Plusieurs stations d’observation sont présentes en orbite mais ne sont qu’un maigre réconfort vis-à-vis de l’orbite blafarde de l’anomalie Warp qui balafre le ciel. Ce monde me donne la chair de poule.",
+      "url": "",
+      "caption": "",
+      "template": "survey",
+      "audience": "camp",
+      "cssClass": "",
+      "rule": ""
+     },
+     {
+      "id": "cancer-0-d1",
+      "type": "image",
+      "title": "",
+      "text": "",
+      "url": "/img/cancer-shipyards.jpg",
+      "caption": "",
+      "template": "standard",
+      "audience": "camp",
+      "cssClass": "",
+      "rule": ""
+     },
+     {
+      "id": "cancer-0-d2",
+      "type": "image",
+      "title": "",
+      "text": "",
+      "url": "/img/cancer-rift.jpg",
+      "caption": "",
+      "template": "standard",
+      "audience": "camp",
+      "cssClass": "",
+      "rule": ""
+     },
+     {
+      "id": "cancer-0-d3",
+      "type": "reclass",
+      "title": "",
+      "text": "Monde hostile (type δτ)",
+      "url": "",
+      "caption": "",
+      "template": "standard",
+      "audience": "camp",
+      "cssClass": "",
+      "rule": ""
+     }
     ],
-    "rules": "",
-    "nature": "Monde hostile (type δτ)",
     "teaser": "",
-    "template": "survey"
+    "shared": true
    },
    {
     "id": "cancer-1",
     "threshold": 30,
     "label": "Palier 1",
     "title": "Un chantier naval",
-    "fluff": "Mes hommes ont découvert un chantier naval. Sa situation géographique paraît idéale pour accueillir les transports et le matériel lourd dont nous aurons besoin pour conquérir ce système.",
-    "images": [],
-    "rules": "Bonus Legions Imperialis (Baie de Chargement de véhicules super-lourds). Bonus aéronefs (pas de malus au jet de Réserves dus aux Affectations de Combat successives)",
-    "nature": "Monde hostile (type δτ) – (chantiers navals)",
+    "docs": [
+     {
+      "id": "cancer-1-d0",
+      "type": "fluff",
+      "title": "",
+      "text": "Mes hommes ont découvert un chantier naval. Sa situation géographique paraît idéale pour accueillir les transports et le matériel lourd dont nous aurons besoin pour conquérir ce système.",
+      "url": "",
+      "caption": "",
+      "template": "survey",
+      "audience": "camp",
+      "cssClass": "",
+      "rule": ""
+     },
+     {
+      "id": "cancer-1-d1",
+      "type": "rule",
+      "title": "Doctrine acquise",
+      "text": "Bonus Legions Imperialis (Baie de Chargement de véhicules super-lourds). Bonus aéronefs (pas de malus au jet de Réserves dus aux Affectations de Combat successives)",
+      "url": "",
+      "caption": "",
+      "template": "standard",
+      "audience": "camp",
+      "cssClass": "",
+      "rule": ""
+     },
+     {
+      "id": "cancer-1-d2",
+      "type": "reclass",
+      "title": "",
+      "text": "Monde hostile (type δτ) – (chantiers navals)",
+      "url": "",
+      "caption": "",
+      "template": "standard",
+      "audience": "camp",
+      "cssClass": "",
+      "rule": ""
+     }
+    ],
     "teaser": "",
-    "template": "survey"
+    "shared": false
    },
    {
     "id": "cancer-2",
     "threshold": 70,
     "label": "Palier 2",
     "title": "Blueprint Land Speeder Tempest (dans un hangar)",
-    "fluff": "En explorant un des hangars du chantier, mon techno-prêtre est tombé presque par hasard sur les plans d’un aéronef Astartes léger. Un nouveau SCS serait à portée de main !",
-    "images": [
-     "/img/unicornis-tempest.webp"
+    "docs": [
+     {
+      "id": "cancer-2-d0",
+      "type": "fluff",
+      "title": "",
+      "text": "En explorant un des hangars du chantier, mon techno-prêtre est tombé presque par hasard sur les plans d’un aéronef Astartes léger. Un nouveau SCS serait à portée de main !",
+      "url": "",
+      "caption": "",
+      "template": "survey",
+      "audience": "camp",
+      "cssClass": "",
+      "rule": ""
+     },
+     {
+      "id": "cancer-2-d1",
+      "type": "image",
+      "title": "",
+      "text": "",
+      "url": "/img/unicornis-tempest.webp",
+      "caption": "",
+      "template": "standard",
+      "audience": "camp",
+      "cssClass": "",
+      "rule": ""
+     },
+     {
+      "id": "cancer-2-d2",
+      "type": "rule",
+      "title": "Doctrine acquise",
+      "text": "Le Land Speeder Tempest est jouable (dans un hangar).",
+      "url": "",
+      "caption": "",
+      "template": "standard",
+      "audience": "contrib",
+      "cssClass": "",
+      "rule": "Dotation : le gagnant du lot pourra jouer le Land Speeder Tempest dans la suite de la campagne. Les plans et détails lui sont remis en main propre par les organisateurs."
+     },
+     {
+      "id": "cancer-2-d3",
+      "type": "prize",
+      "title": "",
+      "text": "Blueprint du Land Speeder Tempest, puis Land Speeder Tempest (lot pour un seul joueur, tiré au sort)",
+      "url": "",
+      "caption": "",
+      "template": "standard",
+      "audience": "contrib",
+      "cssClass": "",
+      "rule": ""
+     }
     ],
-    "rules": "Le Land Speeder Tempest est jouable (dans un hangar).\n\nDotation : le gagnant du lot pourra jouer le Land Speeder Tempest dans la suite de la campagne. Les plans et détails lui sont remis en main propre par les organisateurs.",
-    "nature": "",
     "teaser": "",
-    "prize": "Blueprint du Land Speeder Tempest, puis Land Speeder Tempest (lot pour un seul joueur, tiré au sort)",
-    "template": "tech"
+    "shared": false
    },
    {
     "id": "cancer-3",
     "threshold": 155,
     "label": "Palier 3",
     "title": "L'inventaire des absences",
-    "fluff": "Après mûre réflexion, l’hypothèse d’un chantier naval ne tient pas. Aucune infrastructure lourde n’a été découverte. Aucun atelier d’entretien n’est présent, et les dépôts de prométhéum n’ont jamais été utilisés (ils sont vides). Est-ce que tout cela a été retiré du service ? Et par qui ?",
-    "images": [],
-    "rules": "",
-    "nature": "",
+    "docs": [
+     {
+      "id": "cancer-3-d0",
+      "type": "fluff",
+      "title": "",
+      "text": "Après mûre réflexion, l’hypothèse d’un chantier naval ne tient pas. Aucune infrastructure lourde n’a été découverte. Aucun atelier d’entretien n’est présent, et les dépôts de prométhéum n’ont jamais été utilisés (ils sont vides). Est-ce que tout cela a été retiré du service ? Et par qui ???",
+      "url": "",
+      "caption": "",
+      "template": "survey",
+      "audience": "camp",
+      "cssClass": "",
+      "rule": ""
+     }
+    ],
     "teaser": "",
-    "template": "memo"
+    "shared": false
    },
    {
     "id": "cancer-4",
     "threshold": 280,
     "label": "Palier 4",
     "title": "Stormraven",
-    "fluff": "Toujours à la recherche de flexibilité, les Techmarines de Légion ne rechigneraient pas devant le prototype que nous avons découvert ici. Il s’agit d’une version compacte du transporteur Thunderhawk, tout aussi capable de trajets espace-sol et pouvant être déployé autant dans le vide spatial qu’en atmosphère terrestre. Plus agile et maniable que son prédécesseur, ses réacteurs (à poussée vectorielle) lui permettent de déployer des troupes sur tous types de terrains. Les notes techniques sont très détaillées et je pense pouvoir répliquer ce SCS.",
-    "images": [
-     "/img/evidence/cancer-stormraven-report-01.jpg"
+    "docs": [
+     {
+      "id": "cancer-4-d0",
+      "type": "fluff",
+      "title": "",
+      "text": "Toujours à la recherche de flexibilité, les Techmarines de Légion ne rechignerait pas sur le prototype que nous avons découvert ici. Il s’agit d’une version compacte du transporteur Thunderhawk, tout aussi  capable de trajets espace-sol et pouvant être déployé autant dans le vide spatial qu'en atmosphère terrestre. Plus agile et maniable que son prédecesseur, ses réacteurs (à poussée vectorielle) lui permettent de pouvoir déployer des troupes sur tous types de terrains. Les notes techniques sont très détaillées et je pense pouvoir être capable de répliquer ce SCS.",
+      "url": "",
+      "caption": "",
+      "template": "survey",
+      "audience": "camp",
+      "cssClass": "",
+      "rule": ""
+     },
+     {
+      "id": "cancer-4-d1",
+      "type": "image",
+      "title": "",
+      "text": "",
+      "url": "/img/evidence/cancer-stormraven-report-01.jpg",
+      "caption": "",
+      "template": "standard",
+      "audience": "camp",
+      "cssClass": "",
+      "rule": ""
+     },
+     {
+      "id": "cancer-4-d2",
+      "type": "rule",
+      "title": "Doctrine acquise",
+      "text": "Un Stormraven est encore suspendu dans ses berceaux. Le sas est soudé et la coque tordue, mais l'appareil paraît récupérable. Son journal s'arrête sur un ordre de décollage qui ne figure pas dans les chronologies de flotte consultées.",
+      "url": "",
+      "caption": "",
+      "template": "standard",
+      "audience": "contrib",
+      "cssClass": "",
+      "rule": "Dotation : le gagnant du lot pourra jouer le Stormraven dans la suite de la campagne. Les plans et détails lui sont remis en main propre par les organisateurs."
+     },
+     {
+      "id": "cancer-4-d3",
+      "type": "prize",
+      "title": "",
+      "text": "Un Stormraven (lot pour un seul joueur, tiré au sort)",
+      "url": "",
+      "caption": "",
+      "template": "standard",
+      "audience": "contrib",
+      "cssClass": "",
+      "rule": ""
+     }
     ],
-    "rules": "Plans du Stormraven. Le Stormraven est jouable pendant les Chroniques de l’Hérésie.\n\nDotation : le gagnant du lot pourra jouer le Stormraven dans la suite de la campagne. Les plans et détails lui sont remis en main propre par les organisateurs.",
-    "nature": "",
     "teaser": "",
-    "prize": "Un Stormraven (lot pour un seul joueur, tiré au sort)",
-    "template": "tech"
+    "shared": false
    }
   ],
   "lbl": "up"

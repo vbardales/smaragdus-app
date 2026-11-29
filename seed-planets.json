@@ -13,7 +13,7 @@
     "label": "Premier contact",
     "title": "Rapport de reconnaissance : Cité de Xian",
     "shared": true,
-    "fluff": "PIÈCE JOINTE : rapport de reconnaissance de Grus-Alpha, relevé urbain de Xian.\n\nLa cité est intacte et ses réseaux d'énergie fonctionnent encore. Nous n'avons détecté aucun signe vital humain, aucun corps et aucune trace de siège. Les habitants semblent avoir quitté les lieux sans emporter leurs effets personnels. Demande l'autorisation d'enquêter sur cette disparition.",
+    "fluff": "Rapport des éclaireurs : découverte d’une planète civilisée, dotée d’un centre urbain (« Xian ») et de plusieurs autres installations disséminées sur le continent. Niveau d’autosuffisance atteint. Aucune trace d’une population humaine. Demande l’autorisation d’enquêter sur cette disparition.",
     "images": [
      "/img/grus-xian.jpg"
     ],
@@ -26,7 +26,7 @@
     "threshold": 35,
     "label": "Palier 1",
     "title": "Un poème",
-    "fluff": "PIÈCE JOINTE : transcription d'un feuillet retrouvé dans la bibliothèque centrale ; origine inconnue.\n\nNe demande pas quelle créature hurle dans la nuit,\nNe questionne pas ce qui t'attend dans l'ombre.\nCe sont mes hurlements qui te réveillent la nuit,\nEt mon corps qui est tapi dans l'ombre.\nJe suis Tzeentch et tu es le pantin\nQui danse sur ma musique.\n\nKarazantor le Vil, le Traître de Xian\n\nPlusieurs membres de l'équipe disent avoir entendu un murmure dans les galeries après la lecture. Le nom n'apparaît dans aucun registre impérial consulté.",
+    "fluff": "Une bibliothèque. Trouvé un poème : Ne demande pas quelle créature hurle dans la nuit\n\nNe demande pas quelle créature hurle dans la nuit,\nNe questionne pas sur ce qui t’attend dans l’ombre.\nCe sont mes hurlements qui te réveillent la nuit,\nEt mon corps qui est tapi dans l’ombre.\nJe suis Tzeentch et tu es le pantin\nQui danse sur ma musique.\n\nKarazantor le Vil, le Traître de Xian",
     "images": [
      "/img/grus-library.jpg",
      "/img/evidence/grus-poem-report-01.jpg"
@@ -40,7 +40,7 @@
     "threshold": 80,
     "label": "Palier 2",
     "title": "Population indigène",
-    "fluff": "PIÈCE JOINTE : compte rendu de la patrouille Est-04, contreforts à 150 kilomètres de Xian.\n\nNous avons retrouvé les habitants dans des cavernes. Ils portent des vêtements faits de soieries anciennes, parlent une langue inconnue et ont attaqué dès notre approche. Leur équipement est rudimentaire, mais ils connaissent parfaitement le terrain. Recommandation jointe : reclasser Grus en monde sauvage, type ɸλ.",
+    "fluff": "En explorant les formations rocheuses à 150 km à l’est de Xian, nous avons retrouvé trace de la population de la cité ! Cependant, les habitants semblent avoir régressé à un niveau pré-féodal et ont adopté un mode de vie troglodyte. Ils se sont montrés extrêmement agressifs. Recommandation : reclasser ce monde en type ɸλ (monde sauvage).",
     "images": [],
     "rules": "",
     "nature": "Monde sauvage (type ɸλ)",
@@ -51,7 +51,7 @@
     "threshold": 180,
     "label": "Palier 3",
     "title": "Recrues Astartes",
-    "fluff": "PIÈCE JOINTE : évaluation martiale du camp avancé ; sujets issus des tribus orientales.\n\nLes tests révèlent une endurance et une agressivité très supérieures aux standards humains. Leur comportement reste difficile à contrôler, mais nos instructeurs estiment qu'un encadrement strict pourrait transformer cette férocité en avantage tactique. Recommandations de recrutement transmises au commandement.",
+    "fluff": "Les tests d’aptitude effectués sur les indigènes se sont révélés très prometteurs. Une fois correctement canalisée, leur agressivité est un atout en combat.",
     "images": [],
     "rules": "Choisissez une unité ayant les Traits Solar Auxilia, Imperialis Militia ou la règle spéciale Inductii. Elle gagne la règle spéciale Feral Warriors (voir Liber Militia p.6).",
     "nature": "",
@@ -62,7 +62,7 @@
     "threshold": 330,
     "label": "Palier 4",
     "title": "Tout est faux",
-    "fluff": "PIÈCE JOINTE : mémorandum confidentiel de l'enquêteur principal ; chiffrement personnel.\n\nLa chute de Xian fut trop rapide pour être une décadence ordinaire. Les souvenirs des habitants semblent avoir été arrachés plutôt que lentement effacés. Je ne connais qu'un seul homme, hormis l'Empereur, capable d'un tel acte à cette échelle : Malcador. Je déconseille toute circulation de cette note hors du commandement.",
+    "fluff": "Mes recherches ont démontré un effondrement brutal d’une civilisation autrefois tournée vers les arts et le meilleur de l’Humanité. Si de telles décadences ont déjà été rencontrées par le passé, aucune ne s’est faite dans un laps de temps aussi fulgurant. Les esprits des autochtones semblent avoir été réduits à leur plus simple expression, comme si on avait voulu cacher quelque chose. Ou, plus exactement, comme si on avait souhaité ôter quelque chose de leur mémoire. Je ne connais qu’un seul individu capable d’un tel exploit psychique, en dehors de l’Empereur. Je parle bien sûr de son âme damnée, le tristement célèbre Malcador…",
     "images": [],
     "rules": "",
     "nature": "",

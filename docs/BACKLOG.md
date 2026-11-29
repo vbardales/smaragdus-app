@@ -90,9 +90,9 @@ Last update: 2026-11-29.
 
 ## Special zones on the map
 
-- [ ] Asteroid belt and minefields: each ship has a 5% chance of exploding once per crossing; after an explosion, a new ship appears beside Cancer's Warp anomaly.
-- [ ] Give the gravitational anomaly its own visible influence on passing trajectories. Keep it distinct from the Warp arrival, sun exclusion, asteroid belt, minefields and planet occlusion.
-- [ ] Define distinct visual cues for the Warp anomaly, gravity anomaly, sun, asteroid belt, minefields and planets; preserve readable planet labels above the fleet.
+- [x] Asteroid belt and minefields: each ship has a 5% visual chance of exploding once per crossing; after an explosion, a new ship appears beside Cancer's Warp anomaly. Campaign scores are untouched.
+- [x] The gravitational anomaly gently bends passing trajectories and adds a muted glow. The sun has an inner clearance, the Warp anomaly is the arrival point, and planet discs handle front/back occlusion.
+- [x] Special-zone events follow the map-effects toggle and reduced-motion preference; planet labels remain above the fleet.
 
 ## Lots (prize draws, one winner each; a wheel page is planned)
 

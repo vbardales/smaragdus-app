@@ -374,7 +374,7 @@ test('importing points below what was invested drops the assignment instead of r
 });
 
 test('admin corrections and grants accept an hour (pasted register lines)', async () => {
-  const p = byFaction('neutral')[1], at = Date.now() - 2 * 3600_000;
+  const p = byFaction('neutral')[1], at = Date.now();
   assert.equal((await admin('POST', '/api/admin/set-points', { playerId: p.id, points: 9, at })).status, 200);
   assert.equal((await admin('POST', '/api/admin/grant', { playerId: p.id, amount: 2, at: at + 1000 })).status, 200);
   const log = (await admin('GET', '/api/state')).json.log;

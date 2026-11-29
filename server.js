@@ -113,7 +113,7 @@ const LOCK_NOTICE = 'Erreur : signal perdu. Pas de retour des équipes d’explo
 let logClock = null; // set while the admin injects a line: the register then shows the hour he gave, as if it had passed
 // an admin line may carry the hour it is injected at (7 days back at most, never in the future)
 const atOf = (b) => (Number.isInteger(b?.at) && b.at <= Date.now() + 60_000 && b.at >= Date.now() - 7 * 864e5 ? b.at : null);
-const logEvt = (text, scope, at) => { S.log.unshift({ n: S.logSeq = (S.logSeq || 0) + 1, t: at ?? logClock ?? Date.now(), text, scope }); if (at) S.log.sort((x, y) => y.t - x.t); S.log.length = Math.min(S.log.length, 200); };
+const logEvt = (text, scope, at) => { S.log.unshift({ n: S.logSeq = (S.logSeq || 0) + 1, t: at ?? logClock ?? Date.now(), text, scope }); if (at) S.log.sort((x, y) => y.t - x.t); S.log.length = Math.min(S.log.length, 1000); };
 
 // ---------- logic ----------
 // Players invest on a planet's loyalist or renegade gauge (their camp). Neutral players and the Alpha Legion pick the camp
@@ -284,7 +284,7 @@ function view(role, me) {
       : null)),
   }));
   const campLog = (l) => me && l.scope?.startsWith('camp:') && (!fixedSide(me) || fixedSide(me) === l.scope.slice(5)); // a camp's own news
-  const log = S.log.filter((l) => isAdmin || l.scope === 'public' || (me && l.scope === me.id) || campLog(l)).slice(0, isAdmin ? 200 : 40).map(({ n, t, text, scope }) => (isAdmin ? { n, t, text, scope } : { n, t, text })); // the admin also gets the kind of each line, to filter the log
+  const log = S.log.filter((l) => isAdmin || l.scope === 'public' || (me && l.scope === me.id) || campLog(l)).slice(0, isAdmin ? 500 : 40).map(({ n, t, text, scope }) => (isAdmin ? { n, t, text, scope } : { n, t, text })); // the admin also gets the kind of each line, to filter the log
   const out = { role, targets, log, factions: S.factions.map(({ id, name, gauge }) => ({ id, name, gauge })) };
   if (me) {
     out.me = { id: me.id, name: me.name, fluffName: me.fluffName || null, factionId: me.factionId, points: me.points - spent(me), gauges: allowedGauges(me), army: me.army || null, wipe: wipeSide(me) };
@@ -765,7 +765,7 @@ function importGame(g) {
     if (st.winnerId != null && !S.players[st.winnerId]) throw new Error(`game.tiers.${id} : gagnant inconnu (${st.winnerId})`);
     if (st.drawn != null && !(Array.isArray(st.drawn.entries) && Number.isInteger(st.drawn.winner) && st.drawn.entries[st.drawn.winner])) throw new Error(`game.tiers.${id} : tirage invalide`);
   }
-  const log = g.log === undefined ? null : plainList(g.log, 200, 'log').map((l) => ({ n: int(l.n), t: int(l.t), text: String(l.text), scope: String(l.scope || 'public') }));
+  const log = g.log === undefined ? null : plainList(g.log, 1000, 'log').map((l) => ({ n: int(l.n), t: int(l.t), text: String(l.text), scope: String(l.scope || 'public') }));
   const comments = g.comments === undefined ? null : plainList(g.comments, 200, 'comments'), notes = g.notes === undefined ? null : plainList(g.notes, 30, 'notes');
   if (g.wheel != null && !(Array.isArray(g.wheel.entries) && Number.isInteger(g.wheel.winner) && g.wheel.entries[g.wheel.winner] && tiers.has(g.wheel.tierId))) throw new Error('game.wheel : roue invalide');
   // ---- checked: apply

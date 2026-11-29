@@ -253,6 +253,22 @@ test('importing players sets their points (new and existing), refuses negatives'
   assert.equal((await admin('POST', '/api/admin/import-players', { players: [{ name: 'Pointeur Test', code: 'ptstest1', points: -1 }] })).status, 400);
 });
 
+test('importing players restores their assignment on the planets (alloc), checked as a whole', async () => {
+  const st = (await admin('GET', '/api/state')).json;
+  const g = st.targets.find((t) => t.kind === 'gauge' && t.side === 'renegade');
+  const send = (alloc, points = 30) => admin('POST', '/api/admin/import-players', { players: [{ name: 'Alloc Test', code: 'alloctst1', factionId: 'renegade', points, alloc }] });
+  assert.equal((await send({ [g.id]: 20 })).status, 200);
+  const me = () => Object.values(admin_state.players).find((p) => p.code === 'alloctst1');
+  let admin_state = (await admin('GET', '/api/state')).json;
+  assert.equal(me().left, 10);
+  assert.equal((await send({ [g.id]: 31 })).status, 400); // more than the points
+  assert.equal((await send({ nope: 1 })).status, 400); // unknown target
+  const loy = st.targets.find((t) => t.kind === 'gauge' && t.side === 'loyalist');
+  assert.equal((await send({ [loy.id]: 1 })).status, 400); // camp closed to a renegade
+  admin_state = (await admin('GET', '/api/state')).json;
+  assert.equal(me().left, 10); // refused imports changed nothing
+});
+
 // ---------- unknown errors ----------
 test('a malformed request answers 400 in French, a server bug answers 500 without internals', async () => {
   const bad = await fetch(base + '/api/admin/config', { method: 'PUT', headers: { 'x-token': ADMIN, 'Content-Type': 'application/json' }, body: '{pas du json' });

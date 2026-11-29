@@ -709,19 +709,46 @@ function importPlayers(list) {
       if (existing && n < spent(existing)) throw new Error(`${name} : ${spent(existing)} points déjà investis, impossible de descendre à ${n}`);
       fields.points = n;
     }
-    return { x, code, existing, fields };
+    // "alloc": { "<gauge id>": points } replaces the player's whole assignment on the planets (checked against the camp and the points)
+    let alloc;
+    if (x.alloc !== undefined) {
+      if (!x.alloc || typeof x.alloc !== 'object' || Array.isArray(x.alloc)) throw new Error(`${name} : alloc doit être un objet { cible: points }`);
+      const who = { ...(existing || { factionId: 'neutral', army: '' }), ...fields };
+      alloc = {};
+      for (const [tid, v] of Object.entries(x.alloc)) {
+        const t = S.targets.find((g) => g.id === tid);
+        if (!t || t.kind !== 'gauge') throw new Error(`${name} : cible inconnue (${tid})`);
+        if (!allowedGauges(who).includes(t.side)) throw new Error(`${name} : allégeance incompatible avec ${tid}`);
+        const n = int(v);
+        if (n < 0) throw new Error(`${name} : montant négatif sur ${tid}`);
+        if (n) alloc[tid] = n;
+      }
+      const total = Object.values(alloc).reduce((a, n) => a + n, 0), pts = fields.points ?? existing?.points ?? 0;
+      if (total > pts) throw new Error(`${name} : ${total} points assignés pour ${pts} disponibles`);
+    }
+    return { x, code, existing, fields, alloc };
   });
   const finalCodes = new Map(Object.values(S.players).map((p) => [p.id, p.code.toLowerCase()])); // every code must stay unique once the import is applied
   prepared.forEach((p, i) => finalCodes.set(p.existing?.id ?? `new-${i}`, p.code));
   const seen = new Set();
   for (const code of finalCodes.values()) { if (seen.has(code)) throw new Error(`Le code « ${code} » serait utilisé par deux joueurs`); seen.add(code); }
   let added = 0, updated = 0;
-  for (const { x, existing, fields } of prepared) {
-    if (existing) { Object.assign(existing, fields); updated++; continue; }
-    const id = x.id && !S.players[x.id] ? String(x.id) : crypto.randomUUID();
-    S.players[id] = { id, factionId: 'neutral', fluffName: '', email: '', army: '', points: 0, ...fields, alloc: {}, abilityUsed: false, inbox: [] };
-    added++;
+  const planets = new Set();
+  for (const { x, existing, fields, alloc } of prepared) {
+    let p = existing;
+    if (p) { Object.assign(p, fields); updated++; }
+    else {
+      const id = x.id && !S.players[x.id] ? String(x.id) : crypto.randomUUID();
+      p = S.players[id] = { id, factionId: 'neutral', fluffName: '', email: '', army: '', points: 0, ...fields, alloc: {}, abilityUsed: false, inbox: [] };
+      added++;
+    }
+    if (alloc) { // restored as such: no passive strike, no log line per investment; the tiers are settled once at the end
+      for (const t of S.targets) if (p.alloc[t.id]) planets.add(t.planetId);
+      p.alloc = alloc;
+      for (const tid of Object.keys(alloc)) planets.add(S.targets.find((g) => g.id === tid).planetId);
+    }
   }
+  for (const pid of planets) { const pl = S.targets.find((t) => t.id === pid); if (pl) settle(pl); }
   logEvt(`Import de joueurs : ${added} ajouté${added > 1 ? 's' : ''}, ${updated} mis à jour`);
   return { added, updated };
 }

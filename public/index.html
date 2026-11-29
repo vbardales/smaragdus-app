@@ -795,8 +795,9 @@ const fitFleet = () => {
   fleetEl.style.setProperty('--u', Math.max(1, wrap.clientWidth / 900).toFixed(2));
   mapEl.style.setProperty('--k', Math.min(1, Math.max(0.6, wrap.clientWidth / 760)).toFixed(2)); // labels shrink on a small screen, down to 60 %
 };
-fitFleet(); window.addEventListener('resize', fitFleet);
+fitFleet();
 let fleetSig = '', lastFleet = null;
+window.addEventListener('resize', () => { fitFleet(); if (lastFleet) { fleetSig = ''; drawFleet(lastFleet); } });
 // 30K sprites: /img/units/<kind>-<ly|rn>[-n].webp, probed once; a kind without a file keeps the plain shape
 const UNITS = new Set();
 // with a colour (a legion's livery) the sprite is recoloured: a veil of that colour, blended by "color" inside the sprite's own outline
@@ -812,6 +813,37 @@ Promise.all(['ship-1', 'ship-2', 'ship-3', 'pod', ...new Set(TIER_UNITS)].flatMa
 // stable pseudo-random numbers: a ship keeps its orbit between two redraws
 const hashStr = (s) => { let x = 2166136261; for (const c of s) x = Math.imul(x ^ c.charCodeAt(0), 16777619); return x >>> 0; };
 const rng = (seed) => () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+// Ships follow the planet's full projected orbit around Smaragdus, with the star kept inside the innermost lane.
+const SUN_X = 38.4, SUN_Y = 48.5, ORBIT_FLATTENING = 0.68;
+const PLANET_DIAMETER = { leo: 32, grus: 34, phoenix: 43, scorpius: 58, unicornis: 52, cancer: 54, draco: 72 };
+function solarOrbitNode(p, seed, side, colour, ship = null) {
+  const R = rng(hashStr(seed)), period = 210 + R() * 300;
+  return h('div', { class: 'orbit-w', 'data-orbit': 'solar', 'data-x': p.x, 'data-y': p.y,
+    'data-phase': (R() * Math.PI * 2).toFixed(4), 'data-dir': R() < 0.5 ? '-1' : '1',
+    'data-period': period.toFixed(1), 'data-start': performance.now().toFixed(1),
+    style: 'left:0;top:0' }, h('div', { class: 'orbit ' + side, style: `color:${colour}` }, h('i', { class: ship ? 'sp' : '' }, ship || '')));
+}
+function positionOrbiters(now) {
+  const width = fleetEl.clientWidth, height = fleetEl.clientHeight;
+  if (!width || !height) return;
+  const cx = width * SUN_X / 100, cy = height * SUN_Y / 100;
+  for (const w of fleetEl.querySelectorAll('.orbit-w[data-orbit="solar"]')) {
+    const dx = Number(w.dataset.x) * width / 100 - cx, dy = Number(w.dataset.y) * height / 100 - cy;
+    const rx = Math.hypot(dx, dy / ORBIT_FLATTENING), ry = rx * ORBIT_FLATTENING;
+    const dir = Number(w.dataset.dir), phase = Number(w.dataset.phase) + dir * ((now - Number(w.dataset.start)) / (Number(w.dataset.period) * 1000)) * Math.PI * 2;
+    const x = cx + rx * Math.cos(phase), y = cy + ry * Math.sin(phase);
+    const vx = -rx * Math.sin(phase) * dir, vy = ry * Math.cos(phase) * dir;
+    const heading = Math.atan2(vy, vx) * 180 / Math.PI;
+    w.style.left = `${x}px`; w.style.top = `${y}px`;
+    w.classList.toggle('in-front', Math.sin(phase) >= 0);
+    w.querySelector('.orbit i')?.style.setProperty('--heading', `${heading}deg`);
+  }
+}
+function orbitLoop(now) {
+  if (!document.hidden && !document.body.classList.contains('ended') && !matchMedia('(prefers-reduced-motion: reduce)').matches) positionOrbiters(now);
+  requestAnimationFrame(orbitLoop);
+}
+requestAnimationFrame(orbitLoop);
 // livery colours of the legions, readable on the dark map
 const ARMY_COLORS = { 'Dark Angels': '#2f9e5a', 'Imperial Fists': '#f0c91c', 'Blood Angels': '#d4202c', Ultramarines: '#3a6fe0', 'White Scars': '#f2f2f2', 'Death Guard': '#9fb35a', 'Thousand Sons': '#34b8dc', 'Sons of Horus': '#3fb59c', 'World Eaters': '#c4301f', 'Word Bearers': '#8e2a3a', 'Night Lords': '#6f86c4', 'Iron Warriors': '#a0a4a8', 'Alpha Legion': '#3da8a0', 'Taghmata Omnissiah': '#e0442e', 'Chevaliers Questoris': '#d8a62a', 'Collegia Titanica': '#c9803a', 'Solar Auxilia': '#d8b858', 'Militia Imperialis': '#9a8a56', "Emperor's Children": '#b455d0', 'Space Wolves': '#8db3d8', 'Raven Guard': '#7b8da0' };
 function drawFleet(f) {
@@ -819,7 +851,7 @@ function drawFleet(f) {
   const sig = JSON.stringify([f.planets.map((p) => [p.id, p.x, p.y, p.ships, p.flags, p.fleets]), Math.min(f.idle, 10), (f.fx || []).map((x) => x.id)]);
   if (sig === fleetSig) return;
   fleetSig = sig;
-  fleetEl.querySelectorAll('.surf,.orbit-w,.orbit,.roam,.flags,.smoke,.bomb,.scorch').forEach((e) => e.remove());
+  fleetEl.querySelectorAll('.surf,.orbit-w,.orbit,.roam,.flags,.smoke,.bomb,.scorch,.planet-cover').forEach((e) => e.remove());
   const nodes = [];
   f.planets.forEach((p, pi) => {
     for (const side of ['loyalist', 'renegade']) {
@@ -827,14 +859,10 @@ function drawFleet(f) {
       for (let i = 0; i < p.ships[side]; i++) {
         const R = rng(hashStr(p.id + side + i)), campCls = side === 'loyalist' ? 'fleet-ly' : 'fleet-rn';
         const col = ARMY_COLORS[legions[i % Math.max(1, legions.length)]] || (side === 'loyalist' ? '#e6c36a' : '#e0452f');
-        if (f.planets.length > 1 && R() < 0.3) { // a patrol: one ship drifts slowly towards another world and back
-          const q = f.planets[(pi + 1 + Math.floor(R() * (f.planets.length - 1))) % f.planets.length];
-          nodes.push(h('div', { class: 'roam patrol ' + campCls, style: `color:${col};--x0:${p.x}%;--y0:${p.y}%;--x1:${q.x}%;--y1:${q.y}%;--t:${320 + R() * 360}s;animation-delay:-${(R() * 700).toFixed(1)}s` }));
-          continue;
-        }
-        const ship = unitImg(`ship-${side === 'loyalist' ? 'ly' : 'rn'}-${1 + Math.floor(R() * 3)}`, '', col), dur = 200 + R() * 360, rev = R() < 0.5;
-        nodes.push(h('div', { class: 'orbit-w', 'data-p': p.id, 'data-s': side, 'data-c': col, style: `left:${p.x}%;top:${p.y}%;--tilt:${(R() * 180).toFixed(0)}deg;--e:${(0.45 + R() * 0.55).toFixed(2)}` },
-          h('div', { class: 'orbit ' + campCls + (rev ? ' rev' : ''), style: `color:${col};--t:${dur.toFixed(0)}s;--r:${(32 + R() * 38 + i * 2).toFixed(0)}px;animation-delay:-${(R() * dur).toFixed(1)}s;animation-direction:${rev ? 'reverse' : 'normal'}` }, ship ? h('i', { class: 'sp' }, ship) : h('i'))));
+        const ship = unitImg(`ship-${side === 'loyalist' ? 'ly' : 'rn'}-${1 + Math.floor(R() * 3)}`, '', col);
+        const orbital = solarOrbitNode(p, `${p.id}/${side}/${i}`, campCls, col, ship);
+        orbital.dataset.p = p.id; orbital.dataset.s = side; orbital.dataset.c = col;
+        nodes.push(orbital);
       }
     }
     // surface forces: ground units of each camp around the world, one more per level of the fleet (squads, tanks, guns, bunkers, relays)
@@ -860,10 +888,17 @@ function drawFleet(f) {
   }
   const n = f.planets.length;
   for (let i = 0; i < Math.min(f.idle, 10) && n > 1; i++) {
-    const a = f.planets[i % n], b = f.planets[(i * 3 + 1) % n === i % n ? (i + 1) % n : (i * 3 + 1) % n];
-    nodes.push(h('div', { class: 'roam', style: `--x0:${a.x}%;--y0:${a.y}%;--x1:${b.x}%;--y1:${b.y}%;--t:${280 + i * 36}s;animation-delay:-${i * 52}s` }));
+    const p = f.planets[(i * 3) % n];
+    nodes.push(solarOrbitNode(p, `idle/${i}`, 'idle', '#cfe8ff'));
+  }
+  // Repaint only each planet's own disc above the fleet layer: this is the opaque body that hides ships on the far side.
+  const mapW = mapEl.clientWidth, mapH = mapEl.clientHeight;
+  for (const p of f.planets) {
+    const d = (PLANET_DIAMETER[p.id] || 44) * mapW / 1448, x = p.x * mapW / 100, y = p.y * mapH / 100;
+    nodes.push(h('div', { class: 'planet-cover', style: `left:${p.x}%;top:${p.y}%;width:${d}px;height:${d}px;background-size:${mapW}px ${mapH}px;background-position:${-(x - d / 2)}px ${-(y - d / 2)}px` }));
   }
   fleetEl.append(...nodes);
+  positionOrbiters(performance.now());
 }
 
 // drop pods: every few seconds a ship that orbits a planet releases a pod, which falls on the planet and flashes
@@ -1560,11 +1595,19 @@ function buildEditor() {
     };
     return e;
   };
+  // per planet: freeze the tiers (points still given, nothing won or delivered) and reset them (won tiers, transmissions and draws of that planet; the points stay)
+  const planetLockButtons = (t) => {
+    const locked = !!state.targets.find((x) => x.id === t.id)?.tiersLocked;
+    return [h('button', { title: 'Bloqué : les points sont attribués mais aucun palier de ce monde n’est franchi ni distribué', onclick: () => act('POST', '/api/admin/planet-lock', { planetId: t.id, locked: !locked }) }, locked ? '🔒 Débloquer' : '🔓 Bloquer'), ' ',
+      h('button', { title: 'Efface les paliers remportés, les transmissions et les tirages de ce monde. Les points investis restent.', onclick: () => confirm('Remettre à zéro les paliers de ' + t.name + ' ? Paliers remportés, transmissions reçues et tirages de ce monde seront effacés (les points investis restent).') && act('POST', '/api/admin/planet-reset-tiers', { planetId: t.id }) }, '↺ À zéro')];
+  };
+  const globalLock = h('div', { class: 'row', style: 'margin:6px 0' }, h('button', { title: 'Bloqué : les points sont attribués mais aucun palier n’est franchi ni distribué', onclick: () => act('POST', '/api/admin/tiers-lock', { locked: !state.tiersLocked }) }, state.tiersLocked ? '🔒 Tous les paliers bloqués (débloquer)' : '🔓 Bloquer tous les paliers'), h('span', { class: 'dim' }, ' ou planète par planète dans le tableau.'));
   const grid = h('table', {}, planets.map((t) => {
     const sorted = [...t.tiers].sort((x, y) => x.threshold - y.threshold);
     return h('tr', {}, h('td', {}, t.name), h('td', {},
       sorted.map((pa, i) => h('span', { style: 'margin-right:6px;white-space:nowrap' }, i === 0 ? h('b', { title: 'Le premier palier ne peut ni être supprimé ni modifié' }, pa.threshold) : thresholdInput(t, pa, sorted, i), live(t.id, pa.id)?.unlocked ? '✓' : '')),
-      h('button', { onclick: () => addTier(t), title: 'Ajouter un palier' }, '+')));
+      h('button', { onclick: () => addTier(t), title: 'Ajouter un palier' }, '+')),
+      h('td', { style: 'white-space:nowrap' }, planetLockButtons(t)));
   }));
 
   // ---- part II: content of the tiers ----
@@ -1610,8 +1653,8 @@ function buildEditor() {
 
   editorEl.replaceChildren(h('h3', {}, 'Partie I : Seuils des paliers'),
     h('p', { class: 'dim' }, 'Points à atteindre par un camp pour remporter chaque palier (✓ = déjà remporté). La valeur s\'applique en quittant le champ : un seuil abaissé remporte aussitôt les paliers désormais atteints ; un palier déjà remporté le reste. 0 supprime le palier ; les seuils restent en ordre croissant.'),
-    grid, h('h3', { style: 'margin-top:12px' }, 'Partie II : Contenu des paliers'), ...details,
-    h('h3', { style: 'margin-top:12px' }, 'Partie III : Bonus des légions'), h('p', { class: 'dim' }, 'Un seul bonus par légion : +25 % sur les points investis sur une planète, ou un pouvoir de destruction (permanent : pour 2 points investis sur un monde, 1 point adverse y est détruit au hasard). Tout s\'enregistre à la volée.'), armies);
+    globalLock, grid, h('h3', { style: 'margin-top:12px' }, 'Partie II : Contenu des paliers'), ...details,
+    h('h3', { style: 'margin-top:12px' }, 'Partie III : Bonus des légions'), h('p', { class: 'dim' }, 'Un seul bonus par légion : +25 % sur les points investis sur une planète, ou un pouvoir de destruction (le joueur peut placer ses points en négatif contre l’autre camp : cela ne compte que pour les paliers, jamais pour la loterie). Tout s\'enregistre à la volée.'), armies);
 }
 
 // Mail to a player with their personal link, opened in the default mail client (mailto). The closing depends on the camp.

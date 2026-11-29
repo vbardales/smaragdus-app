@@ -39,7 +39,7 @@ const ARMIES = [
   ['Dark Angels', 'leo'], ['Emperor\'s Children', 'grus'], ['Iron Warriors', 'scorpius'], ['White Scars', 'unicornis'],
   ['Space Wolves', null, 'renegade'], ['Imperial Fists', 'scorpius'], ['Night Lords', 'grus'], ['Blood Angels', 'grus'],
   ['World Eaters', null, 'loyalist'], ['Ultramarines', 'phoenix'], ['Death Guard', 'phoenix'], ['Thousand Sons', 'draco'],
-  ['Sons of Horus', 'leo'], ['Word Bearers', null, 'opponent'], ['Raven Guard', 'draco'], ['Alpha Legion'],
+  ['Sons of Horus', 'leo'], ['Word Bearers', 'cancer'], ['Raven Guard', 'draco'], ['Alpha Legion'],
   ['Taghmata Omnissiah', 'unicornis'], ['Chevaliers Questoris', 'unicornis'], ['Militia Imperialis'], ['Solar Auxilia', 'cancer'],
   ['Collegia Titanica', null, 'opponent'],
 ];

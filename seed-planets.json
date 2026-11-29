@@ -189,19 +189,6 @@
     "nature": "Pas de tir d'artillerie impériale",
     "teaser": "SCORPIUS IV — CAISSE SOUS SCELLÉS\nUne caisse porte le sceau de l’Ordonnance impériale et un inventaire incomplet. Son ouverture reste soumise au contrôle du commandement.",
     "prize": "Des Grenades Vortex (lot pour un seul joueur, tiré au sort)"
-   },
-   {
-    "id": "scorpius-4",
-    "threshold": 280,
-    "label": "Palier 3",
-    "title": "Bunker de Télémétrie Profonde",
-    "fluff": "PIÈCE JOINTE : archive de commandement récupérée sous le cratère Zéro ; tables de tir et clé de chiffrement.\n\nLa salle de contrôle consigne une ultime série d'essais d'une arme à rayon navale, capable de percer la croûte d'un monde-forteresse. Les tests furent interrompus en urgence peu avant le début de l'Hérésie.\n\nLes tables de tir comportent aussi une clé de chiffrement militaire conçue pour coordonner frappes orbitales et reconnaissances dans tout le système Smaragdus. Son destinataire n'est pas indiqué.",
-    "images": [
-     "/img/evidence/scorpius-telemetry-report-01.jpg"
-    ],
-    "rules": "",
-    "nature": "",
-    "teaser": "SCORPIUS IV — REGISTRE DU CRATÈRE ZÉRO\nLe registre central contient une entrée effacée et une autorisation déjà validée. Son origine ne figure dans aucun des index consultés."
    }
   ]
  },

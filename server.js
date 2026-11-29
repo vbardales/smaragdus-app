@@ -120,7 +120,8 @@ function logGrouped(text, scope) {
 let logClock = null; // set while the admin injects a line: the register then shows the hour he gave, as if it had passed
 // an admin line may carry the hour it is injected at (7 days back at most, never in the future)
 const atOf = (b) => (Number.isInteger(b?.at) && b.at <= Date.now() + 60_000 && b.at >= Date.now() - 7 * 864e5 ? b.at : null);
-const logEvt = (text, scope, at) => { S.log.unshift({ n: S.logSeq = (S.logSeq || 0) + 1, t: at ?? logClock ?? Date.now(), text, scope }); if (at) S.log.sort((x, y) => y.t - x.t); S.log.length = Math.min(S.log.length, 1000); };
+const logEvt = (text, scope, at) => { S.log.unshift({ n: S.logSeq = (S.logSeq || 0) + 1, t: at ?? logClock ?? Date.now(), text, scope }); if (at) S.log.sort((x, y) => y.t - x.t); S.log.length = Math.min(S.log.length, 100000); };
+// the whole register is kept (100000 lines at most); the screens only show the newest lines, the filter searches all of it
 
 // ---------- logic ----------
 // Players invest on a planet's loyalist or renegade gauge (their camp). Neutral players and the Alpha Legion pick the camp
@@ -294,7 +295,7 @@ function view(role, me) {
       : null)),
   }));
   const campLog = (l) => me && l.scope?.startsWith('camp:') && (!fixedSide(me) || fixedSide(me) === l.scope.slice(5)); // a camp's own news
-  const log = S.log.filter((l) => isAdmin || l.scope === 'public' || (me && l.scope === me.id) || campLog(l)).slice(0, isAdmin ? 500 : 40).map(({ n, t, text, scope }) => (isAdmin ? { n, t, text, scope } : { n, t, text })); // the admin also gets the kind of each line, to filter the log
+  const log = S.log.filter((l) => isAdmin || l.scope === 'public' || (me && l.scope === me.id) || campLog(l)).slice(0, isAdmin ? 200 : 40).map(({ n, t, text, scope }) => (isAdmin ? { n, t, text, scope } : { n, t, text })); // the admin also gets the kind of each line, to filter the log
   const out = { role, targets, log, factions: S.factions.map(({ id, name, gauge }) => ({ id, name, gauge })) };
   if (me) {
     out.me = { id: me.id, name: me.name, fluffName: me.fluffName || null, factionId: me.factionId, points: me.points - spent(me), gauges: allowedGauges(me), army: me.army || null, wipe: wipeSide(me) };
@@ -793,7 +794,7 @@ function importGame(g) {
     if (st.winnerId != null && !S.players[st.winnerId]) throw new Error(`game.tiers.${id} : gagnant inconnu (${st.winnerId})`);
     if (st.drawn != null && !(Array.isArray(st.drawn.entries) && Number.isInteger(st.drawn.winner) && st.drawn.entries[st.drawn.winner])) throw new Error(`game.tiers.${id} : tirage invalide`);
   }
-  const log = g.log === undefined ? null : plainList(g.log, 1000, 'log').map((l) => ({ n: int(l.n), t: int(l.t), text: String(l.text), scope: String(l.scope || 'public') }));
+  const log = g.log === undefined ? null : plainList(g.log, 100000, 'log').map((l) => ({ n: int(l.n), t: int(l.t), text: String(l.text), scope: String(l.scope || 'public') }));
   const comments = g.comments === undefined ? null : plainList(g.comments, 200, 'comments'), notes = g.notes === undefined ? null : plainList(g.notes, 30, 'notes');
   if (g.wheel != null && !(Array.isArray(g.wheel.entries) && Number.isInteger(g.wheel.winner) && g.wheel.entries[g.wheel.winner] && tiers.has(g.wheel.tierId))) throw new Error('game.wheel : roue invalide');
   // ---- checked: apply
@@ -856,7 +857,7 @@ function lostCode(email, ip) {
 
 async function body(req) {
   let s = '';
-  for await (const ch of req) { s += ch; if (s.length > 1e6) throw new Error('Corps trop gros'); }
+  for await (const ch of req) { s += ch; if (s.length > 8e6) throw new Error('Corps trop gros'); }
   return s ? JSON.parse(s) : {};
 }
 
@@ -1085,6 +1086,12 @@ http.createServer(async (req, res) => {
       } else if (route === 'POST /api/admin/import-game') {
         const snap = structuredClone(S);
         try { importGame(b.game); } catch (e) { S = snap; throw e; }
+      } else if (route === 'GET /api/admin/log') { // the whole register, filtered on the server (the page only carries the newest lines)
+        const q = String(url.searchParams.get('q') || '').trim().toLowerCase(), sc = String(url.searchParams.get('scope') || '');
+        const names = Object.fromEntries(Object.values(S.players).map((p) => [p.id, p.name]));
+        const kind = (l) => (l.scope === undefined || l.scope === null ? 'admin' : l.scope === 'public' ? 'public' : String(l.scope).startsWith('camp:') ? 'camp' : 'player');
+        const all = S.log.filter((l) => (!sc || kind(l) === sc) && (!q || (l.text + ' ' + (names[l.scope] || '')).toLowerCase().includes(q)));
+        return send(res, 200, { total: all.length, lines: all.slice(0, 500).map(({ n, t, text, scope }) => ({ n, t, text, scope })) });
       } else if (route === 'GET /api/admin/help') { // the help of the Maître de Campagne: never part of the public page
         return send(res, 200, { html: fs.readFileSync(path.join(DIR, 'help-admin', 'maitre.html'), 'utf8') });
       } else if (req.method === 'GET' && /^\/api\/admin\/help-img\/[a-z0-9-]+\.jpg$/.test(url.pathname)) {

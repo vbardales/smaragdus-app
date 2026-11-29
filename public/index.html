@@ -1050,6 +1050,7 @@ function updateDaylight() {
 updateDaylight(); setInterval(updateDaylight, 60_000);
 
 // campaign log: the admin can filter it by text (also on player names) and by kind
+let logRemote = { key: '', lines: [], total: 0 }, logTimer = null;
 let logQuery = '', logScope = '', logUi = null, injectUi = null, injectSig = '';
 // admin: lines of text under the register, written like the generated ones ("#12 · 08:41:43 Nom → Monde · Camp : +6", "−6" for points against).
 // Several lines can be pasted: the investments are applied in the order of their numbers, each as if it had just happened at its hour; the other lines
@@ -1126,7 +1127,19 @@ function fillLog() {
   const names = Object.fromEntries((state.players || []).map((p) => [p.id, p.name]));
   const kind = (l) => (l.scope === undefined || l.scope === null ? 'admin' : l.scope === 'public' ? 'public' : String(l.scope).startsWith('camp:') ? 'camp' : 'player');
   const q = logQuery.trim().toLowerCase();
-  const list = !isAdmin ? state.log : state.log.filter((l) => (!logScope || kind(l) === logScope) && (!q || (l.text + ' ' + (names[l.scope] || '')).toLowerCase().includes(q)));
+  // a filter searches the whole register on the server (the page only carries the newest lines); without filter, the newest lines
+  let list = !isAdmin ? state.log : state.log.filter((l) => (!logScope || kind(l) === logScope) && (!q || (l.text + ' ' + (names[l.scope] || '')).toLowerCase().includes(q)));
+  if (isAdmin && (q || logScope)) {
+    list = logRemote.key === q + '|' + logScope ? logRemote.lines : list;
+    clearTimeout(logTimer);
+    logTimer = setTimeout(async () => {
+      try {
+        const r = await api('GET', '/api/admin/log?q=' + encodeURIComponent(logQuery.trim()) + '&scope=' + encodeURIComponent(logScope));
+        const key = logQuery.trim().toLowerCase() + '|' + logScope;
+        if (key === q + '|' + logScope && JSON.stringify(r.lines) !== JSON.stringify(logRemote.lines)) { logRemote = { key, lines: r.lines, total: r.total }; fillLog(); } else logRemote.key = key;
+      } catch {}
+    }, 250);
+  }
   $('#log').replaceChildren(...list.map((l) => h('div', {}, h('span', { class: 'dim' }, (l.n ? `#${l.n} · ` : '') + new Date(l.t).toLocaleTimeString() + ' '), isAdmin && names[l.scope] && !l.text.includes(names[l.scope]) ? h('b', {}, names[l.scope] + ' : ') : null, l.text)), ...(isAdmin && !list.length ? [h('p', { class: 'dim' }, 'Aucune entrée.')] : []));
 }
 

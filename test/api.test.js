@@ -414,6 +414,16 @@ test('register: transmissions are one line for all players, repeated configurati
   assert.ok(!log.some((l) => /^Extrait intercepté/.test(l.text)), 'no more teaser lines');
 });
 
+test('register: the whole history is kept and searchable on the server, the page only carries the newest lines', async () => {
+  const st = (await admin('GET', '/api/state')).json;
+  assert.ok(st.log.length <= 200, 'the page carries 200 lines at most');
+  const r = await admin('GET', '/api/admin/log?q=transmission');
+  assert.equal(r.status, 200);
+  assert.ok(r.json.total >= 0 && Array.isArray(r.json.lines) && r.json.lines.length <= 500);
+  assert.ok(r.json.lines.every((l) => /transmission/i.test(l.text)));
+  assert.equal((await api(roster[0].code, 'GET', '/api/admin/log')).status, 403, 'admin only');
+});
+
 // ---------- unknown errors ----------
 test('a malformed request answers 400 in French, a server bug answers 500 without internals', async () => {
   const bad = await fetch(base + '/api/admin/config', { method: 'PUT', headers: { 'x-token': ADMIN, 'Content-Type': 'application/json' }, body: '{pas du json' });

@@ -608,7 +608,7 @@ async function refreshSpectator() {
   renderFront(pub); drawFleet(pub); drawBubbles(pub);
   $('#spec').classList.remove('hide');
   $('#spec').replaceChildren(h('h2', {}, 'Chroniques du front'),
-    ...(chronFlip ? [...pub.chronicle].reverse() : pub.chronicle).map((c) => h('blockquote', { class: 'chron ' + (c.camp === 'loyalist' ? 'ly' : 'rn') }, ico(c.camp === 'loyalist' ? 'loyalist' : 'renegade'), h('p', {}, c.text), h('footer', {}, '— ' + c.author))));
+    ...(chronFlip ? [...pub.chronicle].reverse() : pub.chronicle).map((c) => h('blockquote', { class: 'chron ' + (c.camp === 'loyalist' ? 'ly' : 'rn') }, ico(c.camp === 'loyalist' ? 'loyalist' : 'renegade'), h('p', {}, c.text), h('footer', {}, c.author))));
 }
 function leaveSpectator() { try { localStorage.removeItem('smg-spectator'); } catch {} location.href = location.pathname; }
 $('#spec-btn').onclick = () => { spectator = true; try { localStorage.setItem('smg-spectator', '1'); } catch {} refreshSpectator(); };
@@ -706,7 +706,7 @@ function autoAsk(key, opinions) {
   autoAsked.add(key); pendingAsk[key] = Date.now();
   api('POST', '/api/public/ask', { key }).then((r) => { if (!r.pending) delete pendingAsk[key]; fillSpecPlanet(); }).catch(() => { delete pendingAsk[key]; fillSpecPlanet(); });
 }
-const opinionNodes = (list, key) => (list || []).length ? (delete pendingAsk[key], list).map((o) => h('blockquote', { class: 'chron ' + (o.camp === 'loyalist' ? 'ly' : 'rn') }, ico(o.camp === 'loyalist' ? 'loyalist' : 'renegade'), h('p', {}, o.text), h('footer', {}, '— ' + o.author))) : [Date.now() - (pendingAsk[key] || 0) < 45_000 ? throbber() : h('p', { class: 'dim' }, 'Les chroniqueurs ne se sont pas encore exprimés sur ce sujet.')];
+const opinionNodes = (list, key) => (list || []).length ? (delete pendingAsk[key], list).map((o) => h('blockquote', { class: 'chron ' + (o.camp === 'loyalist' ? 'ly' : 'rn') }, ico(o.camp === 'loyalist' ? 'loyalist' : 'renegade'), h('p', {}, o.text), h('footer', {}, o.author))) : [Date.now() - (pendingAsk[key] || 0) < 45_000 ? throbber() : h('p', { class: 'dim' }, 'Les chroniqueurs ne se sont pas encore exprimés sur ce sujet.')];
 // asks the scribes for an opinion (the server decides: one per subject every ten minutes, a limit for the whole site)
 function askButton(key) {
   const note = h('p', { class: 'dim' }, askNotes[key] || '');
@@ -753,7 +753,7 @@ function fillSpecPlanet() {
   box.classList.remove('hide'); setTheme(box, p.id);
   box.replaceChildren(planetBg(p.id, p.flags, p.fleets, p.ships), h('div', { class: 'pfx' }), h('div', { class: 'row', style: 'justify-content:space-between' }, h('h2', { style: 'margin:0' }, p.name), close),
     h('p', {}, h('b', {}, 'Nature du monde : '), p.nature || 'inconnue'),
-    ...(p.excerpts.length ? p.excerpts.map((x) => h('blockquote', {}, h('b', {}, x.label + ' — '), x.text)) : [h('p', { class: 'dim' }, 'Aucun secret de ce monde n’a encore été percé.')]),
+    ...(p.excerpts.length ? p.excerpts.map((x) => h('blockquote', {}, h('b', {}, x.label + ' : '), x.text)) : [h('p', { class: 'dim' }, 'Aucun secret de ce monde n’a encore été percé.')]),
     h('h3', { style: 'margin:10px 0 4px' }, 'Avis des chroniqueurs'), ...opinionNodes(p.opinions, 'planet:' + p.id), ...askButton('planet:' + p.id), ...historyNodes(p.history));
 }
 // strip of the seven worlds for the visitor: a portrait each, ringed in the colour of the camp that leads there; a click zooms on it
@@ -910,7 +910,7 @@ function drawBubbles(f) {
   fleetEl.append(...list.map((b) => {
     const p = f.planets.find((q) => q.id === b.planetId);
     const x = p ? p.x : b.camp === 'loyalist' ? 24 : 76, y = p ? p.y : 14;
-    return h('div', { class: 'bubble ' + (b.camp === 'loyalist' ? 'bl' : 'br'), style: `left:clamp(18%,${x}%,82%);top:max(${y}% - 34px,40px);animation-delay:-${b.age}s` }, b.text, h('footer', {}, '— ' + b.author));
+    return h('div', { class: 'bubble ' + (b.camp === 'loyalist' ? 'bl' : 'br'), style: `left:clamp(18%,${x}%,82%);top:max(${y}% - 34px,40px);animation-delay:-${b.age}s` }, b.text, h('footer', {}, b.author));
   }));
 }
 
@@ -943,7 +943,7 @@ function fillLog() {
   const kind = (l) => (l.scope === undefined || l.scope === null ? 'admin' : l.scope === 'public' ? 'public' : String(l.scope).startsWith('camp:') ? 'camp' : 'player');
   const q = logQuery.trim().toLowerCase();
   const list = !isAdmin ? state.log : state.log.filter((l) => (!logScope || kind(l) === logScope) && (!q || (l.text + ' ' + (names[l.scope] || '')).toLowerCase().includes(q)));
-  $('#log').replaceChildren(...list.map((l) => h('div', {}, h('span', { class: 'dim' }, (l.n ? `#${l.n} · ` : '') + new Date(l.t).toLocaleTimeString() + ' '), isAdmin && names[l.scope] && !l.text.includes(names[l.scope]) ? h('b', {}, names[l.scope] + ' — ') : null, l.text)), ...(isAdmin && !list.length ? [h('p', { class: 'dim' }, 'Aucune entrée.')] : []));
+  $('#log').replaceChildren(...list.map((l) => h('div', {}, h('span', { class: 'dim' }, (l.n ? `#${l.n} · ` : '') + new Date(l.t).toLocaleTimeString() + ' '), isAdmin && names[l.scope] && !l.text.includes(names[l.scope]) ? h('b', {}, names[l.scope] + ' : ') : null, l.text)), ...(isAdmin && !list.length ? [h('p', { class: 'dim' }, 'Aucune entrée.')] : []));
 }
 
 // ---------- wheel of lots: everyone who helped unlock a level is on it, the admin launches it, the server has already chosen ----------
@@ -990,7 +990,7 @@ function confetti(dlg) {
 function showWheel(w, replay) {
   document.querySelector('dialog.wheelshow')?.remove(); cancelAnimationFrame(wheelAnim);
   const canvas = h('canvas', { width: 560, height: 560 }), result = h('div', { class: 'wheel-result' });
-  const dlg = h('dialog', { class: 'wheeldlg wheelshow' }, h('h2', {}, 'Roue des lots — ', w.planetName), canvas, result, h('button', { onclick: () => dlg.close() }, 'Fermer'));
+  const dlg = h('dialog', { class: 'wheeldlg wheelshow' }, h('h2', {}, 'Roue des lots : ', w.planetName), canvas, result, h('button', { onclick: () => dlg.close() }, 'Fermer'));
   dlg.onclose = () => { cancelAnimationFrame(wheelAnim); dlg.remove(); };
   document.body.append(dlg); dlg.showModal();
   const win = w.entries[w.winner], target = wheelTarget(w), total = 7000, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1017,7 +1017,7 @@ function lotsDialog() {
   for (const l of list) {
     const name = `${l.planetName}, palier ${l.threshold}`;
     dlg.append(h('div', { class: 'lotrow' + (l.unlocked ? '' : ' off') },
-      h('span', {}, h('b', {}, name), ' — ', l.prize.replace(/\s*\(.*$/, ''), h('br'), h('span', { class: 'dim' }, !l.unlocked ? 'pas encore débloqué' : l.drawn ? `tiré : ${l.winnerName}` : `${l.participants} participant${l.participants > 1 ? 's' : ''}`)),
+      h('span', {}, h('b', {}, name), ' : ', l.prize.replace(/\s*\(.*$/, ''), h('br'), h('span', { class: 'dim' }, !l.unlocked ? 'pas encore débloqué' : l.drawn ? `tiré : ${l.winnerName}` : `${l.participants} participant${l.participants > 1 ? 's' : ''}`)),
       h('span', {}, l.unlocked ? h('button', { onclick: async () => { dlg.close(); await act('POST', '/api/admin/lot-spin', { planetId: l.planetId, tierId: l.tierId }); } }, l.drawn ? 'Montrer la roue' : '🎡 Lancer la roue') : null, ' ',
         l.drawn ? h('button', { title: 'Annule le tirage : le prochain lancement tirera de nouveau', onclick: () => confirm(`Déverrouiller ce lot (${name}) ? Le gagnant actuel (${l.winnerName}) est annulé et la roue pourra être relancée.`) && act('POST', '/api/admin/lot-reset', { planetId: l.planetId, tierId: l.tierId }).then(() => dlg.close()) }, 'Déverrouiller') : null)));
   }
@@ -1038,7 +1038,7 @@ function lotsPlayerDialog() {
   const dlg = h('dialog', { class: 'wheeldlg' }, h('h2', {}, 'Lots de la campagne'));
   const list = state.lotsDone || [];
   if (!list.length) dlg.append(h('p', { class: 'dim' }, 'Aucun lot à attribuer.'));
-  for (const l of list) dlg.append(h('div', { class: 'lotrow' }, h('span', {}, h('b', {}, 'Lot — ', l.planetName)), h('span', {}, l.drawn ? h('span', {}, '🏆 ', l.winner, ' ', h('span', { class: 'dim' }, '(' + l.real + ')')) : h('span', { class: 'dim' }, 'le tirage n’a pas encore eu lieu'))));
+  for (const l of list) dlg.append(h('div', { class: 'lotrow' }, h('span', {}, h('b', {}, 'Lot : ', l.planetName)), h('span', {}, l.drawn ? h('span', {}, '🏆 ', l.winner, ' ', h('span', { class: 'dim' }, '(' + l.real + ')')) : h('span', { class: 'dim' }, 'le tirage n’a pas encore eu lieu'))));
   dlg.append(h('p', { style: 'margin-top:10px' }, state.wheel ? [h('button', { onclick: () => { dlg.close(); showWheel(state.wheel, false); } }, '🎡 Revoir la dernière roue'), ' '] : null, h('button', { onclick: () => dlg.close() }, 'Fermer')));
   dlg.onclose = () => dlg.remove();
   document.body.append(dlg); dlg.showModal();
@@ -1082,7 +1082,7 @@ function tierBlocks(t) {
   const L = gaugeOf(t, 'loyalist')?.total ?? 0, R = gaugeOf(t, 'renegade')?.total ?? 0;
   const shown = t.tiers.filter((p) => !p.hidden).sort((a, b) => (a.threshold ?? 0) - (b.threshold ?? 0)); // players get no threshold: the order of the list is kept
   return [...shown.map((p) => h('div', { class: 'tier' + (p.unlocked ? ' won' : '') },
-    h('b', {}, isAdmin ? `${p.threshold} — ${p.label}` : p.label), p.unlocked ? h('span', { class: 'dim' }, p.winnerSide ? [' · franchi par les ', campName(p.winnerSide)] : ' · ✦ jalon franchi') : null,
+    h('b', {}, isAdmin ? `${p.threshold} : ${p.label}` : p.label), p.unlocked ? h('span', { class: 'dim' }, p.winnerSide ? [' · franchi par les ', campName(p.winnerSide)] : ' · ✦ jalon franchi') : null,
     isAdmin && p.title ? h('div', { class: 'dim' }, p.title) : null,
     isAdmin && !p.unlocked ? h('div', { class: 'dim' }, campName('loyalist'), ` ${L}/${p.threshold} · `, campName('renegade'), ` ${R}/${p.threshold}`) : null,
     isAdmin && p.prize ? h('div', { class: 'dim' }, `Lot : ${p.prize}${p.winnerName ? ` → ${p.winnerName}` : ' (tirage à venir)'}`) : null,
@@ -1297,7 +1297,7 @@ function fluffNodes(text, vox) {
 // easter eggs (idea of Mousse): three clicks on the seal of the footer reveal a ciphered message of the Tech-Priests, and from time to time the page "corrupts" for a blink
 function techMessage() {
   if (document.querySelector('dialog.techmsg')) return;
-  const text = "TRANSMISSION CHIFFRÉE — SYNODE DE MARS\n\nQue l’Omnissiah veille sur les données.\nChaque bit est une prière, chaque erreur une offrande.\nCe que le cogitateur oublie, la forge s’en souvient.\n\n— un Tech-Prêtre sans nom"
+  const text = "TRANSMISSION CHIFFRÉE : SYNODE DE MARS\n\nQue l’Omnissiah veille sur les données.\nChaque bit est une prière, chaque erreur une offrande.\nCe que le cogitateur oublie, la forge s’en souvient.\n\nUn Tech-Prêtre sans nom"
   const out = h('pre', { style: 'white-space:pre-wrap;font:14px/1.6 var(--mono);color:#b8e6c8;text-align:left;min-height:11em;margin:8px 0' });
   const dlg = h('dialog', { class: 'techmsg' }, h('h2', {}, '⚙ Signal intercepté'), out, h('button', { onclick: () => dlg.close() }, 'Fermer'));
   dlg.onclose = () => { clearInterval(tm); dlg.remove(); };
@@ -1500,7 +1500,7 @@ function buildEditor() {
   const details = planets.map((t) => fold(t.id, h('details', { class: 'ed' }, h('summary', {}, `${t.name} (${t.tiers.length} palier${t.tiers.length > 1 ? 's' : ''})`),
     h('div', { class: 'row' }, text(t, 'nature', { placeholder: 'Nature affichée au départ', style: 'flex:1' }), text(t, 'specialty', { placeholder: 'Mot clé (caché aux joueurs, sert aux bonus de faction)', style: 'flex:1' }), h('span', { class: 'dim' }, '×'), num(t, 'multiplier', { style: 'width:60px' })),
     [...t.tiers].sort((a, b) => a.threshold - b.threshold).map((pa) => fold(`${t.id}/${pa.id}`, h('details', { class: 'tier' },
-      h('summary', {}, `${pa.threshold} pts — ${pa.label}${live(t.id, pa.id)?.unlocked ? ' ✓ remporté' : ''}`),
+      h('summary', {}, `${pa.threshold} pts : ${pa.label}${live(t.id, pa.id)?.unlocked ? ' ✓ remporté' : ''}`),
       h('div', { class: 'row' }, text(pa, 'label', { placeholder: 'Nom du palier', style: 'width:140px' }), text(pa, 'title', { placeholder: 'Titre du document pour les contributeurs', style: 'flex:1' })),
       area(pa, 'teaser', { placeholder: 'Texte pour la faction : encart court pour les membres du camp qui n\'ont pas investi ici (1re ligne = titre)' }),
       flag(pa, 'shared', 'Premier contact : pas de course, documents pour les deux camps'),
@@ -1518,10 +1518,10 @@ function buildEditor() {
     return h('tr', {}, h('td', {}, a.name), h('td', {}, bonus), h('td', {}, power));
   }));
 
-  editorEl.replaceChildren(h('h3', {}, 'Partie I — Seuils des paliers'),
+  editorEl.replaceChildren(h('h3', {}, 'Partie I : Seuils des paliers'),
     h('p', { class: 'dim' }, 'Points à atteindre par un camp pour remporter chaque palier (✓ = déjà remporté). La valeur s\'applique en quittant le champ : un seuil abaissé remporte aussitôt les paliers désormais atteints ; un palier déjà remporté le reste. 0 supprime le palier ; les seuils restent en ordre croissant.'),
-    grid, h('h3', { style: 'margin-top:12px' }, 'Partie II — Contenu des paliers'), ...details,
-    h('h3', { style: 'margin-top:12px' }, 'Partie III — Bonus des légions'), h('p', { class: 'dim' }, 'Un seul bonus par légion : +25 % sur les points investis sur une planète, ou un pouvoir de destruction (permanent : pour 2 points investis sur un monde, 1 point adverse y est détruit au hasard). Tout s\'enregistre à la volée.'), armies);
+    grid, h('h3', { style: 'margin-top:12px' }, 'Partie II : Contenu des paliers'), ...details,
+    h('h3', { style: 'margin-top:12px' }, 'Partie III : Bonus des légions'), h('p', { class: 'dim' }, 'Un seul bonus par légion : +25 % sur les points investis sur une planète, ou un pouvoir de destruction (permanent : pour 2 points investis sur un monde, 1 point adverse y est détruit au hasard). Tout s\'enregistre à la volée.'), armies);
 }
 
 // Mail to a player with their personal link, opened in the default mail client (mailto). The closing depends on the camp.
@@ -1743,7 +1743,7 @@ function buildPlayersUi() {
     e.target.disabled = true; comNote.textContent = 'Appel en cours…';
     try {
       const r = await api('POST', '/api/admin/commentary-test', {}, 30000);
-      comNote.textContent = `${r.source === 'api' ? 'Réponse de l’API ✓' : 'Phrases préécrites utilisées' + (r.error ? ' (' + r.error + ')' : '')} — « ${r.text} » (${r.author})`;
+      comNote.textContent = `${r.source === 'api' ? 'Réponse de l’API ✓' : 'Phrases préécrites utilisées' + (r.error ? ' (' + r.error + ')' : '')} : « ${r.text} » (${r.author})`;
     } catch (err) { comNote.textContent = 'Échec : ' + err.message; }
     e.target.disabled = false;
   } }, 'Tester un commentaire');

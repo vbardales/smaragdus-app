@@ -11,7 +11,7 @@
     "id": "grus-0",
     "threshold": 1,
     "label": "Premier contact",
-    "title": "Rapport de reconnaissance — Cité de Xian",
+    "title": "Rapport de reconnaissance : Cité de Xian",
     "shared": true,
     "fluff": "PIÈCE JOINTE : rapport de reconnaissance de Grus-Alpha, relevé urbain de Xian.\n\nLa cité est intacte et ses réseaux d'énergie fonctionnent encore. Nous n'avons détecté aucun signe vital humain, aucun corps et aucune trace de siège. Les habitants semblent avoir quitté les lieux sans emporter leurs effets personnels. Demande l'autorisation d'enquêter sur cette disparition.",
     "images": [
@@ -19,21 +19,21 @@
     ],
     "rules": "",
     "nature": "Centre urbain (type γ)",
-    "teaser": "GRUS — SILENCE À XIAN\nLa cité conserve son alimentation et ses portes restent ouvertes. Aucun habitant ne répond aux appels."
+    "teaser": "GRUS : SILENCE À XIAN\nLa cité conserve son alimentation et ses portes restent ouvertes. Aucun habitant ne répond aux appels."
    },
    {
     "id": "grus-1",
     "threshold": 35,
     "label": "Palier 1",
     "title": "Un poème",
-    "fluff": "PIÈCE JOINTE : transcription d'un feuillet retrouvé dans la bibliothèque centrale ; origine inconnue.\n\nNe demande pas quelle créature hurle dans la nuit,\nNe questionne pas ce qui t'attend dans l'ombre.\nCe sont mes hurlements qui te réveillent la nuit,\nEt mon corps qui est tapi dans l'ombre.\nJe suis Tzeentch et tu es le pantin\nQui danse sur ma musique.\n\n— Karazantor le Vil, le Traître de Xian\n\nPlusieurs membres de l'équipe disent avoir entendu un murmure dans les galeries après la lecture. Le nom n'apparaît dans aucun registre impérial consulté.",
+    "fluff": "PIÈCE JOINTE : transcription d'un feuillet retrouvé dans la bibliothèque centrale ; origine inconnue.\n\nNe demande pas quelle créature hurle dans la nuit,\nNe questionne pas ce qui t'attend dans l'ombre.\nCe sont mes hurlements qui te réveillent la nuit,\nEt mon corps qui est tapi dans l'ombre.\nJe suis Tzeentch et tu es le pantin\nQui danse sur ma musique.\n\nKarazantor le Vil, le Traître de Xian\n\nPlusieurs membres de l'équipe disent avoir entendu un murmure dans les galeries après la lecture. Le nom n'apparaît dans aucun registre impérial consulté.",
     "images": [
      "/img/grus-library.jpg",
      "/img/evidence/grus-poem-report-01.jpg"
     ],
     "rules": "",
     "nature": "",
-    "teaser": "GRUS — FEUILLET SANS SIGNATURE\nUn texte a été retrouvé dans une bibliothèque épargnée. Son origine et sa date restent inconnues."
+    "teaser": "GRUS : FEUILLET SANS SIGNATURE\nUn texte a été retrouvé dans une bibliothèque épargnée. Son origine et sa date restent inconnues."
    },
    {
     "id": "grus-2",
@@ -44,7 +44,7 @@
     "images": [],
     "rules": "",
     "nature": "Monde sauvage (type ɸλ)",
-    "teaser": "GRUS — TRACES AUX CONTREFORTS\nLa patrouille Est-04 signale une activité humaine au-delà du périmètre de Xian. Le contact n’a pas encore été établi."
+    "teaser": "GRUS : TRACES AUX CONTREFORTS\nLa patrouille Est-04 signale une activité humaine au-delà du périmètre de Xian. Le contact n’a pas encore été établi."
    },
    {
     "id": "grus-3",
@@ -55,7 +55,7 @@
     "images": [],
     "rules": "Choisissez une unité ayant les Traits Solar Auxilia, Imperialis Militia ou la règle spéciale Inductii. Elle gagne la règle spéciale Feral Warriors (voir Liber Militia p.6).",
     "nature": "",
-    "teaser": "GRUS — ÉVALUATION DE TERRAIN\nLe rapport d’observation relève chez certains habitants une résistance inhabituelle aux conditions locales. Une expertise complémentaire est demandée."
+    "teaser": "GRUS : ÉVALUATION DE TERRAIN\nLe rapport d’observation relève chez certains habitants une résistance inhabituelle aux conditions locales. Une expertise complémentaire est demandée."
    },
    {
     "id": "grus-4",
@@ -66,7 +66,7 @@
     "images": [],
     "rules": "",
     "nature": "",
-    "teaser": "GRUS — RÉVISION DU DOSSIER XIAN\nUne pièce d’archive contredit la chronologie retenue jusqu’ici. La note ne porte aucun nom d’autorité."
+    "teaser": "GRUS : RÉVISION DU DOSSIER XIAN\nUne pièce d’archive contredit la chronologie retenue jusqu’ici. La note ne porte aucun nom d’autorité."
    }
   ]
  },
@@ -83,7 +83,7 @@
     "id": "phoenix-0",
     "threshold": 1,
     "label": "Premier contact",
-    "title": "Rapport de reconnaissance — Biosphère de Phoenix",
+    "title": "Rapport de reconnaissance : Biosphère de Phoenix",
     "shared": true,
     "fluff": "PIÈCE JOINTE : relevé cartographique et atmosphérique du système Phoenix.\n\nForêts tempérées, plaines côtières, chaînes de montagnes modérées : la biosphère est remarquablement préservée et aucune pollution industrielle n'a été détectée. Une ceinture d'astéroïdes rend l'approche extérieure périlleuse. Aucune installation n'est visible depuis l'orbite ; nous recommandons une reconnaissance au sol.",
     "images": [
@@ -91,7 +91,7 @@
     ],
     "rules": "",
     "nature": "",
-    "teaser": "PHOENIX — CARTOGRAPHIE INITIALE\nLes cartes confirment une biosphère tempérée remarquablement préservée. Un relevé antérieur au débarquement figure déjà au dossier ; la synchronisation reste à vérifier."
+    "teaser": "PHOENIX : CARTOGRAPHIE INITIALE\nLes cartes confirment une biosphère tempérée remarquablement préservée. Un relevé antérieur au débarquement figure déjà au dossier ; la synchronisation reste à vérifier."
    },
    {
     "id": "phoenix-1",
@@ -105,7 +105,7 @@
     ],
     "rules": "Votre Détachement Principal gagne un Choix de Support. Ce Choix ne peut servir qu'à sélectionner une unité d'Apothicaire.",
     "nature": "",
-    "teaser": "PHOENIX — REQUÊTE DU SERVICE MÉDICAL\nLe maître apothicaire Asclépios demande l’accès à plusieurs pièces récupérées sur place. Le détail de sa requête est réservé au commandement."
+    "teaser": "PHOENIX : REQUÊTE DU SERVICE MÉDICAL\nLe maître apothicaire Asclépios demande l’accès à plusieurs pièces récupérées sur place. Le détail de sa requête est réservé au commandement."
    },
    {
     "id": "phoenix-2",
@@ -119,7 +119,7 @@
     ],
     "rules": "",
     "nature": "Laboratoire génétique (type ρ)",
-    "teaser": "PHOENIX — ACCÈS SOUTERRAIN\nUne entrée dissimulée sous la végétation conduit à un complexe intact. Plusieurs sections de son index ont été retirées."
+    "teaser": "PHOENIX : ACCÈS SOUTERRAIN\nUne entrée dissimulée sous la végétation conduit à un complexe intact. Plusieurs sections de son index ont été retirées."
    },
    {
     "id": "phoenix-3",
@@ -130,7 +130,7 @@
     "images": [],
     "rules": "Une unité Astartes de votre armée gagne la règle spéciale Expendable (1) (Sacrifiable (1)).",
     "nature": "",
-    "teaser": "PHOENIX — NOTES DE LABORATOIRE\nLe journal clinique décrit des essais menés selon un protocole dont certains termes sont absents des glossaires locaux."
+    "teaser": "PHOENIX : NOTES DE LABORATOIRE\nLe journal clinique décrit des essais menés selon un protocole dont certains termes sont absents des glossaires locaux."
    },
    {
     "id": "phoenix-4",
@@ -141,7 +141,7 @@
     "images": [],
     "rules": "Tous les Choix de Troupes de votre Détachement Principal sont des Choix Principaux (comme pour les Primarques).",
     "nature": "",
-    "teaser": "PHOENIX — TRANSMISSION D’ASCLÉPIOS\nUne correspondance entre plusieurs fragments vient d’être relevée. Asclépios demande que les originaux soient conservés sans correction."
+    "teaser": "PHOENIX : TRANSMISSION D’ASCLÉPIOS\nUne correspondance entre plusieurs fragments vient d’être relevée. Asclépios demande que les originaux soient conservés sans correction."
    }
   ]
  },
@@ -157,14 +157,14 @@
     "id": "scorpius-0",
     "threshold": 1,
     "label": "Premier contact",
-    "title": "Rapport de reconnaissance — Plaines vitrifiées",
+    "title": "Rapport de reconnaissance : Plaines vitrifiées",
     "fluff": "Depuis l’espace, aucune trace de civilisation n’est visible. Une analyse suborbitale nous a permis de quadriller la planète en différents quadrants, qu’il nous faudra approcher individuellement tant les conditions atmosphériques sont épouvantables.",
     "images": [
      "/img/scorpius-world.jpg"
     ],
     "rules": "",
     "nature": "",
-    "teaser": "SCORPIUS IV — GÉOMÉTRIE DES CRATÈRES\nLes impacts suivent une distribution trop régulière pour être attribuée aux seuls combats. Les équipes demandent l’accès au secteur central.",
+    "teaser": "SCORPIUS IV : GÉOMÉTRIE DES CRATÈRES\nLes impacts suivent une distribution trop régulière pour être attribuée aux seuls combats. Les équipes demandent l’accès au secteur central.",
     "shared": true
    },
    {
@@ -187,7 +187,7 @@
     "images": [],
     "rules": "Une caisse contient une grenade vortex, matériel dont la détention est proscrite par décret impérial. Les scellés ont été rompus de l'intérieur. Le Magos demande que l'arme soit isolée et que l'inventaire reste classifié.\n\nDotation : le gagnant du lot disposera de Grenades Vortex dans la suite de la campagne. Les détails lui sont remis en main propre par les organisateurs.",
     "nature": "",
-    "teaser": "SCORPIUS IV — CAISSE SOUS SCELLÉS\nUne caisse porte le sceau de l’Ordonnance impériale et un inventaire incomplet. Son ouverture reste soumise au contrôle du commandement.",
+    "teaser": "SCORPIUS IV : CAISSE SOUS SCELLÉS\nUne caisse porte le sceau de l’Ordonnance impériale et un inventaire incomplet. Son ouverture reste soumise au contrôle du commandement.",
     "prize": "Des Grenades Vortex (lot pour un seul joueur, tiré au sort)"
    },
    {
@@ -199,7 +199,7 @@
     "images": [],
     "rules": "Espionnage (le joueur peut récupérer une info narrative d’un palier inférieur ou égal d’une autre planète)",
     "nature": "",
-    "teaser": "SCORPIUS IV — SIGNAL SOUS LE BASALTE\nUn poste de mesure a transmis une courte séquence après sa remise sous tension. Les coordonnées associées ne figurent pas sur les cartes.",
+    "teaser": "SCORPIUS IV : SIGNAL SOUS LE BASALTE\nUn poste de mesure a transmis une courte séquence après sa remise sous tension. Les coordonnées associées ne figurent pas sur les cartes.",
     "prize": "Tu peux choisir une info sur une planète pour un palier jusqu'au palier 3. (lot pour un seul joueur, tiré au sort)"
    },
    {
@@ -229,7 +229,7 @@
     "id": "cancer-0",
     "threshold": 1,
     "label": "Premier contact",
-    "title": "Rapport de reconnaissance — Chantiers fracturés",
+    "title": "Rapport de reconnaissance : Chantiers fracturés",
     "shared": true,
     "fluff": "À partir du spatioport, il est possible de rayonner autour de la planète pour l’explorer facilement. Plusieurs stations d’observation sont présentes en orbite mais ne sont qu’un maigre réconfort vis-à-vis de l’orbite blafarde de l’anomalie Warp qui balafre le ciel. Ce monde me donne la chair de poule.",
     "images": [
@@ -238,7 +238,7 @@
     ],
     "rules": "",
     "nature": "Monde hostile (type δτ)",
-    "teaser": "CANCER — ALERTE DE NAVIGATION\nUne perturbation demeure au-dessus des cales sèches. Les relevés d’approche et les cartes impériales ne décrivent pas le même relief."
+    "teaser": "CANCER : ALERTE DE NAVIGATION\nUne perturbation demeure au-dessus des cales sèches. Les relevés d’approche et les cartes impériales ne décrivent pas le même relief."
    },
    {
     "id": "cancer-1",
@@ -249,7 +249,7 @@
     "images": [],
     "rules": "Bonus Legions Imperialis (Baie de Chargement de véhicules super-lourds). Bonus aéronefs (pas de malus au jet de Réserves dus aux Affectations de Combat successives)",
     "nature": "Monde hostile (type δτ) – (chantiers navals)",
-    "teaser": "CANCER — DÉPÔT K-04\nUne voûte intacte a été ouverte sous les chantiers. Les équipes inventorient son contenu avant toute redistribution."
+    "teaser": "CANCER : DÉPÔT K-04\nUne voûte intacte a été ouverte sous les chantiers. Les équipes inventorient son contenu avant toute redistribution."
    },
    {
     "id": "cancer-2",
@@ -262,7 +262,7 @@
     ],
     "rules": "Le Land Speeder Tempest est jouable (dans un hangar).\n\nDotation : le gagnant du lot pourra jouer le Land Speeder Tempest dans la suite de la campagne. Les plans et détails lui sont remis en main propre par les organisateurs.",
     "nature": "",
-    "teaser": "CANCER — JOURNAL DU HANGAR H-12\nLes registres de maintenance indiquent qu’un appareil attend ici depuis plus longtemps que ne le permettent les archives du chantier.",
+    "teaser": "CANCER : JOURNAL DU HANGAR H-12\nLes registres de maintenance indiquent qu’un appareil attend ici depuis plus longtemps que ne le permettent les archives du chantier.",
     "prize": "Blueprint du Land Speeder Tempest, puis Land Speeder Tempest (lot pour un seul joueur, tiré au sort)"
    },
    {
@@ -274,7 +274,7 @@
     "images": [],
     "rules": "",
     "nature": "",
-    "teaser": "CANCER — INVENTAIRE REPRIS\nLes cartes nomment des chantiers, mais aucune infrastructure lourde n'a été retrouvée. Les reliques abondent au point que les équipes doivent reprendre leur inventaire."
+    "teaser": "CANCER : INVENTAIRE REPRIS\nLes cartes nomment des chantiers, mais aucune infrastructure lourde n'a été retrouvée. Les reliques abondent au point que les équipes doivent reprendre leur inventaire."
    },
    {
     "id": "cancer-4",
@@ -287,7 +287,7 @@
     ],
     "rules": "Dotation : le gagnant du lot pourra jouer le Stormraven dans la suite de la campagne. Les plans et détails lui sont remis en main propre par les organisateurs.",
     "nature": "",
-    "teaser": "CANCER — CALE SÈCHE 9\nUne coque a été repérée sous les décombres, toujours retenue par ses berceaux. Le rapport d’état est en cours de vérification.",
+    "teaser": "CANCER : CALE SÈCHE 9\nUne coque a été repérée sous les décombres, toujours retenue par ses berceaux. Le rapport d’état est en cours de vérification.",
     "prize": "Un Stormraven (lot pour un seul joueur, tiré au sort)"
    }
   ],
@@ -305,13 +305,13 @@
     "id": "unicornis-0",
     "threshold": 1,
     "label": "Premier contact",
-    "title": "Rapport de reconnaissance — Steppes du Continent Sud",
+    "title": "Rapport de reconnaissance : Steppes du Continent Sud",
     "shared": true,
     "fluff": "PIÈCE JOINTE : compte rendu d'insertion et carte des onze complexes industriels.\n\nLes vents dégagent les lignes de vue sur les steppes. Onze installations sont réparties de façon régulière sur le continent sud. Au moins trois sont défendues par des serviteurs en protocole Protector. Pertes estimées à 24 % lors des approches précédentes ; chaque tentative devra être préparée avec soin.",
     "images": [],
     "rules": "",
     "nature": "",
-    "teaser": "UNICORNIS — RELEVÉ DES STEPPES\nPlusieurs complexes ponctuent le sud selon une distribution presque régulière. Les manifestes de construction disponibles n’en mentionnent aucun."
+    "teaser": "UNICORNIS : RELEVÉ DES STEPPES\nPlusieurs complexes ponctuent le sud selon une distribution presque régulière. Les manifestes de construction disponibles n’en mentionnent aucun."
    },
    {
     "id": "unicornis-1",
@@ -324,7 +324,7 @@
     ],
     "rules": "Dotation : le gagnant du lot pourra jouer le Repulsor dans la suite de la campagne. Les plans et détails lui sont remis en main propre par les organisateurs.",
     "nature": "",
-    "teaser": "UNICORNIS — ARCHIVE DU COMPLEXE SUD-03\nUne chambre forte a livré des plans et des notes de correction. Les copies restent scellées au poste de commandement.",
+    "teaser": "UNICORNIS : ARCHIVE DU COMPLEXE SUD-03\nUne chambre forte a livré des plans et des notes de correction. Les copies restent scellées au poste de commandement.",
     "prize": "Un Repulsor (lot pour un seul joueur, tiré au sort)"
    },
    {
@@ -338,7 +338,7 @@
     ],
     "rules": "Dotation : le gagnant du lot pourra jouer le Razorback dans la suite de la campagne. Les plans et détails lui sont remis en main propre par les organisateurs.",
     "nature": "Monde féodal (type μ)",
-    "teaser": "UNICORNIS — CONTACT AU-DELÀ DES FORGES\nDes foyers et des sentiers ont été observés hors du périmètre industriel. Les équipes préparent une approche prudente.",
+    "teaser": "UNICORNIS : CONTACT AU-DELÀ DES FORGES\nDes foyers et des sentiers ont été observés hors du périmètre industriel. Les équipes préparent une approche prudente.",
     "prize": "Un Razorback (lot pour un seul joueur, tiré au sort)"
    },
    {
@@ -350,7 +350,7 @@
     "images": [],
     "rules": "",
     "nature": "",
-    "teaser": "UNICORNIS — EMPREINTE D’ARCHIVE\nUn sceau d’authentification a été relevé sur des pièces datées d’une période incompatible avec la campagne. Son propriétaire reste inconnu."
+    "teaser": "UNICORNIS : EMPREINTE D’ARCHIVE\nUn sceau d’authentification a été relevé sur des pièces datées d’une période incompatible avec la campagne. Son propriétaire reste inconnu."
    },
    {
     "id": "unicornis-4",
@@ -361,7 +361,7 @@
     "images": [],
     "rules": "Dotation : le gagnant du lot pourra jouer le Land Raider Redeemer dans la suite de la campagne. Les plans et détails lui sont remis en main propre par les organisateurs.",
     "nature": "",
-    "teaser": "UNICORNIS — COMPLEXE SUD-11\nLa dernière salle de stockage est restée sous atmosphère contrôlée. Les équipes en dressent l’inventaire sans déplacer les pièces.",
+    "teaser": "UNICORNIS : COMPLEXE SUD-11\nLa dernière salle de stockage est restée sous atmosphère contrôlée. Les équipes en dressent l’inventaire sans déplacer les pièces.",
     "prize": "Un Land Raider Redeemer (lot pour un seul joueur, tiré au sort)"
    }
   ],
@@ -379,13 +379,13 @@
     "id": "draco-0",
     "threshold": 1,
     "label": "Premier contact",
-    "title": "Rapport de reconnaissance — Flèches du Crépuscule",
+    "title": "Rapport de reconnaissance : Flèches du Crépuscule",
     "shared": true,
     "fluff": "PIÈCE JOINTE : rapport d'approche orbitale du système Draco.\n\nLa station de recherche est silencieuse, mais son alimentation auxiliaire fonctionne. Des lueurs ambrées filtrent par les fenêtres de l'observatoire. Les aurores de la haute atmosphère convergent vers la flèche centrale au lieu de suivre les pôles ; aucun appel n'a reçu de réponse.",
     "images": [],
     "rules": "",
     "nature": "",
-    "teaser": "DRACO — SILENCE DES FLÈCHES\nLa station auxiliaire conserve une alimentation stable et ses observatoires restent orientés vers le secteur. Aucun équipage ne figure au registre."
+    "teaser": "DRACO : SILENCE DES FLÈCHES\nLa station auxiliaire conserve une alimentation stable et ses observatoires restent orientés vers le secteur. Aucun équipage ne figure au registre."
    },
    {
     "id": "draco-1",
@@ -396,7 +396,7 @@
     "images": [],
     "rules": "",
     "nature": "",
-    "teaser": "DRACO — ANTENNES DES CRÊTES\nDes installations périphériques viennent d’être localisées. Leurs antennes couvrent plusieurs mondes, selon un plan absent des cartes."
+    "teaser": "DRACO : ANTENNES DES CRÊTES\nDes installations périphériques viennent d’être localisées. Leurs antennes couvrent plusieurs mondes, selon un plan absent des cartes."
    },
    {
     "id": "draco-2",
@@ -407,7 +407,7 @@
     "images": [],
     "rules": "",
     "nature": "",
-    "teaser": "DRACO — CHAMBRE D’ILLUMINATION\nLe chœur est resté à son poste. Le journal de service s’interrompt au milieu d’une phrase, sans signal d’évacuation."
+    "teaser": "DRACO : CHAMBRE D’ILLUMINATION\nLe chœur est resté à son poste. Le journal de service s’interrompt au milieu d’une phrase, sans signal d’évacuation."
    },
    {
     "id": "draco-3",
@@ -421,20 +421,20 @@
     ],
     "rules": "Les Démons de la Tempête de la Ruine deviennent jouables. La brèche leur est favorable et aggrave les Périls du Warp. Effets chiffrés : à appliquer selon les règles de la MC.",
     "nature": "",
-    "teaser": "DRACO — CHŒUR ASTROPATHIQUE\nLe chœur n'écoutait pas le système : il attendait une réponse. Les relevés rapprochent la route d'exploration de Draco de l'anomalie de Cancer."
+    "teaser": "DRACO : CHŒUR ASTROPATHIQUE\nLe chœur n'écoutait pas le système : il attendait une réponse. Les relevés rapprochent la route d'exploration de Draco de l'anomalie de Cancer."
    },
    {
     "id": "draco-4",
     "threshold": 250,
     "label": "Palier 4",
     "title": "Émission d'un signal-code inconnu. Code impérial",
-    "fluff": "PIÈCE JOINTE : transcription vox-astropathique, émission spontanée de la flèche centrale.\n\nASTROPATHE : Le phare vient de s'allumer. Le code nous est inconnu, mais l'en-tête d'authentification est impérial — Première Fondation.\n\nOPÉRATEUR : Réception confirmée. Écho longue portée détecté au-delà du système.\n\n[Fin de la transmission. Origine de l'écho non identifiée.]",
+    "fluff": "PIÈCE JOINTE : transcription vox-astropathique, émission spontanée de la flèche centrale.\n\nASTROPATHE : Le phare vient de s'allumer. Le code nous est inconnu, mais l'en-tête d'authentification est impérial, Première Fondation.\n\nOPÉRATEUR : Réception confirmée. Écho longue portée détecté au-delà du système.\n\n[Fin de la transmission. Origine de l'écho non identifiée.]",
     "images": [
      "/img/evidence/draco-signal-report-01.jpg"
     ],
     "rules": "",
     "nature": "",
-    "teaser": "DRACO — ÉMISSION AUTOMATIQUE\nLa flèche centrale vient d’émettre. La séquence a été authentifiée par un protocole impérial que nos services ne reconnaissent pas."
+    "teaser": "DRACO : ÉMISSION AUTOMATIQUE\nLa flèche centrale vient d’émettre. La séquence a été authentifiée par un protocole impérial que nos services ne reconnaissent pas."
    }
   ]
  },
@@ -458,7 +458,7 @@
     ],
     "rules": "",
     "nature": "Monde hostile (type δτ)",
-    "teaser": "LEO I — SIGNAL SOUS LA CENDRE\nUne antenne à demi enfouie continue d’émettre malgré l’orage solaire. La fréquence ne correspond à aucun canal de détresse recensé."
+    "teaser": "LEO I : SIGNAL SOUS LA CENDRE\nUne antenne à demi enfouie continue d’émettre malgré l’orage solaire. La fréquence ne correspond à aucun canal de détresse recensé."
    },
    {
     "id": "leo-0b",
@@ -466,7 +466,7 @@
     "label": "Premier contact",
     "title": "Fragment Vox Récupéré (Canal 44-Thêta)",
     "shared": true,
-    "fluff": "PIÈCE JOINTE : enregistrement récupéré sur une balise de secours, bande endommagée.\n\nÉCLAIREUR-SEPT : Les pylônes ne sont pas de simples ruines. L'auspex capte un cycle sous la vallée… un transpondeur, peut-être. Il pulse toutes les dix secondes.\n\nORBITE : Identifiez la signature et décrochez avant la prochaine éruption.\n\n[Parasite solaire — liaison rompue]",
+    "fluff": "PIÈCE JOINTE : enregistrement récupéré sur une balise de secours, bande endommagée.\n\nÉCLAIREUR-SEPT : Les pylônes ne sont pas de simples ruines. L'auspex capte un cycle sous la vallée… un transpondeur, peut-être. Il pulse toutes les dix secondes.\n\nORBITE : Identifiez la signature et décrochez avant la prochaine éruption.\n\n[Parasite solaire : liaison rompue]",
     "images": [],
     "rules": "",
     "nature": "",
@@ -483,7 +483,7 @@
     ],
     "rules": "Dotation : le gagnant du lot pourra jouer l'armure Mk VI dans la suite de la campagne. Les plans et détails lui sont remis en main propre par les organisateurs.",
     "nature": "",
-    "teaser": "LEO I — ABRI DANS LE BASALTE\nLes fouilles ont dégagé un ancien poste Astartes. Une plaque de données, intacte malgré la chaleur, attend son authentification.",
+    "teaser": "LEO I : ABRI DANS LE BASALTE\nLes fouilles ont dégagé un ancien poste Astartes. Une plaque de données, intacte malgré la chaleur, attend son authentification.",
     "prize": "Le plan de l'armure Mk VI (lot pour un seul joueur, tiré au sort)"
    },
    {
@@ -498,7 +498,7 @@
     ],
     "rules": "Dotation : le gagnant du lot pourra jouer l'armure Mk VII dans la suite de la campagne. Les plans et détails lui sont remis en main propre par les organisateurs.",
     "nature": "",
-    "teaser": "LEO I — DONNÉES DE L’ARMURERIE\nLes râteliers sont vides ; les systèmes de stockage ont conservé leurs archives. Le service d’authentification signale une référence inconnue.",
+    "teaser": "LEO I : DONNÉES DE L’ARMURERIE\nLes râteliers sont vides ; les systèmes de stockage ont conservé leurs archives. Le service d’authentification signale une référence inconnue.",
     "prize": "Le plan de l'armure Mk VII (lot pour un seul joueur, tiré au sort)"
    },
    {
@@ -510,7 +510,7 @@
     "images": [],
     "rules": "",
     "nature": "",
-    "teaser": "LEO I — ÉCART CHRONOMÉTRIQUE\nLes chronomètres d’une chambre close ne s’accordent pas. Tous ont perdu le même intervalle, malgré des mécanismes distincts."
+    "teaser": "LEO I : ÉCART CHRONOMÉTRIQUE\nLes chronomètres d’une chambre close ne s’accordent pas. Tous ont perdu le même intervalle, malgré des mécanismes distincts."
    },
    {
     "id": "leo-4",
@@ -524,7 +524,7 @@
     ],
     "rules": "",
     "nature": "Monde-forteresse Astartes",
-    "teaser": "LEO I — POSITION FORTIFIÉE\nUne structure de grande taille a été confirmée dans les canyons. Ses batteries restent actives ; l’escadrille a interrompu son approche."
+    "teaser": "LEO I : POSITION FORTIFIÉE\nUne structure de grande taille a été confirmée dans les canyons. Ses batteries restent actives ; l’escadrille a interrompu son approche."
    }
   ],
   "fx": "solar",

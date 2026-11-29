@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Bilan des paliers</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Cinzel";font-weight:600;font-display:swap;src:url(/fonts/cinzel-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Cinzel";font-weight:700;font-display:swap;src:url(/fonts/cinzel-latin-700-normal.woff2) format("woff2")}
+:root{--mono:"JetBrains Mono",Consolas,"Cascadia Mono",Menlo,monospace;--cyan:#7AD7F0;--rule:#2a2330;--display:"Cinzel",Georgia,serif;--bg:#0b0a0d;--panel:#16131a;--line:#4a3d2a;--gold:#c9a96a;--text:#e7dcc4;--dim:#a99c83;--ly:#e6c36a;--rn:#e0605f;--ok:#7fd08a}
+:root[data-theme="light"]{--bg:#f4ecd8;--panel:#fffaf0;--line:#b9a37a;--gold:#7a5a1a;--text:#2a2218;--dim:#6b5d44;--ly:#8a6a12;--rn:#a8322f;--ok:#2f7a3b}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f4ecd8;--panel:#fffaf0;--line:#b9a37a;--gold:#7a5a1a;--text:#2a2218;--dim:#6b5d44;--ly:#8a6a12;--rn:#a8322f;--ok:#2f7a3b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 Georgia,"Times New Roman",serif}
+a{color:var(--gold)}
+header{padding:16px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between}
+header h1{margin:0;font:700 clamp(20px,4vw,28px) var(--display);letter-spacing:.06em;color:var(--gold)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);align-items:center;position:sticky;top:0;background:var(--bg);z-index:5}
+button,select{font:600 13px var(--display);letter-spacing:.06em;color:var(--text);background:var(--panel);border:1px solid var(--line);padding:6px 12px;cursor:pointer}
+button:hover,select:hover,button:focus-visible{border-color:var(--gold);color:var(--gold)}
+.sum{color:var(--dim);font-size:14px;margin-left:auto}
+main{max-width:980px;margin:0 auto;padding:14px 16px 60px}
+#msg{padding:40px 16px;text-align:center;color:var(--dim)}
+details{border:1px solid var(--line);background:var(--panel);margin:10px 0}
+details>summary{cursor:pointer;padding:10px 12px;list-style:none;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"▸";color:var(--gold);width:1em}
+details[open]>summary::before{content:"▾"}
+details.planet>summary{font:700 18px var(--display);letter-spacing:.06em;color:var(--gold)}
+details.planet>summary .meta{font:14px Georgia,serif;letter-spacing:0;color:var(--dim)}
+details.tier{margin:6px 10px;background:transparent}
+details.tier>summary{font-size:15px}
+.thr{font:700 13px var(--display);color:var(--dim);min-width:3.2em}
+.badge{font:600 11px var(--display);letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line);padding:1px 8px}
+.badge.ly{color:var(--ly);border-color:var(--ly)}.badge.rn{color:var(--rn);border-color:var(--rn)}.badge.open{color:var(--ok);border-color:var(--ok)}.badge.no{color:var(--dim)}
+.lot{color:var(--gold);font-size:13px}
+.body{padding:4px 14px 12px 28px}
+.doc{border-left:2px solid var(--line);padding:2px 0 2px 10px;margin:8px 0}
+.doc h4{margin:0 0 2px;font:600 12px var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.doc h4 span{color:var(--dim);font-weight:400;text-transform:none;letter-spacing:0;font-family:Georgia,serif}
+.doc p{margin:0;white-space:pre-wrap}
+.doc img{display:block;max-width:260px;height:auto;border:1px solid var(--line);margin-top:4px}
+.gauge{font:14px Georgia,serif}
+.ly{color:var(--ly)}.rn{color:var(--rn)}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+/* the documents as the players read them (same look as the reader of the console) */
+.vox{font-family:Consolas,'Courier New',monospace;font-size:13px;color:var(--gold);margin:3px 0;line-height:1.45}
+.noise{color:var(--cyan);text-shadow:0 0 6px #7AD7F055}
+.reader.doc-audio .fluff{font-family:var(--mono);font-size:13px;color:#b8e6c8;background:rgba(0,30,20,.35);border-left-color:#5fb98a;text-shadow:0 0 6px rgba(95,185,138,.35)}
+.reader.doc-audio .attach b::before{content:"◉ "}
+.reader.doc-tech .fluff{font-family:var(--mono);font-size:13px;border-left-color:#78aaff;background-image:linear-gradient(rgba(120,170,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(120,170,255,.09) 1px,transparent 1px);background-size:18px 18px}
+.reader.doc-tech .attach b::before{content:"▤ "}
+.reader.doc-memo .fluff{position:relative;border-left-style:dashed;padding-top:20px}
+.reader.doc-memo .fluff::before{content:"CONFIDENTIEL";position:absolute;right:6px;top:2px;font:700 10px var(--display);letter-spacing:.22em;color:#e0452f;border:1px solid #e0452f;padding:1px 6px;transform:rotate(-4deg);opacity:.85}
+.reader.doc-alert .attach{border-color:#e0452f;color:#ffb3a8}.reader.doc-alert .attach b{color:#ff6a55}.reader.doc-alert .attach b::before{content:"▲ "}
+.reader.doc-alert .fluff{border-left-color:#e0452f;background:rgba(120,20,10,.22)}
+.reader.doc-parch .fluff{font-family:Georgia,serif;font-style:italic;font-size:15.5px;text-align:center;border-left:0;border-top:1px solid var(--th-b,var(--line));border-bottom:1px solid var(--th-b,var(--line));background:rgba(214,180,120,.07);padding:12px 14px}
+.reader .head{border-bottom:1px solid var(--rule);padding-bottom:8px;margin-bottom:10px}.reader .meta{font-size:13px;color:var(--dim)}.reader h2{margin:6px 0 2px}
+.reader .fluff{white-space:pre-wrap;margin:10px 0;padding-left:10px;border-left:2px solid var(--line);font-size:14.5px;line-height:1.55}
+.reader img{max-width:100%;display:block;margin:8px 0;border:1px solid var(--line)}
+.reader .box{border:1px solid var(--gold);padding:6px 8px;margin:8px 0;font-size:14px}.reader .box b{color:var(--gold)}
+.th-leo{--th:#e09f3e;--th-b:#e09f3e88;--th-g:#e09f3e22;--th-g2:#e09f3e10;--th-bg:rgba(58,29,10,.8)}
+.th-grus{--th:#7fd0b0;--th-b:#7fd0b088;--th-g:#7fd0b020;--th-g2:#7fd0b00e;--th-bg:rgba(10,40,32,.8)}
+.th-phoenix{--th:#9ee37a;--th-b:#9ee37a88;--th-g:#6fd6c322;--th-g2:#9ee37a10;--th-bg:rgba(14,40,22,.8)}
+.th-scorpius{--th:#c8b49c;--th-b:#9b7d62aa;--th-g:#c25a3a1c;--th-g2:#c8b49c0c;--th-bg:rgba(44,28,22,.8)}
+.th-cancer{--th:#c874e8;--th-b:#c874e888;--th-g:#a23ad03a;--th-g2:#c874e814;--th-bg:rgba(40,12,52,.82)}
+.th-unicornis{--th:#d98a4e;--th-b:#d98a4e88;--th-g:#d98a4e1e;--th-g2:#8a5a2c14;--th-bg:rgba(48,28,14,.8)}
+.th-draco{--th:#b8a8ff;--th-b:#b8a8ff88;--th-g:#8a6cff26;--th-g2:#f0b05a12;--th-bg:rgba(24,16,52,.82)}
+.reader[class*="th-"] h2{color:var(--th)}.reader[class*="th-"] .fluff{border-left-color:var(--th-b)}
+.reader .attach{font-size:12px;letter-spacing:.04em;color:var(--dim);border:1px dashed var(--th-b,var(--line));background:rgba(0,0,0,.28);padding:6px 9px;margin:0 0 10px;white-space:normal}
+.reader .attach b{font:600 11px var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--th,var(--gold))}.reader .attach b::before{content:"◈ "}
+.reader figure{margin:8px 0}.reader figure img{max-width:180px;max-height:140px;display:block;border:1px solid var(--line)}.reader figcaption{font-size:12px;color:var(--dim)}
+.reader{border:1px solid var(--th-b,var(--line));padding:10px 14px;margin:8px 0;background:rgba(0,0,0,.18)}
+.reader .head{margin-bottom:6px}.reader h2{font:700 18px var(--display);letter-spacing:.05em}
+.aud{font:600 11px var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin:10px 0 2px}
+.aud i{font-style:normal;text-transform:none;letter-spacing:0;font-family:Georgia,serif}
+</style>
+</head>
+<body>
+<header>
+  <h1>Bilan des paliers</h1>
+  <a href="/">← Retour à la console</a>
+</header>
+<div class="tools" id="tools" hidden>
+  <button id="open-all" type="button">Tout déplier</button>
+  <button id="close-all" type="button">Tout replier</button>
+  <select id="filter" aria-label="Filtrer les paliers">
+    <option value="">Tous les paliers</option>
+    <option value="won">Débloqués</option>
+    <option value="lost">Non débloqués</option>
+    <option value="ly">Débloqués par les Loyalistes</option>
+    <option value="rn">Débloqués par les Renégats</option>
+    <option value="lot">Avec un lot</option>
+  </select>
+  <span class="sum" id="sum"></span>
+</div>
+<main>
+  <div id="msg">Chargement…</div>
+  <div id="planets"></div>
+</main>
+<script>
+// Everything the admin knows about every tier of every planet, folded: who unlocked it (or nobody), the documents with their audience, the lots.
+// The data comes from the admin state; anybody else is refused by the server and sees nothing here.
+const $ = (s) => document.querySelector(s);
+const h = (tag, attrs = {}, ...kids) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) if (v !== undefined && v !== null && v !== false) { if (k === 'class') e.className = v; else e.setAttribute(k, v === true ? '' : v); }
+  for (const k of kids.flat()) if (k !== null && k !== undefined && k !== false) e.append(k.nodeType ? k : document.createTextNode(String(k)));
+  return e;
+};
+const SIDE = { loyalist: 'Loyalistes', renegade: 'Renégats' }, SIDEC = { loyalist: 'ly', renegade: 'rn' };
+const AUD = { contrib: 'contributeurs du camp', camp: 'tout le camp', all: 'tout le monde' };
+const DOC = { fluff: 'Document', image: 'Image', rule: 'Bonus', prize: 'Dotation acquise', reclass: 'Reclassement de la planète' };
+const TPL = { standard: '', vox: 'transcription vox', survey: 'rapport', tech: 'fiche technique', memo: 'mémorandum', alert: 'alerte', parch: 'parchemin', audio: 'audio' };
+
+let token = ''; try { token = localStorage.getItem('smg-token') || ''; } catch {}
+const say = (t) => { $('#msg').hidden = false; $('#msg').textContent = t; };
+
+async function load() {
+  if (!token) return say('Connecte-toi d’abord à la console en tant que Maître de Campagne, puis rouvre cette page.');
+  let s;
+  try {
+    const r = await fetch('/api/state', { headers: { 'X-Token': token } });
+    if (!r.ok) return say('Accès refusé : cette page est réservée au Maître de Campagne connecté.');
+    s = await r.json();
+  } catch { return say('Liaison impossible avec le cogitateur : réessaie dans un instant.'); }
+  if (s.role !== 'admin') return say('Cette page est réservée au Maître de Campagne.');
+  render(s);
+}
+
+
+// ---- the documents as the players read them (ported from the console) ----
+function docKind(fluff) {
+  const cap = (/^PIÈCE JOINTE :\s*(.+)$/m.exec(fluff || '') || [, ''])[1].toLowerCase();
+  if (/enregistrement|vox|transmission|émission|journal de bord/.test(cap)) return 'audio';
+  if (/alerte|quarantaine/.test(cap)) return 'alert';
+  if (/mémorandum|note personnelle|note de l|requête|confidentiel/.test(cap)) return 'memo';
+  if (/plans|schémas|fiche technique|inventaire|conception|archives extraites|chambre-forte/.test(cap)) return 'tech';
+  if (/feuillet|poème/.test(cap)) return 'parch';
+  return 'survey';
+}
+const KINDS = ['audio', 'tech', 'memo', 'alert', 'parch', 'survey'];
+function fluffNodes(text, vox) {
+  return String(text || '').split('\n').map((line) => {
+    const att = /^PIÈCE JOINTE :\s*(.+)$/.exec(line);
+    if (att) return h('div', { class: 'attach' }, h('b', {}, 'Pièce jointe'), ' ', att[1]);
+    const vis = /^VISUEL AJOUTÉ :\s*(.+)$/.exec(line);
+    if (vis) return h('div', { class: 'attach' }, h('b', {}, 'Visuel ajouté'), ' ', vis[1]);
+    if (!vox && !/^(\[\d\d:\d\d:\d\d\]|\+\+)/.test(line)) return h('div', {}, line || '\u00a0');
+    return h('div', { class: 'vox' }, line.split(/(\[\+\+[^\]]*\+\+\])/).map((p) => (p.startsWith('[++') ? h('span', { class: 'noise' }, p) : p)));
+  });
+}
+const cls = (d) => (d ? ' tpl-' + d.template + (d.cssClass ? ' w-' + d.cssClass : '') : '');
+function docView(d, lot) {
+  const c = cls(d);
+  if (d.type === 'fluff') return h('div', { class: 'fluff' + c }, fluffNodes(d.text, d.template === 'vox'));
+  if (d.type === 'image') return h('figure', { class: 'docimg' + c }, h('img', { src: d.url, alt: d.caption || '', loading: 'lazy' }), d.caption ? h('figcaption', {}, d.caption) : null);
+  if (d.type === 'prize') return h('div', { class: 'box' + c }, h('b', {}, '❖ Dotation acquise'), d.text ? h('div', {}, d.text) : null, h('div', { class: 'dim' }, !lot?.unlocked ? 'Tirage à venir' : lot.drawn ? 'Tirée au sort : ' + (lot.winnerReal || lot.winnerName) : 'Tirage à venir'));
+  if (d.type === 'reclass') return h('div', { class: 'box' + c }, h('b', {}, 'Reclassement de la planète'), h('div', {}, d.text));
+  return h('div', { class: 'box' + c }, h('b', {}, d.title || 'Bonus'), d.rule ? h('div', {}, h('i', {}, d.rule)) : null, d.text ? h('div', {}, d.text) : null);
+}
+// one tier as the reader of a player shows it: the theme of the world, the kind of the first document, then each document with its audience above
+function readerOf(p, t, lot) {
+  const first = (t.docs || []).find((d) => d.type === 'fluff');
+  const kind = KINDS.includes(first?.template) ? first.template : docKind(first?.text);
+  const el = h('div', { class: 'reader th-' + p.id + ' doc-' + kind },
+    h('div', { class: 'head' }, h('h2', {}, t.title || t.label), h('div', { class: 'meta' }, t.label)));
+  for (const d of t.docs || []) el.append(h('div', { class: 'aud' }, (DOC[d.type] || d.type), ' ', h('i', {}, '· ' + (AUD[d.audience] || d.audience))), docView(d, lot));
+  if (!(t.docs || []).length) el.append(h('p', { class: 'dim' }, '(aucun document)'));
+  return el;
+}
+
+function status(t, st) {
+  if (!st?.unlocked) return h('span', { class: 'badge no' }, 'Non débloqué');
+  if (st.winnerSide) return h('span', { class: 'badge ' + SIDEC[st.winnerSide] }, 'Débloqué par les ' + SIDE[st.winnerSide]);
+  const camps = (st.camps || []).map((c) => SIDE[c]).filter(Boolean);
+  return h('span', { class: 'badge open' }, 'Ouvert (total des deux camps)' + (camps.length ? ' : ' + camps.join(' et ') : ''));
+}
+
+function render(s) {
+  const status0 = Object.fromEntries(s.targets.filter((t) => t.kind === 'planet').map((t) => [t.id, t]));
+  const total = Object.fromEntries(s.targets.filter((t) => t.kind === 'gauge').map((t) => [t.id, t.total]));
+  const lots = Object.fromEntries((s.lots || []).map((l) => [l.tierId, l]));
+  const planets = s.config.targets.filter((t) => t.kind === 'planet');
+  let won = 0, all = 0, byLy = 0, byRn = 0;
+  const box = $('#planets'); box.replaceChildren();
+  for (const p of planets) {
+    const live = Object.fromEntries((status0[p.id]?.tiers || []).map((x) => [x.id, x]));
+    const tiers = [...p.tiers].sort((a, b) => a.threshold - b.threshold);
+    const got = tiers.filter((t) => live[t.id]?.unlocked).length;
+    won += got; all += tiers.length;
+    const el = h('details', { class: 'planet', 'data-planet': p.id },
+      h('summary', {}, p.name,
+        h('span', { class: 'meta' }, got + ' / ' + tiers.length + ' paliers'),
+        h('span', { class: 'meta gauge' }, h('span', { class: 'ly' }, 'Loyalistes ' + (total[p.id + '-loyalist'] ?? 0)), ' · ', h('span', { class: 'rn' }, 'Renégats ' + (total[p.id + '-renegade'] ?? 0)))));
+    for (const t of tiers) {
+      const st = live[t.id], lot = lots[t.id];
+      if (st?.winnerSide === 'loyalist') byLy++; else if (st?.winnerSide === 'renegade') byRn++;
+      const tag = !st?.unlocked ? 'lost' : st.winnerSide ? 'won ' + SIDEC[st.winnerSide] : 'won open';
+      const lotNode = lot ? h('span', { class: 'lot' }, !lot.unlocked ? '❖ lot non débloqué' : lot.drawn ? '❖ lot tiré : ' + (lot.winnerReal || lot.winnerName) : '❖ lot à tirer (' + lot.participants + ' participant' + (lot.participants > 1 ? 's' : '') + ')') : null;
+      el.append(h('details', { class: 'tier', 'data-tag': tag + (lot ? ' lot' : '') },
+        h('summary', {}, h('span', { class: 'thr' }, t.threshold), h('b', {}, t.label), ' ' + (t.title || ''), status(t, st), lotNode),
+        h('div', { class: 'body' }, readerOf(p, t, lot))));
+    }
+    box.append(el);
+  }
+  $('#msg').hidden = true; $('#tools').hidden = false;
+  $('#sum').textContent = won + ' / ' + all + ' paliers débloqués (Loyalistes : ' + byLy + ', Renégats : ' + byRn + ')';
+}
+
+$('#open-all').onclick = () => document.querySelectorAll('details').forEach((d) => { d.open = true; });
+$('#close-all').onclick = () => document.querySelectorAll('details').forEach((d) => { d.open = false; });
+$('#filter').onchange = (e) => {
+  const f = e.target.value;
+  const ok = (tag) => !f || (f === 'won' ? /\bwon\b/.test(tag) : f === 'lost' ? /\blost\b/.test(tag) : f === 'lot' ? /\blot\b/.test(tag) : new RegExp('\\b' + f + '\\b').test(tag));
+  document.querySelectorAll('details.tier').forEach((d) => { d.hidden = !ok(d.dataset.tag); });
+  document.querySelectorAll('details.planet').forEach((d) => { d.hidden = !!f && ![...d.querySelectorAll('details.tier')].some((x) => !x.hidden); if (f && !d.hidden) d.open = true; });
+};
+load();
+</script>
+</body>
+</html>

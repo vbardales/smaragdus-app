@@ -294,7 +294,7 @@ function view(role, me) {
     mine: me ? (t.kind === 'planet' ? ['loyalist', 'renegade'].reduce((n, side) => n + (me.alloc[gaugeOf(t, side)?.id] || 0), 0) : me.alloc[t.id] || 0) : 0,
     // players never learn the tiers nobody has unlocked yet, not even how many there are; unlocked ones show only the public label (never the threshold) and prize winner
     // (the report itself, rules and prize text go to the inbox of the contributors)
-    tiers: t.tiers.filter((pa) => isAdmin || (pa.unlocked && servedBy(me, pa))).map((pa) => (isAdmin ? { id: pa.id, threshold: pa.threshold, label: pa.label, title: pa.title, prize: pa.prize, unlocked: pa.unlocked, winnerSide: pa.winnerSide, winnerId: pa.winnerId, winnerName: pa.winnerName }
+    tiers: t.tiers.filter((pa) => isAdmin || (pa.unlocked && servedBy(me, pa))).map((pa) => (isAdmin ? { id: pa.id, threshold: pa.threshold, label: pa.label, title: pa.title, prize: pa.prize, unlocked: pa.unlocked, winnerSide: pa.winnerSide, winnerId: pa.winnerId, winnerName: pa.winnerName, camps: pa.camps || [] }
       : pa.unlocked ? { id: pa.id, label: pa.label, unlocked: true, winnerSide: pa.winnerSide, hasPrize: !!pa.prize, winnerName: pa.winnerName }
       : null)),
   }));
@@ -330,7 +330,7 @@ function view(role, me) {
     out.commentary = { provider: provider(), last: lastStatus };
     if (isAdmin) out.scribe = { prompts: S.scribePrompts || {}, defaults: { loyalist: defaultSystem('loyalist'), renegade: defaultSystem('renegade') }, last: lastSent };
     out.notes = S.notes || [];
-    out.lots = S.targets.filter((t) => t.kind === 'planet').flatMap((t) => t.tiers.filter((pa) => pa.prize).map((pa) => ({ planetId: t.id, planetName: t.name, tierId: pa.id, threshold: pa.threshold, label: pa.label, title: pa.title, prize: pa.prize, unlocked: !!pa.unlocked && !!pa.winnerSide, drawn: !!pa.winnerId, winnerName: pa.winnerName || null, participants: pa.unlocked && pa.winnerSide ? wheelEntries(t, pa).length : 0 })));
+    out.lots = S.targets.filter((t) => t.kind === 'planet').flatMap((t) => t.tiers.filter((pa) => pa.prize).map((pa) => ({ planetId: t.id, planetName: t.name, tierId: pa.id, threshold: pa.threshold, label: pa.label, title: pa.title, prize: pa.prize, unlocked: !!pa.unlocked && !!pa.winnerSide, drawn: !!pa.winnerId, winnerName: pa.winnerName || null, winnerReal: pa.winnerId ? S.players[pa.winnerId]?.name || null : null, participants: pa.unlocked && pa.winnerSide ? wheelEntries(t, pa).length : 0 })));
     out.comments = (S.comments || []).slice(-12).map(({ t, camp, author, text, planetId, subject, at }) => ({ t, camp, author, text, planetId, at, subject, label: subjectFor(subject)?.label || null }));
     out.players = Object.values(S.players).map((p) => ({ ...p, inbox: p.inbox.length, left: p.points - spent(p) }));
     out.config = { factions: S.factions, armies: S.armies, targets: S.targets.map(({ id, kind, name, specialty, nature, fx, multiplier, x, y, lbl, planetId, side, tiers }) => ({ id, kind, name, specialty, nature, fx, multiplier, x, y, lbl, planetId, side, tiers: tiers.map((pa) => ({ id: pa.id, threshold: pa.threshold, label: pa.label, title: pa.title, docs: docsOf(pa), teaser: pa.teaser, shared: pa.shared })) })) };

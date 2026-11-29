@@ -476,6 +476,17 @@ test('document audience: defaults by type, unknown values fall back, saved as ch
   assert.equal((await admin('PUT', '/api/admin/config', again)).status, 200);
 });
 
+test('the tier overview page: a static shell, the data only comes from the admin state', async () => {
+  const res = await fetch(base + '/bilan.html');
+  assert.equal(res.status, 200);
+  const html = await res.text();
+  assert.match(html, /Bilan des paliers/);
+  assert.ok(!/posteterra|ADMIN_PASSWORD|Karazantor|Malcador/.test(html), 'no data and no secret in the page itself');
+  const st = (await admin('GET', '/api/state')).json;
+  assert.ok(st.targets.filter((x) => x.kind === 'planet').every((x) => x.tiers.every((y) => Array.isArray(y.camps))), 'the admin state tells which camps opened a tier');
+  assert.equal((await api(roster[0].code, 'GET', '/api/state')).json.role === 'admin', false, 'a player does not get the admin state');
+});
+
 // ---------- unknown errors ----------
 test('a malformed request answers 400 in French, a server bug answers 500 without internals', async () => {
   const bad = await fetch(base + '/api/admin/config', { method: 'PUT', headers: { 'x-token': ADMIN, 'Content-Type': 'application/json' }, body: '{pas du json' });

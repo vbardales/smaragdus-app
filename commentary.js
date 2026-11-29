@@ -69,12 +69,12 @@ export function fallbackComment(kind, camp, planetName) {
 async function apiError(name, r) {
   const j = await r.json().catch(() => null);
   const why = String(j?.error?.message || '').replace(/\s+/g, ' ').slice(0, 160);
-  return `${name}: HTTP ${r.status}${why ? ' — ' + why : ''}`;
+  return `${name}: HTTP ${r.status}${why ? ': ' + why : ''}`;
 }
 
 async function askLlm(camp, facts, env) {
   const worlds = facts.worlds ? `\nÉtat des mondes (faits publics, ce que ton camp peut savoir) :\n${facts.worlds}` : '';
-  const system = `Tu es ${SCRIBES[camp].author}, chroniqueur de la campagne de Smaragdus dans l'univers Warhammer 30 000 (Hérésie d'Horus). Ton : ${SCRIBES[camp].tone}. Écris UN commentaire de 1 à 2 phrases courtes (240 caractères maximum, 18 mots par phrase au plus, sans subordonnées enchaînées), en français, comme une note dans ton journal. Ancre toujours ton commentaire dans Smaragdus : nomme un monde, une légion ou un détail précis tiré des informations fournies (jamais autre chose que ce qui t'est donné). Tu peux t'appuyer sur les événements récents pour réagir à ce qui vient de se passer. Varie tes tournures d'un commentaire à l'autre. Interdits : tout chiffre, nombre de points, nom de joueur (sauf ceux que l'organisateur nomme lui-même dans ses informations : tu peux alors les citer, comme les légions et les factions), révélation de contenu secret. Réponds uniquement par le texte du commentaire.${LORE ? `
+  const system = `Tu es ${SCRIBES[camp].author}, chroniqueur de la campagne de Smaragdus dans l'univers Warhammer 30 000 (Hérésie d'Horus). Ton : ${SCRIBES[camp].tone}. Écris UN commentaire de 1 à 2 phrases courtes (240 caractères maximum, 18 mots par phrase au plus, sans subordonnées enchaînées), en français, comme une note dans ton journal. Ancre toujours ton commentaire dans Smaragdus : nomme un monde, une légion ou un détail précis tiré des informations fournies (jamais autre chose que ce qui t'est donné). Tu peux t'appuyer sur les événements récents pour réagir à ce qui vient de se passer. Varie tes tournures d'un commentaire à l'autre. Interdits : tout tiret cadratin ou demi-cadratin (utilise une virgule, deux-points ou un point), tout chiffre, nombre de points, nom de joueur (sauf ceux que l'organisateur nomme lui-même dans ses informations : tu peux alors les citer, comme les légions et les factions), révélation de contenu secret. Réponds uniquement par le texte du commentaire.${LORE ? `
 
 Contexte (ne pas citer tel quel) :
 ${LORE}` : ''}`;
@@ -101,7 +101,7 @@ export async function comment({ kind, camp, planet, situation, events = [], note
   const event = { invest: `des renforts du camp ${side} arrivent sur ${planet?.name}`, grant: 'de nouveaux moyens parviennent aux combattants', focus: `l'organisateur te demande de donner ton avis sur ${focus || 'un sujet'}, en t'appuyant sur ce que tu sais du front et des informations de l'organisateur`, note: `des nouvelles du front viennent d'arriver à propos de ${planet?.name || 'la campagne'}`, tier: `le camp ${side} vient de franchir une étape de ses recherches sur ${planet?.name}, sans qu'on sache ce qu'il a trouvé`, power: `un pouvoir de légion a détruit des forces sur ${planet?.name}`, end: 'la campagne de Smaragdus vient de s\'achever : les investissements sont clos et les lots vont être attribués', idle: 'rien de notable, une pause dans les combats' }[kind] || 'rien de notable';
   let text = null, error = null;
   try { text = await askLlm(camp, { event, situation, events, notes, worlds }, env); } catch (e) { error = e.name === 'TimeoutError' ? 'délai dépassé' : e.message; console.error('Commentary:', error); }
-  text = String(text || '').replace(/\s+/g, ' ').trim().replace(/^["«]\s*|\s*["»]$/g, '');
+  text = String(text || '').replace(/\s*[—–]\s*/g, ', ').replace(/\s+/g, ' ').trim().replace(/^["«]\s*|\s*["»]$/g, '');
   let source = 'api';
   if (!text || /\d/.test(text) || text.length > 300) {
     if (text) error = 'texte refusé (chiffre ou trop long)';

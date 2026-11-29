@@ -281,6 +281,16 @@ function other(t, st, L, R) {
   const o = st.winnerSide === 'loyalist' ? 'renegade' : 'loyalist', reached = sides[o] >= t.threshold;
   return h('span', { class: 'badge ' + (reached ? 'open' : 'no') }, reached ? 'Les ' + SIDE[o] + ' l’ont aussi atteint (' + sides[o] + ' / ' + t.threshold + ')' : 'Les ' + SIDE[o] + ' ne l’ont pas atteint (' + sides[o] + ' / ' + t.threshold + ')');
 }
+// the state of a tier for each camp, said plainly: who opened it first, and whether the other camp reached it too (totals against the threshold)
+function campBadges(t, st, L, R) {
+  const tot = { loyalist: L, renegade: R };
+  if (!st?.unlocked || !st.winnerSide) return [status(t, st), other(t, st, L, R)];
+  const first = st.winnerSide, second = first === 'loyalist' ? 'renegade' : 'loyalist', reached = tot[second] >= t.threshold;
+  return [
+    h('span', { class: 'badge ' + SIDEC[first], title: 'Le premier camp à avoir atteint le seuil' }, SIDE[first] + ' : débloqué en premier (' + tot[first] + ' / ' + t.threshold + ')'),
+    h('span', { class: 'badge ' + (reached ? 'open' : 'no') }, SIDE[second] + ' : ' + (reached ? 'débloqué aussi' : 'pas atteint') + ' (' + tot[second] + ' / ' + t.threshold + ')'),
+  ];
+}
 function status(t, st) {
   if (!st?.unlocked) return h('span', { class: 'badge no' }, 'Non débloqué');
   if (st.winnerSide) return h('span', { class: 'badge ' + SIDEC[st.winnerSide] }, 'Débloqué en premier par les ' + SIDE[st.winnerSide]);
@@ -310,7 +320,7 @@ function render(s) {
       const tag = !st?.unlocked ? 'lost' : st.winnerSide ? 'won ' + SIDEC[st.winnerSide] : 'won open';
       const lotNode = lot ? h('span', { class: 'lot' }, !lot.unlocked ? '❖ lot non débloqué' : lot.drawn ? '❖ lot tiré : ' + (lot.winnerReal || lot.winnerName) : '❖ lot à tirer (' + lot.participants + ' participant' + (lot.participants > 1 ? 's' : '') + ')') : null;
       el.append(h('details', { class: 'tier', 'data-key': 't:' + t.id, 'data-tag': tag + (lot ? ' lot' : '') },
-        h('summary', {}, h('span', { class: 'thr' }, t.threshold), h('b', {}, t.label), ' ' + (t.title || ''), status(t, st), other(t, st, total[p.id + '-loyalist'] ?? 0, total[p.id + '-renegade'] ?? 0), lotNode),
+        h('summary', {}, h('span', { class: 'thr' }, t.threshold), h('b', {}, t.label), ' ' + (t.title || ''), ...campBadges(t, st, total[p.id + '-loyalist'] ?? 0, total[p.id + '-renegade'] ?? 0), lotNode),
         h('div', { class: 'body' }, lotActions(p, t, lot), readerOf(p, t, lot))));
     }
     box.append(el);

@@ -424,6 +424,21 @@ test('register: the whole history is kept and searchable on the server, the page
   assert.equal((await api(roster[0].code, 'GET', '/api/admin/log')).status, 403, 'admin only');
 });
 
+test('visitors see the points of each camp and legion (assigned or not), never of a one-player legion', async () => {
+  const pub = (await api('', 'GET', '/api/public')).json;
+  const st = (await admin('GET', '/api/state')).json;
+  for (const side of ['loyalist', 'renegade']) {
+    const camp = pub.camps.find((x) => x.id === side);
+    const fixed = st.players.filter((p) => st.factions.find((f) => f.id === p.factionId)?.gauge === side);
+    assert.equal(camp.points, fixed.reduce((n, p) => n + p.points, 0), 'camp total of ' + side);
+  }
+  for (const l of pub.legions) {
+    const mine = st.players.filter((p) => p.army === l.name);
+    if (mine.length < 2) assert.equal(l.points, null, l.name + ' hidden');
+    else assert.equal(l.points, mine.reduce((n, p) => n + p.points, 0), l.name);
+  }
+});
+
 // ---------- unknown errors ----------
 test('a malformed request answers 400 in French, a server bug answers 500 without internals', async () => {
   const bad = await fetch(base + '/api/admin/config', { method: 'PUT', headers: { 'x-token': ADMIN, 'Content-Type': 'application/json' }, body: '{pas du json' });

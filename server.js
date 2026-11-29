@@ -402,7 +402,6 @@ function excerptsOf(t) {
 const slug = (s) => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const opinionsOfSubject = (key) => ['loyalist', 'renegade'].map((camp) => (S.comments || []).filter((c) => c.subject === key && c.camp === camp).pop()).filter(Boolean).map((c) => ({ camp: c.camp, author: c.author, text: c.text, age: Math.floor((Date.now() - c.t) / 1000) }));
 function legionsOf(planets, events = []) {
-  const allSpent = Object.values(S.players).reduce((n, p) => n + spent(p), 0);
   return (S.armies || []).map((a) => {
     const players = Object.values(S.players).filter((p) => p.army === a.name);
     if (!players.length) return null;
@@ -412,12 +411,13 @@ function legionsOf(planets, events = []) {
       const pts = players.reduce((n, p) => n + ['loyalist', 'renegade'].reduce((m, side) => m + (p.alloc[gaugeOf(t, side)?.id] || 0), 0), 0);
       return pts > 0 ? { id: t.id, name: t.name, level: Math.min(3, Math.max(1, Math.ceil((3 * pts) / top))) } : null;
     }).filter(Boolean);
-    const mine = players.reduce((n, p) => n + spent(p), 0); // a share of everything invested, never a figure; hidden for a one-player legion
-    return { id: slug(a.name), name: a.name, side: sides.size === 1 ? [...sides][0] : null, share: players.length < 2 || !allSpent ? null : Math.round((mine / allSpent) * 100), planets: players.length < 2 ? [] : present, opinions: opinionsOfSubject('legion:' + slug(a.name)), history: historyFor(events, (e) => e.army === a.name) };
+    const pts = players.reduce((n, p) => n + p.points, 0); // all the points of its players, assigned or not; hidden for a one-player legion (it would be his own score)
+    return { id: slug(a.name), name: a.name, side: sides.size === 1 ? [...sides][0] : null, points: players.length < 2 ? null : pts, planets: players.length < 2 ? [] : present, opinions: opinionsOfSubject('legion:' + slug(a.name)), history: historyFor(events, (e) => e.army === a.name) };
   }).filter(Boolean);
 }
 function campsOf(planets, events = []) {
   return ['loyalist', 'renegade'].map((side) => ({
+    points: Object.values(S.players).filter((p) => fixedSide(p) === side).reduce((n, p) => n + p.points, 0), // all the points of the camp's players, assigned or not
     id: side, name: SIDE_NAME[side], led: planets.filter((p) => p.lead === side).map((p) => p.name),
     tiers: planets.reduce((n, p) => n + p.flags[side], 0) ? (planets.reduce((n, p) => n + p.flags[side], 0) > 4 ? 'many' : 'some') : 'none',
     opinions: opinionsOfSubject('camp:' + side), history: historyFor(events, (e) => e.side === side),

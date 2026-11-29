@@ -110,6 +110,13 @@ function save() {
 }
 // scope: 'public' = every player, 'camp:<side>' = that camp's players (and the players without a fixed camp), a player id = that player (and admin), undefined = admin only
 const LOCK_NOTICE = 'Erreur : signal perdu. Pas de retour des équipes d’exploration. Réparation par communion avec l’Omnimessie en cours.'; // shown at each entry while the tiers are frozen
+// the same admin line repeated within two minutes is one line with a counter (the register number stays): an autosaving editor would spam it
+function logGrouped(text, scope) {
+  const prev = S.log.find((l) => l.scope === scope && l.text.startsWith(text) && Date.now() - l.t < 120_000);
+  const m = prev && /^ \(×(\d+)\)$/.exec(prev.text.slice(text.length));
+  if (prev && (prev.text === text || m)) { prev.text = `${text} (×${(m ? Number(m[1]) : 1) + 1})`; prev.t = Date.now(); }
+  else logEvt(text, scope);
+}
 let logClock = null; // set while the admin injects a line: the register then shows the hour he gave, as if it had passed
 // an admin line may carry the hour it is injected at (7 days back at most, never in the future)
 const atOf = (b) => (Number.isInteger(b?.at) && b.at <= Date.now() + 60_000 && b.at >= Date.now() - 7 * 864e5 ? b.at : null);
@@ -207,12 +214,15 @@ function settle(planet) {
 }
 // full report; it replaces a teaser the player already got
 function deliver(planet, pa, players) {
+  const got = [];
   for (const q of players) {
     const had = q.inbox.find((m) => m.tierId === pa.id);
     if (had && !had.teaser) continue;
     if (had) { delete had.teaser; had.t = Date.now(); } else q.inbox.push({ tierId: pa.id, targetId: planet.id, t: Date.now() });
-    logEvt(`Transmission reçue : ${planet.name} « ${pa.label} »`, q.id);
+    got.push(q.name);
   }
+  // one register line for all of them (admin only: the players read their transmission in their inbox)
+  if (got.length) logEvt(`Transmission reçue : ${planet.name} « ${pa.label} » : ${got.length} joueur${got.length > 1 ? 's' : ''} (${got.join(', ')})`);
 }
 // what the planet is taken to be: the nature of the highest unlocked tier that sets one, else its starting nature
 // Who is told about a tier: the players tied to a camp it served (the winner of a race tier, the camps that invested for a shared one), and
@@ -659,7 +669,7 @@ function applyConfig(b) {
     return { id: pa.id, threshold: Number(pa.threshold), label: str(pa.label), title: str(pa.title), docs, fluff: firstDoc(docs, 'fluff')?.text ?? '', images: docs.filter((d) => d.type === 'image').map((d) => d.url).filter(Boolean), rules: firstDoc(docs, 'rule')?.text ?? '', prize: firstDoc(docs, 'prize')?.text ?? '', nature: firstDoc(docs, 'reclass')?.text ?? '', teaser: str(pa.teaser), shared: !!pa.shared, unlocked: o?.unlocked ?? false, camps: o?.camps ?? [], winnerSide: o?.winnerSide ?? null, winnerId: o?.winnerId ?? null, winnerName: o?.winnerName ?? null };
   }) }));
   for (const t of S.targets) if (t.kind === 'planet') settle(t); // new thresholds or prizes can unlock tiers right away
-  logEvt('Configuration mise à jour');
+  logGrouped('Configuration mise à jour');
 }
 
 // Import of planets, in the format of seed-planets.json. Planets with a known id are updated, new ones are created with their two gauges,

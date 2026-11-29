@@ -404,6 +404,16 @@ test('planet totals are rounded down: a +25 % bonus never shows as a fraction', 
   assert.ok(st.targets.filter((x) => x.kind === 'gauge').every((g) => Number.isInteger(g.total)), 'every camp total is a whole number');
 });
 
+test('register: transmissions are one line for all players, repeated configuration saves one counter line', async () => {
+  const cfg = (await admin('GET', '/api/state')).json.config;
+  for (let i = 0; i < 3; i++) assert.equal((await admin('PUT', '/api/admin/config', cfg)).status, 200);
+  const log = (await admin('GET', '/api/state')).json.log;
+  const lines = log.filter((l) => /^Configuration mise à jour/.test(l.text));
+  assert.ok(lines.some((l) => /\(×[3-9]\)$/.test(l.text)), 'saves grouped with a counter');
+  assert.ok(!log.some((l) => l.scope && l.scope !== 'public' && !String(l.scope).startsWith('camp:') && /^Transmission reçue/.test(l.text)), 'no per-player transmission line');
+  assert.ok(!log.some((l) => /^Extrait intercepté/.test(l.text)), 'no more teaser lines');
+});
+
 // ---------- unknown errors ----------
 test('a malformed request answers 400 in French, a server bug answers 500 without internals', async () => {
   const bad = await fetch(base + '/api/admin/config', { method: 'PUT', headers: { 'x-token': ADMIN, 'Content-Type': 'application/json' }, body: '{pas du json' });

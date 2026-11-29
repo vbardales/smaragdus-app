@@ -99,6 +99,10 @@ Last update: 2026-11-29.
 - [x] Ambient map effects for the special zones: slow dust glint around the asteroid belt, lensing waves at the gravity anomaly, a quiet beacon at the minefield, and a faint rotating pulse at the Warp rift. Decorative only; hidden by the map-effects toggle and frozen under reduced motion. Details in `docs/MAP-ZONE-FX.md`.
 - [x] Observer stacking: isolate the map's animated layers so planets and zone effects cannot paint over the chronicle messages.
 
+## Mini-jeu arcade de pilotage (proposition)
+
+- [?] Depuis la carte zoomée, cliquer un vaisseau ou une installation de son camp ouvre un mini-jeu temps réel : pilotage au clavier (flèches + Espace) ou, sur mobile, joystick semi-transparent et bouton de tir. Un appareil en vol combat les cibles aériennes ; une unité au sol défend la planète contre vaisseaux, capsules et unités de surface. Les ennemis détruits rapportent des points de mini-jeu, les alliés détruits en retirent ; la partie s'arrête à zéro vie. Joueur identifié : utiliser son nom existant ; visiteur : demander un nom et le classer « Piétaille », sans grade. Hall of Fame limité aux X meilleurs scores. Par défaut, score arcade séparé des points de campagne. Taille du Hall of Fame, barème, vies et visibilité des noms restent à décider. Détail : `docs/MINI-JEU-ARCADE.md`.
+
 ## Lots (prize draws, one winner each; a wheel page is planned)
 
 - [x] Known lots: Leo 45 = Blueprint armure Mk VI, Leo 105 = Blueprint armure Mk VII, Unicornis 80 = Razorback, Unicornis 330 = Land Raider Redeemer. In `seed-planets.json` (`prize`).

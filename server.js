@@ -130,7 +130,7 @@ const sideTotal = (planet, side) => {
   const g = gaugeOf(planet, side);
   if (!g) return 0;
   const sum = Object.values(S.players).reduce((n, p) => n + ((p.alloc[g.id] || 0) - (p.against?.[g.id] || 0)) * (1 + planetBonus(p, planet) / 100), 0);
-  return Math.max(0, Math.round((sum * (planet.multiplier || 1) + (g.adjust || 0)) * 1e4) / 1e4); // g.adjust: correction typed by the admin
+  return Math.max(0, Math.floor(sum * (planet.multiplier || 1) + (g.adjust || 0) + 1e-6)); // rounded down: a legion bonus (+25 %) must not show as a fraction; g.adjust: correction typed by the admin
 };
 const rawSide = (planet, side) => { const g = gaugeOf(planet, side), a = g?.adjust; if (g) g.adjust = 0; const n = sideTotal(planet, side); if (g) g.adjust = a; return n; };
 const fixedSide = (p) => { const g = faction(p)?.gauge; return g === 'loyalist' || g === 'renegade' ? g : null; }; // null: picks the camp at each investment

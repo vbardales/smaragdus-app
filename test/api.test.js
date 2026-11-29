@@ -397,6 +397,13 @@ test('scribe prompts: admin only, saved, empty means the default; reset with poi
   for (const q of roster) await give(q, 0);
 });
 
+test('planet totals are rounded down: a +25 % bonus never shows as a fraction', async () => {
+  const da = roster.find((q) => q.army === 'Dark Angels' && q.factionId === 'loyalist');
+  await give(da, 5); await invest(da, 'leo-loyalist', 5);
+  const st = (await admin('GET', '/api/state')).json;
+  assert.ok(st.targets.filter((x) => x.kind === 'gauge').every((g) => Number.isInteger(g.total)), 'every camp total is a whole number');
+});
+
 // ---------- unknown errors ----------
 test('a malformed request answers 400 in French, a server bug answers 500 without internals', async () => {
   const bad = await fetch(base + '/api/admin/config', { method: 'PUT', headers: { 'x-token': ADMIN, 'Content-Type': 'application/json' }, body: '{pas du json' });

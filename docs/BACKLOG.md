@@ -88,6 +88,12 @@ Last update: 2026-11-29.
 - [x] Eight micro-map unit sprites generated at `public/img/units/micro-map/` (squad, tank, gunship, artillery, bunker, drop pod, titan, relay).
 - [ ] Place micro-map sprites at 8–12 px in stable, sparse positions; review clutter and legibility on the live map.
 
+## Special zones on the map
+
+- [ ] Asteroid belt and minefields: each ship has a 5% chance of exploding once per crossing; after an explosion, a new ship appears beside Cancer's Warp anomaly.
+- [ ] Give the gravitational anomaly its own visible influence on passing trajectories. Keep it distinct from the Warp arrival, sun exclusion, asteroid belt, minefields and planet occlusion.
+- [ ] Define distinct visual cues for the Warp anomaly, gravity anomaly, sun, asteroid belt, minefields and planets; preserve readable planet labels above the fleet.
+
 ## Lots (prize draws, one winner each; a wheel page is planned)
 
 - [x] Known lots: Leo 45 = Blueprint armure Mk VI, Leo 105 = Blueprint armure Mk VII, Unicornis 80 = Razorback, Unicornis 330 = Land Raider Redeemer. In `seed-planets.json` (`prize`).

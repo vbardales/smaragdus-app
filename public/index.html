@@ -1733,7 +1733,7 @@ function buildEditor() {
       rule: () => [text(d, 'title', { placeholder: 'Titre', style: 'width:100%' }), area(d, 'text', { placeholder: 'Texte' }), h('div', { class: 'row' }, text(d, 'rule', { placeholder: 'Règle spéciale', style: 'flex:1' }), world(d))],
     })[d.type]();
     const add = h('select', {}, Object.entries(DOC_LABEL).map(([v, l]) => h('option', { value: v }, l)));
-    return h('div', { class: 'docs' }, h('p', { class: 'dim', style: 'margin:6px 0 2px' }, `Documents du palier (${pa.docs.length}) : chacun a son public (contributeurs du camp, tout le camp ou tout le monde)`),
+    return h('div', { class: 'docs' }, 
       pa.docs.map((d) => h('div', { class: 'doc' },
         h('div', { class: 'row', style: 'justify-content:space-between' }, h('b', {}, DOC_LABEL[d.type]), pick(d, 'audience', [['contrib', 'Contributeurs du camp'], ['camp', 'Tout le camp'], ['all', 'Tout le monde']]), h('button', { onclick: async () => { await inflight.catch(() => {}); const cur = draft.targets.flatMap((t) => t.tiers || []).find((x) => x.id === pa.id); if (cur) cur.docs = (cur.docs || []).filter((x) => x.id !== d.id); commit(true); }, title: 'Supprimer ce document' }, '✕')),
         ...fieldsOf(d))),
@@ -1745,7 +1745,6 @@ function buildEditor() {
     [...t.tiers].sort((a, b) => a.threshold - b.threshold).map((pa) => fold(`${t.id}/${pa.id}`, h('details', { class: 'tier' },
       h('summary', {}, `${pa.threshold} pts : ${pa.label}${live(t.id, pa.id)?.unlocked ? ' ✓ remporté' : ''}`),
       h('div', { class: 'row' }, text(pa, 'label', { placeholder: 'Nom du palier', style: 'width:140px' }), text(pa, 'title', { placeholder: 'Titre du document pour les contributeurs', style: 'flex:1' })),
-      flag(pa, 'shared', 'Premier contact : pas de course, le palier s’ouvre avec le total des deux camps (chaque document garde son audience)'),
       docEditor(pa)))))));
 
   // ---- part III: legion bonuses (one bonus at most: points on a planet, or a power) ----

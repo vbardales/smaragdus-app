@@ -231,7 +231,7 @@
     "label": "Premier contact",
     "title": "Rapport de reconnaissance — Chantiers fracturés",
     "shared": true,
-    "fluff": "PIÈCE JOINTE : alerte de navigation, approche du système Cancer.\n\nDéchirure résiduelle du Warp détectée en haute atmosphère. Les cartes anciennes signalent des chantiers navals, mais aucune infrastructure lourde n'est visible. Des fragments métalliques orbitent autour de la planète. Nous recommandons de suspendre les opérations de récupération jusqu'à identification de l'anomalie.",
+    "fluff": "À partir du spatioport, il est possible de rayonner autour de la planète pour explorer facilement la planète. Plusieurs stations d’observation sont présentes en orbite mais ne sont qu’un maigre réconfort vis-à-vis de l’orbite blafarde de l’anomalie Warp qui balafre le ciel. Ce monde me donne la chair de poule.",
     "images": [
      "/img/cancer-shipyards.jpg"
     ],
@@ -243,11 +243,11 @@
     "id": "cancer-1",
     "threshold": 30,
     "label": "Palier 1",
-    "title": "Bonus Legions Imperialis",
-    "fluff": "PIÈCE JOINTE : inventaire du dépôt blindé K-04, signé par les ingénieurs de récupération.\n\nLa voûte a résisté à l'onde de choc. À l'intérieur : véhicules légers, pièces détachées et documents de déploiement pour Legions Imperialis. Les étiquettes d'expédition indiquent que le matériel attendait une flotte de renfort qui n'est jamais arrivée.",
+    "title": "Un chantier naval",
+    "fluff": "Mes hommes ont découvert un chantier naval. Sa situation géographique paraît idéale pour accueillir les transports et le matériel lourd dont nous aurons besoin pour conquérir ce système",
     "images": [],
-    "rules": "",
-    "nature": "",
+    "rules": "Bonus Legions Imperialis (Baie de Chargement de véhicules super-lourds). Bonus aéronefs (pas de malus au jet de Réserves dus aux Affectation de Combat successives)",
+    "nature": "Monde hostile (type δτ) – (chantiers navals)",
     "teaser": "CANCER — DÉPÔT K-04\nUne voûte intacte a été ouverte sous les chantiers. Les équipes inventorient son contenu avant toute redistribution."
    },
    {
@@ -255,21 +255,21 @@
     "threshold": 70,
     "label": "Palier 2",
     "title": "Blueprint Land Speeder Tempest (dans un hangar)",
-    "fluff": "PIÈCE JOINTE : journal du hangar H-12 et schémas extraits de l'atelier.\n\nUn Land Speeder Tempest incomplet a été retrouvé dans les berceaux de maintenance. Les plans précisent l'assemblage et les réparations de campagne. La poussière recouvre les établis, mais les portes du hangar ont été forcées depuis l'intérieur.",
+    "fluff": "En explorant un des hangars du chantier, mon techno-prêtre est tombé presque par hasard sur les plans d’un aéronef Astartes léger. Un nouveau SCS serait à portée de main !",
     "images": [
      "/img/unicornis-tempest.webp"
     ],
-    "rules": "Dotation : le gagnant du lot pourra jouer le Land Speeder Tempest dans la suite de la campagne. Les plans et détails lui sont remis en main propre par les organisateurs.",
+    "rules": "Le Land Speeder Tempest est jouable (dans un hangar).\n\nDotation : le gagnant du lot pourra jouer le Land Speeder Tempest dans la suite de la campagne. Les plans et détails lui sont remis en main propre par les organisateurs.",
     "nature": "",
     "teaser": "CANCER — JOURNAL DU HANGAR H-12\nLes registres de maintenance indiquent qu’un appareil attend ici depuis plus longtemps que ne le permettent les archives du chantier.",
-    "prize": "Un Land Speeder Tempest (lot pour un seul joueur, tiré au sort)"
+    "prize": "Blueprint du Land Speeder Tempest, puis Land Speeder Tempest (lot pour un seul joueur, tiré au sort)"
    },
    {
     "id": "cancer-3",
     "threshold": 155,
     "label": "Palier 3",
     "title": "L'inventaire des absences",
-    "fluff": "PIÈCE JOINTE : rapport d'expertise des cales sèches.\n\nLes cartes impériales désignent ce secteur comme un chantier naval. Les équipes n'y trouvent pourtant ni cale, ni grue, ni fondation capable de porter une infrastructure lourde. Les relevés ne montrent pas non plus de destruction assez importante pour expliquer leur disparition. Les installations auraient-elles été démontées puis retirées du service ? Aucun registre de transfert ne l'atteste.\n\nÀ l'inverse, les équipes ont recensé une abondance de reliques, au point que leur première expertise en a surestimé le nombre et la diversité. Le second inventaire corrige plusieurs identifications : l'accumulation d'objets remarquables a orienté le jugement des spécialistes. Le rapport recommande de reprendre les conclusions sans présumer que chaque vestige appartient à un ensemble cohérent.",
+    "fluff": "Après mûre réflexion, l’hypothèse d’un chantier naval ne tient pas. Aucune infrastructure lourde n’a été découverte. Aucun atelier d’entretien n’est présent, et les dépôts de prométhéum n’ont jamais été utilisés (ils sont vides). Est-ce que tout cela a été retiré du service ? Et par qui ??",
     "images": [],
     "rules": "",
     "nature": "",

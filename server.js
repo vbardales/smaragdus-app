@@ -703,6 +703,11 @@ function importPlayers(list) {
     if (x.email !== undefined) fields.email = String(x.email).trim();
     if (x.discord !== undefined) fields.discord = String(x.discord).trim().slice(0, 60);
     if (x.army !== undefined) fields.army = String(x.army);
+    if (x.abilityUsed !== undefined) fields.abilityUsed = !!x.abilityUsed;
+    if (x.carry !== undefined) { // passive-power remainder per planet (0 or 1)
+      if (!x.carry || typeof x.carry !== 'object' || Array.isArray(x.carry)) throw new Error(`${name} : carry doit être un objet { planète: 0|1 }`);
+      fields.carry = Object.fromEntries(Object.entries(x.carry).map(([k, v]) => [k, int(v) ? 1 : 0]));
+    }
     if (x.points !== undefined) {
       const n = int(x.points);
       if (n < 0) throw new Error(`${name} : points négatifs impossibles`);
@@ -739,7 +744,7 @@ function importPlayers(list) {
     if (p) { Object.assign(p, fields); updated++; }
     else {
       const id = x.id && !S.players[x.id] ? String(x.id) : crypto.randomUUID();
-      p = S.players[id] = { id, factionId: 'neutral', fluffName: '', email: '', army: '', points: 0, ...fields, alloc: {}, abilityUsed: false, inbox: [] };
+      p = S.players[id] = { id, factionId: 'neutral', fluffName: '', email: '', army: '', points: 0, abilityUsed: false, ...fields, alloc: {}, inbox: [] };
       added++;
     }
     if (alloc) { // restored as such: no passive strike, no log line per investment; the tiers are settled once at the end
@@ -751,6 +756,49 @@ function importPlayers(list) {
   for (const pid of planets) { const pl = S.targets.find((t) => t.id === pid); if (pl) settle(pl); }
   logEvt(`Import de joueurs : ${added} ajouté${added > 1 ? 's' : ''}, ${updated} mis à jour`);
   return { added, updated };
+}
+
+// The state of the game itself, the other half of a full backup (the players, with points and assignments, come with import-players):
+// end of campaign, wheel and lots drawn, tiers won, corrections of the admin, register, chronicles. Everything is checked before anything is written.
+const plainList = (v, max, what) => { if (!Array.isArray(v) || v.length > max || v.some((x) => !x || typeof x !== 'object' || Array.isArray(x))) throw new Error(`game.${what} : liste d'objets attendue (${max} au plus)`); return structuredClone(v); };
+function importGame(g) {
+  if (!g || typeof g !== 'object' || Array.isArray(g)) throw new Error('game : objet attendu');
+  const tiers = new Map(S.targets.filter((t) => t.kind === 'planet').flatMap((t) => t.tiers.map((pa) => [pa.id, pa])));
+  for (const [id, v] of Object.entries(g.gauges || {})) {
+    if (!S.targets.some((t) => t.id === id && t.kind === 'gauge')) throw new Error(`game.gauges : jauge inconnue (${id})`);
+    if (!Number.isFinite(Number(v))) throw new Error(`game.gauges.${id} : nombre attendu`);
+  }
+  for (const [id, st] of Object.entries(g.tiers || {})) {
+    if (!tiers.has(id)) throw new Error(`game.tiers : palier inconnu (${id})`);
+    if (st.winnerSide != null && !['loyalist', 'renegade'].includes(st.winnerSide)) throw new Error(`game.tiers.${id} : winnerSide invalide`);
+    if (st.winnerId != null && !S.players[st.winnerId]) throw new Error(`game.tiers.${id} : gagnant inconnu (${st.winnerId})`);
+    if (st.drawn != null && !(Array.isArray(st.drawn.entries) && Number.isInteger(st.drawn.winner) && st.drawn.entries[st.drawn.winner])) throw new Error(`game.tiers.${id} : tirage invalide`);
+  }
+  const log = g.log === undefined ? null : plainList(g.log, 200, 'log').map((l) => ({ n: int(l.n), t: int(l.t), text: String(l.text), scope: String(l.scope || 'public') }));
+  const comments = g.comments === undefined ? null : plainList(g.comments, 200, 'comments'), notes = g.notes === undefined ? null : plainList(g.notes, 30, 'notes');
+  if (g.wheel != null && !(Array.isArray(g.wheel.entries) && Number.isInteger(g.wheel.winner) && g.wheel.entries[g.wheel.winner] && tiers.has(g.wheel.tierId))) throw new Error('game.wheel : roue invalide');
+  // ---- checked: apply
+  for (const [id, v] of Object.entries(g.gauges || {})) S.targets.find((t) => t.id === id).adjust = Number(v);
+  for (const [id, st] of Object.entries(g.tiers || {})) {
+    const pa = tiers.get(id);
+    pa.unlocked = !!st.unlocked; pa.winnerSide = st.winnerSide ?? null; pa.camps = (st.camps || []).filter((c) => ['loyalist', 'renegade'].includes(c));
+    pa.winnerId = st.winnerId ?? null; pa.winnerName = st.winnerName == null ? null : String(st.winnerName);
+    if (st.drawn) pa.drawn = structuredClone(st.drawn); else delete pa.drawn;
+  }
+  if (g.ended !== undefined) S.ended = g.ended ? { at: Number(g.ended.at) || Date.now() } : null;
+  if (g.wheel !== undefined) S.wheel = g.wheel ? { ...structuredClone(g.wheel), startedAt: Date.now() } : null; // shown again to everyone who is connected
+  if (log) { S.log = log; S.logSeq = Math.max(int(g.logSeq ?? 0), ...log.map((l) => l.n), 0); }
+  if (comments) S.comments = comments;
+  if (notes) S.notes = notes;
+  for (const t of S.targets) if (t.kind === 'planet') settle(t); // fills what the file leaves out (reports delivered, camps)
+}
+// everything needed to rebuild a game with import-players then import-game (or the whole file in the raw config)
+function exportGame() {
+  const players = Object.values(S.players).map(({ id, name, code, factionId, fluffName, email, discord, army, points, alloc, abilityUsed, carry }) => ({ id, name, code, factionId, fluffName, email, discord, army, points, alloc, abilityUsed: !!abilityUsed, carry: carry || {} }));
+  const planets = S.targets.filter((t) => t.kind === 'planet');
+  const tiers = Object.fromEntries(planets.flatMap((t) => t.tiers.map((pa) => [pa.id, { unlocked: pa.unlocked, winnerSide: pa.winnerSide, camps: pa.camps, winnerId: pa.winnerId, winnerName: pa.winnerName, ...(pa.drawn ? { drawn: pa.drawn } : {}) }])));
+  const gauges = Object.fromEntries(S.targets.filter((t) => t.kind === 'gauge' && t.adjust).map((t) => [t.id, t.adjust]));
+  return { players, game: { ended: S.ended, wheel: S.wheel, log: S.log, logSeq: S.logSeq || 0, comments: S.comments || [], notes: S.notes || [], gauges, tiers } };
 }
 
 // ---------- lost code ----------
@@ -972,7 +1020,12 @@ http.createServer(async (req, res) => {
       } else if (route === 'PUT /api/admin/config') {
         // the raw JSON may also carry the players (as in seed-players.json): they are imported after the configuration, all or nothing
         const snap = structuredClone(S);
-        try { applyConfig(b); if (Array.isArray(b.players) && b.players.length) importPlayers(b.players); } catch (e) { S = snap; throw e; }
+        try { applyConfig(b); if (Array.isArray(b.players) && b.players.length) importPlayers(b.players); if (b.game) importGame(b.game); } catch (e) { S = snap; throw e; }
+      } else if (route === 'POST /api/admin/import-game') {
+        const snap = structuredClone(S);
+        try { importGame(b.game); } catch (e) { S = snap; throw e; }
+      } else if (route === 'GET /api/admin/export') {
+        return send(res, 200, exportGame());
       } else return send(res, 404, { error: 'Route inconnue' });
       save(); broadcast();
       return send(res, 200, reply);

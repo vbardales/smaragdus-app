@@ -32,6 +32,7 @@ Admin: enter that password on the login page. Players: the admin creates them an
 The `seed-*.json` files only give the initial content, used when there is no state file. To change planets, tiers or players on a
 running game, use **Import / export** in the admin configuration panel: it imports a planets file (same format as `seed-planets.json`),
 a players file (`seed-players.json`) or a full configuration, and keeps points, investments and tiers already won.
+A player entry may also carry `points`, `alloc` (`{ "<gauge id>": points }`, replaces the whole assignment), `abilityUsed` and `carry`. A `game` key (route `POST /api/admin/import-game`, or inside the full configuration) restores the rest: `ended`, `wheel`, `tiers` (won, winner, lot drawn), `gauges` (admin corrections), `log`, `comments`, `notes`. `GET /api/admin/export` returns the players and the `game` of the running game, ready to be imported back (all checked before anything is written).
 With `RESET_ON_DEPLOY=1`, a new deployment (any change to `server.js`, `public/index.html` or the seed files) starts from a clean state
 and the old file is kept once as `<DATA_FILE>.prev`; `KEEP_STATE=1` freezes the state.
 

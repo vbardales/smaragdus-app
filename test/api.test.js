@@ -269,6 +269,29 @@ test('importing players restores their assignment on the planets (alloc), checke
   assert.equal(me().left, 10); // refused imports changed nothing
 });
 
+test('export then import rebuilds the whole game: assignments, end of campaign, tiers, register; a bad file changes nothing', async () => {
+  const st = (await admin('GET', '/api/state')).json;
+  const g = st.targets.find((t) => t.kind === 'gauge' && t.side === 'renegade');
+  assert.equal((await admin('POST', '/api/admin/import-players', { players: [{ name: 'Backup Test', code: 'backuptst1', factionId: 'renegade', points: 500, alloc: { [g.id]: 400 }, abilityUsed: true }] })).status, 200);
+  assert.equal((await admin('POST', '/api/admin/campaign-end', {})).status, 200);
+  const dump = (await admin('GET', '/api/admin/export')).json;
+  assert.ok(dump.game.ended && dump.game.log.length && Object.keys(dump.game.tiers).length);
+  assert.equal((await admin('POST', '/api/admin/campaign-reopen', {})).status, 200);
+  assert.equal((await admin('POST', '/api/admin/reset', {})).status, 200);
+  assert.equal((await admin('POST', '/api/admin/import-game', { game: { tiers: { 'nope-1': {} } } })).status, 400);
+  assert.equal((await admin('GET', '/api/state')).json.ended, false); // the refused file changed nothing
+  assert.equal((await admin('POST', '/api/admin/import-players', { players: dump.players })).status, 200);
+  assert.equal((await admin('POST', '/api/admin/import-game', { game: dump.game })).status, 200);
+  const after = (await admin('GET', '/api/state')).json;
+  assert.equal(after.ended, true);
+  const me = Object.values(after.players).find((p) => p.code === 'backuptst1');
+  assert.equal(me.left, 100);
+  const again = (await admin('GET', '/api/admin/export')).json;
+  assert.deepEqual(again.game.tiers, dump.game.tiers);
+  assert.equal(again.players.find((p) => p.code === 'backuptst1').abilityUsed, true);
+  assert.equal((await admin('POST', '/api/admin/campaign-reopen', {})).status, 200);
+});
+
 // ---------- unknown errors ----------
 test('a malformed request answers 400 in French, a server bug answers 500 without internals', async () => {
   const bad = await fetch(base + '/api/admin/config', { method: 'PUT', headers: { 'x-token': ADMIN, 'Content-Type': 'application/json' }, body: '{pas du json' });

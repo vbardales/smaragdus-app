@@ -89,6 +89,7 @@ Last update: 2026-11-29.
 - [x] Eight micro-map unit sprites generated at `public/img/units/micro-map/` (squad, tank, gunship, artillery, bunker, drop pod, titan, relay).
 - [ ] Place micro-map sprites at 8–12 px in stable, sparse positions; review clutter and legibility on the live map.
 - [x] Planet bodies orbit around Smaragdus (orbital motion, not axial spin), with the agreed 1–3 h periods and one shared direction. Draco is outermost and slowest (3 h), not retrograde by default. A clean map background and separate globe layers keep the moving planets, hit targets, labels, gauges and ground markers aligned. Labels avoid collisions, stay over planet discs and inside the map; disabling motion restores configured home coordinates. See `docs/PLANET-ORBITS.md`.
+- [x] Orbit reflow: resizing the observer map rescales globe layers in place instead of rebuilding them at their home coordinates; returning to a visible tab re-synchronizes positions.
 
 ## Special zones on the map
 
@@ -96,6 +97,7 @@ Last update: 2026-11-29.
 - [x] The gravitational anomaly gently bends passing trajectories and adds a muted glow. The sun has an inner clearance, the Warp anomaly is the arrival point, and planet discs handle front/back occlusion.
 - [x] Special-zone events follow the map-effects toggle and reduced-motion preference; planet labels remain above the fleet.
 - [x] Ambient map effects for the special zones: slow dust glint around the asteroid belt, lensing waves at the gravity anomaly, a quiet beacon at the minefield, and a faint rotating pulse at the Warp rift. Decorative only; hidden by the map-effects toggle and frozen under reduced motion. Details in `docs/MAP-ZONE-FX.md`.
+- [x] Observer stacking: isolate the map's animated layers so planets and zone effects cannot paint over the chronicle messages.
 
 ## Lots (prize draws, one winner each; a wheel page is planned)
 

@@ -255,7 +255,7 @@ dialog textarea{height:260px;font:13px Georgia,serif;margin:6px 0}
 .ptsbadge{display:none;margin-right:8px;padding:1px 6px;border:1px solid var(--line);background:rgba(0,0,0,.3);font:600 12px var(--mono);color:var(--gold)}
 @media(min-width:1200px){.ptsbadge{display:inline-block}} /* wide page: the points also lead the name */#players input[type=number]{width:64px}
 .panel{background:var(--panel);border:1px solid var(--line);padding:12px}
-#map{position:relative;aspect-ratio:1448/1086;background:#000 url(map-orbits.webp) center/cover;border:1px solid var(--line);overflow:hidden}
+#map{position:relative;isolation:isolate;aspect-ratio:1448/1086;background:#000 url(map-orbits.webp) center/cover;border:1px solid var(--line);overflow:hidden}
 .spot{position:absolute;z-index:4;translate:-50% -50%;width:92px;height:92px;border-radius:50%;border:2px solid transparent;background:transparent;color:var(--text);cursor:pointer;padding:0;font:bold 16px Georgia}
 .spot::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid transparent;pointer-events:none}
 .spot .planet-label{position:absolute;left:calc(50% + var(--label-x,0px));top:calc(50% + var(--label-y,0px));transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:2px;max-width:min(240px,calc(100vw - 38px));white-space:normal;text-align:center;z-index:5;background:#050805d9;padding:3px 5px;border:1px solid #c7b88a66;border-radius:3px;box-shadow:0 2px 6px #000b;font:600 12px var(--display);line-height:1.15;transition:left .35s ease,top .35s ease}
@@ -849,7 +849,22 @@ const fitFleet = () => {
 fitFleet();
 let fleetSig = '', lastFleet = null, mapOrbitTimestamp = null;
 let planetLabelAnchors = new Map(), lastPlanetLabelLayout = 0, planetLabelsAtHome = null;
-window.addEventListener('resize', () => { fitFleet(); lastPlanetLabelLayout = -1e9; if (lastFleet) { fleetSig = ''; drawFleet(lastFleet); } });
+function syncOrbitMapGeometry() {
+  fitFleet();
+  const width = mapEl.clientWidth;
+  for (const p of lastFleet?.planets || []) {
+    const globe = fleetEl.querySelector(`.map-globe[data-planet-id="${p.id}"]`);
+    if (!globe) continue;
+    const diameter = (PLANET_DIAMETER[p.id] || 44) * width / 1448;
+    globe.style.width = `${diameter}px`;
+    globe.style.height = `${diameter}px`;
+  }
+  lastPlanetLabelLayout = -1e9;
+  if (lastFleet && !document.hidden) positionOrbiters(performance.now());
+}
+window.addEventListener('resize', syncOrbitMapGeometry);
+new ResizeObserver(syncOrbitMapGeometry).observe(mapEl);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) syncOrbitMapGeometry(); });
 // 30K sprites: /img/units/<kind>-<ly|rn>[-n].webp, probed once; a kind without a file keeps the plain shape
 const UNITS = new Set();
 // with a colour (a legion's livery) the sprite is recoloured: a veil of that colour, blended by "color" inside the sprite's own outline

@@ -109,6 +109,7 @@ function save() {
   }, 100);
 }
 // scope: 'public' = every player, 'camp:<side>' = that camp's players (and the players without a fixed camp), a player id = that player (and admin), undefined = admin only
+const LOCK_NOTICE = 'Erreur : signal perdu. Pas de retour des équipes d’exploration. Réparation par communion avec l’Omnimessie en cours.'; // shown at each entry while the tiers are frozen
 let logClock = null; // set while the admin injects a line: the register then shows the hour he gave, as if it had passed
 const logEvt = (text, scope) => { S.log.unshift({ n: S.logSeq = (S.logSeq || 0) + 1, t: logClock ?? Date.now(), text, scope }); S.log.length = Math.min(S.log.length, 200); };
 
@@ -868,6 +869,7 @@ http.createServer(async (req, res) => {
         const t = S.targets.find((x) => x.id === b.targetId);
         if (!t) throw new Error('Cible inconnue');
         allocate(p, t, int(b.amount), !!b.against);
+        if (S.tiersLocked) reply.notice = LOCK_NOTICE;
         stimulate('invest', { planet: S.targets.find((x) => x.id === t.planetId) || t, side: t.side });
       } else if (a.role !== 'admin') {
         return send(res, 403, { error: 'Admin requis' });
@@ -903,6 +905,7 @@ http.createServer(async (req, res) => {
         if (at !== null && (at > Date.now() + 60_000 || at < Date.now() - 7 * 864e5)) throw new Error('Heure hors limites (7 jours dans le passé au plus)');
         logClock = at;
         try { allocate(p, t, int(b.amount), !!b.against); } finally { logClock = null; }
+        if (S.tiersLocked) reply.notice = LOCK_NOTICE;
         S.log.sort((x, y) => y.t - x.t); // the injected line takes its place in time
       } else if (route === 'POST /api/admin/tiers-lock') { // freeze or release the tier system; on release, everything reached meanwhile is settled at once
         const lock = !!b.locked;

@@ -314,7 +314,11 @@ test('tiers lock: points are given but no tier is won or delivered until the adm
   assert.equal(await count(), before, 'nothing won while locked');
   assert.equal((await api(p.code, 'GET', '/api/state')).json.inbox.length, inbox0, 'nothing delivered');
   assert.equal((await api(p.code, 'GET', '/api/state')).json.tiersLocked, undefined, 'players are not told');
+  await give(p, 5);
+  const again = await api(p.code, 'POST', '/api/allocate', { targetId: 'leo-loyalist', amount: 1 });
+  assert.match(again.json.notice, /^Erreur : signal perdu\. Pas de retour des équipes d’exploration\. Réparation par communion avec l’Omnimessie en cours\.$/, 'the error line at each entry while locked');
   assert.equal((await admin('POST', '/api/admin/tiers-lock', { locked: false })).status, 200);
+  assert.equal((await api(p.code, 'POST', '/api/allocate', { targetId: 'leo-loyalist', amount: 1 })).json.notice, undefined, 'and nothing once released');
   const tiers = (await admin('GET', '/api/state')).json.targets.find((x) => x.id === 'leo').tiers;
   assert.ok(tiers.every((x) => x.unlocked), 'everything reached is settled at once on release');
 });

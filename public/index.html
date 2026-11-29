@@ -952,15 +952,16 @@ function fillInject() {
       if (!ops.length) { note.textContent = 'Aucune ligne d’investissement reconnue (format : Nom → Monde · Camp : +6).'; return; }
       if (ops.every((o) => o.n !== null)) ops.sort((a, b) => a.n - b.n);
       if (!confirm('Appliquer ' + ops.length + ' ligne' + (ops.length > 1 ? 's' : '') + ' (' + (lines.length - ops.length) + ' ignorée' + (lines.length - ops.length > 1 ? 's' : '') + ') ?')) return;
-      go.disabled = true; let done = 0; const errors = [];
+      go.disabled = true; let done = 0, notice = ''; const errors = [];
       for (const o of ops) {
         const who = state.players.filter((p) => norm(p.name) === norm(o.who) || norm(p.fluffName || '') === norm(o.who)), tgt = state.targets.filter((t) => t.kind === 'gauge' && norm(t.name) === norm(o.tgt));
         if (who.length !== 1 || tgt.length !== 1) { errors.push((who.length !== 1 ? 'joueur ' + o.who : 'cible ' + o.tgt) + ' ?'); continue; }
-        try { await api('POST', '/api/admin/inject', { playerId: who[0].id, targetId: tgt[0].id, amount: o.amount, against: o.neg, ...(o.at ? { at: o.at } : {}) }); done++; }
+        try { const r = await api('POST', '/api/admin/inject', { playerId: who[0].id, targetId: tgt[0].id, amount: o.amount, against: o.neg, ...(o.at ? { at: o.at } : {}) }); done++; if (r?.notice) notice = r.notice; }
         catch (e) { errors.push(o.who + ' : ' + e.message); }
       }
       note.textContent = done + ' ligne(s) appliquée(s)' + (errors.length ? ', ' + errors.length + ' en échec : ' + errors.slice(0, 3).join(' ; ') + (errors.length > 3 ? '…' : '') : ' ✓');
       if (!errors.length) box.value = '';
+      if (notice) toast(notice);
       go.disabled = false; await refresh();
     } }, 'Appliquer');
     injectUi = h('div', { class: 'row tools', style: 'margin-top:8px;align-items:flex-start' }, box, go, note);
@@ -1173,7 +1174,7 @@ function investRow(t, sel) {
   btn.onclick = async () => {
     if (!check()) return;
     btn.disabled = true;
-    try { const v = camp ? camp.value : sides[0], against = v.startsWith('neg:'); await api('POST', '/api/allocate', { targetId: gaugeOf(t, against ? v.slice(4) : v).id, amount: Number(amt.value), playerId: sel?.value, ...(against ? { against: true } : {}) }); lastAmount = '1'; amt.blur(); await refresh(); }
+    try { const v = camp ? camp.value : sides[0], against = v.startsWith('neg:'); const res = await api('POST', '/api/allocate', { targetId: gaugeOf(t, against ? v.slice(4) : v).id, amount: Number(amt.value), playerId: sel?.value, ...(against ? { against: true } : {}) }); lastAmount = '1'; amt.blur(); if (res?.notice) toast(res.notice); await refresh(); }
     catch (e) { warn.textContent = e.message; btn.disabled = false; }
   };
   check();

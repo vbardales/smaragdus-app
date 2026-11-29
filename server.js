@@ -135,13 +135,24 @@ const army = (p) => S.armies.find((a) => a.name === p.army);
 const planetBonus = (p, planet) => (army(p)?.bonus?.planetId === planet.id ? army(p).bonus.pct : 0); // % on the player's points on that planet
 // A camp's score on a planet: the points of its players, each boosted by their legion bonus, times the planet multiplier.
 // +pct % of points on the other planets, from a rule document of a tier that the camp won (Draco 1: +5 % to explore the other worlds)
+function leaderOf(t) { // the camp with the most points on a planet, null on a tie or when nobody has points
+  // plain points (legion bonus only, no tier bonus): a bonus never depends on another bonus
+  const plain = (side) => { const g = gaugeOf(t, side); return g ? Object.values(S.players).reduce((n, p) => n + ((p.alloc[g.id] || 0) - (p.against?.[g.id] || 0)) * (1 + planetBonus(p, t) / 100), 0) : 0; };
+  const ly = plain('loyalist'), rn = plain('renegade');
+  return ly > rn ? 'loyalist' : rn > ly ? 'renegade' : null;
+}
 function tierBonuses(planet, side) {
   const out = [];
   for (const t of S.targets) {
     if (t.kind !== 'planet' || t.id === planet.id) continue;
     for (const pa of t.tiers) {
-      if (!pa.unlocked || pa.winnerSide !== side) continue;
-      for (const d of pa.docs || []) if (d.type === 'rule' && Number(d.pct) > 0) out.push({ pct: Number(d.pct), contrib: d.audience === 'contrib', gauge: gaugeOf(t, side)?.id });
+      if (!pa.unlocked) continue;
+      for (const d of pa.docs || []) {
+        if (d.type !== 'rule' || !(Number(d.pct) > 0)) continue;
+        // "lead": the bonus goes to the camp with the most points on the world of the tier (nobody on a tie), whoever opened the tier first
+        const mine = d.lead ? leaderOf(t) === side : pa.winnerSide === side;
+        if (mine) out.push({ pct: Number(d.pct), contrib: d.audience === 'contrib', gauge: gaugeOf(t, side)?.id });
+      }
     }
   }
   return out;
@@ -668,9 +679,9 @@ const templateOf = (v) => (TEMPLATES.includes(v) ? v : 'standard');
 const worldClass = (v) => str(v).toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 40);
 function docsOf(pa) {
   const hasPrize = Array.isArray(pa.docs) ? pa.docs.some((d) => d?.type === 'prize' && str(d.text).trim()) : !!str(pa.prize).trim();
-  const blank = { id: '', type: '', title: '', text: '', url: '', caption: '', template: 'standard', audience: '', cssClass: '', rule: '', pct: 0 };
+  const blank = { id: '', type: '', title: '', text: '', url: '', caption: '', template: 'standard', audience: '', cssClass: '', rule: '', pct: 0, lead: false };
   if (Array.isArray(pa.docs)) {
-    return pa.docs.filter((d) => DOC_TYPES.includes(d?.type)).map((d, i) => ({ ...blank, id: str(d.id) || `${pa.id}-d${i}`, type: d.type, title: str(d.title).slice(0, 200), text: str(d.text), url: /^(\/|https?:\/\/)/.test(str(d.url).trim()) ? str(d.url).trim().slice(0, 500) : '', caption: str(d.caption).slice(0, 300), template: templateOf(d.template), audience: audienceOf(d.audience, d.type, hasPrize), pct: d.type === 'rule' ? Math.max(0, Math.min(100, Number(d.pct) || 0)) : 0, cssClass: worldClass(d.cssClass), rule: str(d.rule).slice(0, 200) }));
+    return pa.docs.filter((d) => DOC_TYPES.includes(d?.type)).map((d, i) => ({ ...blank, id: str(d.id) || `${pa.id}-d${i}`, type: d.type, title: str(d.title).slice(0, 200), text: str(d.text), url: /^(\/|https?:\/\/)/.test(str(d.url).trim()) ? str(d.url).trim().slice(0, 500) : '', caption: str(d.caption).slice(0, 300), template: templateOf(d.template), audience: audienceOf(d.audience, d.type, hasPrize), pct: d.type === 'rule' ? Math.max(0, Math.min(100, Number(d.pct) || 0)) : 0, lead: d.type === 'rule' && !!d.lead, cssClass: worldClass(d.cssClass), rule: str(d.rule).slice(0, 200) }));
   }
   const out = [];
   if (str(pa.fluff).trim()) out.push({ ...blank, type: 'fluff', text: str(pa.fluff), template: templateOf(pa.template) });

@@ -518,6 +518,21 @@ test('a rule with a percentage gives the camp that won the tier +pct % on the po
   assert.ok(Math.abs(dGain - dBonus) <= 1, 'no tier bonus on Draco itself: ' + dGain);
 });
 
+test('a bonus with "lead" goes to the camp with the most points on the world of the tier, not to the one that opened it', async () => {
+  const blank = { title: 'Bonus', text: '', url: '', caption: '', template: 'standard', cssClass: '', rule: '+5%', pct: 5, audience: 'camp', lead: true };
+  const cfg = (await admin('GET', '/api/state')).json.config;
+  const tier = cfg.targets.find((x) => x.id === 'draco').tiers.find((x) => x.id === 'draco-1');
+  tier.docs = tier.docs.filter((d) => d.type !== 'rule'); tier.docs.push({ ...blank, id: 'draco-1-lead', type: 'rule' });
+  assert.equal((await admin('PUT', '/api/admin/config', cfg)).status, 200);
+  const emm = roster.find((q) => q.army === 'Militia Imperialis'), elia = roster.find((q) => q.army === 'World Eaters');
+  // make loyalists clearly lead on Draco, whoever opened the tier
+  await give(emm, 5000); await invest(emm, 'draco-loyalist', 5000);
+  const gain = async (p, planet, side) => { await give(p, 100); const get = async () => (await admin('GET', '/api/state')).json.targets.find((x) => x.id === planet + '-' + side).total; const b = await get(); await invest(p, planet + '-' + side, 100); return (await get()) - b; };
+  const gl = await gain(emm, 'grus', 'loyalist'), gr = await gain(elia, 'grus', 'renegade');
+  assert.ok(gl >= 104 && gl <= 105, 'the leading camp gets the bonus: ' + gl);
+  assert.ok(gr >= 99 && gr <= 100, 'the other camp does not: ' + gr);
+});
+
 // ---------- unknown errors ----------
 test('a malformed request answers 400 in French, a server bug answers 500 without internals', async () => {
   const bad = await fetch(base + '/api/admin/config', { method: 'PUT', headers: { 'x-token': ADMIN, 'Content-Type': 'application/json' }, body: '{pas du json' });

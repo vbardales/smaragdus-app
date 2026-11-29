@@ -1189,7 +1189,8 @@
       "audience": "camp",
       "cssClass": "",
       "rule": "+5% pour explorer les autres planètes",
-      "pct": 5
+      "pct": 5,
+      "lead": true
      }
     ],
     "teaser": "",

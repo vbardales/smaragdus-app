@@ -7,3 +7,4 @@ local-data.json*
 fresh-data.json*
 # master note of the campaign (secret): never published
 docs/FLUFF-PALIERS.md
+prod-regenerated.json

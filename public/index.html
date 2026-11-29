@@ -1818,7 +1818,7 @@ function buildEditor() {
       pa.docs.map((d) => h('div', { class: 'doc' },
         h('div', { class: 'row', style: 'justify-content:space-between' }, h('b', {}, DOC_LABEL[d.type]), pick(d, 'audience', [['contrib', 'Contributeurs du camp'], ['camp', 'Tout le camp'], ['all', 'Tout le monde']]), h('button', { onclick: async () => { await inflight.catch(() => {}); const cur = draft.targets.flatMap((t) => t.tiers || []).find((x) => x.id === pa.id); if (cur) cur.docs = (cur.docs || []).filter((x) => x.id !== d.id); commit(true); }, title: 'Supprimer ce document' }, '✕')),
         ...fieldsOf(d))),
-      h('div', { class: 'row' }, add, h('button', { onclick: async () => { await inflight.catch(() => {}); const cur = draft.targets.flatMap((t) => t.tiers || []).find((x) => x.id === pa.id); if (cur) (cur.docs ??= []).push({ id: `${pa.id}-d${Date.now().toString(36)}`, type: add.value, title: '', text: '', url: '', caption: '', template: 'standard', cssClass: '', rule: '' }); commit(true); } }, 'Ajouter')));
+      h('div', { class: 'row' }, add, h('button', { onclick: async () => { await inflight.catch(() => {}); const cur = draft.targets.flatMap((t) => t.tiers || []).find((x) => x.id === pa.id); if (cur) (cur.docs ??= []).push({ id: `${pa.id}-d${Date.now().toString(36)}`, type: add.value, title: '', text: '', url: '', caption: '', template: add.value === 'fluff' ? 'survey' : 'standard', cssClass: '', rule: '' }); commit(true); } }, 'Ajouter')));
   };
   const fold = (key, d) => { d.open = openEd.has(key); d.ontoggle = () => (d.open ? openEd.add(key) : openEd.delete(key)); return d; };
   const details = planets.map((t) => fold(t.id, h('details', { class: 'ed' }, h('summary', {}, `${t.name} (${t.tiers.length} palier${t.tiers.length > 1 ? 's' : ''})`),

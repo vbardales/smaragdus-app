@@ -163,7 +163,7 @@ test('the document of a won tier is for the whole camp (and free players), the b
   const s = (await api(free.code, 'GET', '/api/state')).json;
   assert.ok(s.inbox.some((m) => !m.teaser && m.fluff), 'the full document is delivered');
   assert.ok(s.inbox.every((m) => !m.teaser), 'no more teasers');
-  assert.ok(s.inbox.every((m) => !m.hasPrize && !m.docs.some((d) => d.type === 'rule' || d.type === 'prize')), 'no rule, no lot without having invested');
+  assert.ok(s.inbox.every((m) => !m.hasPrize && !m.docs.some((d) => d.type === 'prize')), 'no lot without having invested (a bonus without lot is for the whole camp)');
 });
 
 test('unlocked tiers stay hidden from players: not even their number is sent', async () => {
@@ -456,7 +456,7 @@ test('document audience: defaults by type, unknown values fall back, saved as ch
   const cfg = (await admin('GET', '/api/state')).json.config;
   const tier = cfg.targets.flatMap((x) => x.tiers || []).find((x) => x.id === 'grus-3');
   const rule = tier.docs.find((d) => d.type === 'rule'), fluff = tier.docs.find((d) => d.type === 'fluff');
-  assert.equal(rule.audience, 'contrib', 'a rule is for the contributors by default');
+  assert.equal(rule.audience, 'camp', 'a bonus (rule of a tier without lot) is for the whole camp by default');
   assert.equal(fluff.audience, 'camp', 'a document is for the whole camp by default');
   rule.audience = 'all'; fluff.audience = 'bizarre';
   assert.equal((await admin('PUT', '/api/admin/config', cfg)).status, 200);

@@ -647,14 +647,16 @@ const DOC_TYPES = ['fluff', 'image', 'prize', 'reclass', 'rule'];
 const str = (v) => String(v ?? '');
 // document templates: the transcript (vox) layout, or the look of a kind of document (audio log, technical plans, confidential memo, alert, parchment, survey)
 const AUDIENCES = ['contrib', 'camp', 'all'];
-const audienceOf = (v, type) => (AUDIENCES.includes(v) ? v : ['rule', 'prize'].includes(type) ? 'contrib' : 'camp');
+// by default: the lot and the rules that go with a lot (the dotation) are for the contributors; a bonus (a rule on a tier without lot) and the texts are for the whole camp
+const audienceOf = (v, type, hasPrize = false) => (AUDIENCES.includes(v) ? v : type === 'prize' || (type === 'rule' && hasPrize) ? 'contrib' : 'camp');
 const TEMPLATES = ['standard', 'vox', 'audio', 'tech', 'memo', 'alert', 'parch', 'survey'];
 const templateOf = (v) => (TEMPLATES.includes(v) ? v : 'standard');
 const worldClass = (v) => str(v).toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 40);
 function docsOf(pa) {
+  const hasPrize = Array.isArray(pa.docs) ? pa.docs.some((d) => d?.type === 'prize' && str(d.text).trim()) : !!str(pa.prize).trim();
   const blank = { id: '', type: '', title: '', text: '', url: '', caption: '', template: 'standard', audience: '', cssClass: '', rule: '' };
   if (Array.isArray(pa.docs)) {
-    return pa.docs.filter((d) => DOC_TYPES.includes(d?.type)).map((d, i) => ({ ...blank, id: str(d.id) || `${pa.id}-d${i}`, type: d.type, title: str(d.title).slice(0, 200), text: str(d.text), url: /^(\/|https?:\/\/)/.test(str(d.url).trim()) ? str(d.url).trim().slice(0, 500) : '', caption: str(d.caption).slice(0, 300), template: templateOf(d.template), audience: audienceOf(d.audience, d.type), cssClass: worldClass(d.cssClass), rule: str(d.rule).slice(0, 200) }));
+    return pa.docs.filter((d) => DOC_TYPES.includes(d?.type)).map((d, i) => ({ ...blank, id: str(d.id) || `${pa.id}-d${i}`, type: d.type, title: str(d.title).slice(0, 200), text: str(d.text), url: /^(\/|https?:\/\/)/.test(str(d.url).trim()) ? str(d.url).trim().slice(0, 500) : '', caption: str(d.caption).slice(0, 300), template: templateOf(d.template), audience: audienceOf(d.audience, d.type, hasPrize), cssClass: worldClass(d.cssClass), rule: str(d.rule).slice(0, 200) }));
   }
   const out = [];
   if (str(pa.fluff).trim()) out.push({ ...blank, type: 'fluff', text: str(pa.fluff), template: templateOf(pa.template) });
@@ -662,7 +664,7 @@ function docsOf(pa) {
   if (str(pa.rules).trim()) out.push({ ...blank, type: 'rule', title: 'Doctrine acquise', text: str(pa.rules) });
   if (str(pa.prize).trim()) out.push({ ...blank, type: 'prize', text: str(pa.prize) });
   if (str(pa.nature).trim()) out.push({ ...blank, type: 'reclass', text: str(pa.nature) });
-  return out.map((d, i) => ({ ...d, audience: audienceOf(d.audience, d.type), id: `${pa.id}-d${i}` }));
+  return out.map((d, i) => ({ ...d, audience: audienceOf(d.audience, d.type, hasPrize), id: `${pa.id}-d${i}` }));
 }
 const firstDoc = (docs, type) => docs.find((d) => d.type === type);
 

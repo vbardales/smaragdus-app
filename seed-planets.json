@@ -1174,9 +1174,10 @@
       "url": "",
       "caption": "",
       "template": "standard",
-      "audience": "contrib",
+      "audience": "camp",
       "cssClass": "",
-      "rule": "+5% pour explorer les autres planètes"
+      "rule": "+5% pour explorer les autres planètes",
+      "pct": 5
      }
     ],
     "teaser": "",

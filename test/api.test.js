@@ -487,6 +487,37 @@ test('the tier overview page: a static shell, the data only comes from the admin
   assert.equal((await api(roster[0].code, 'GET', '/api/state')).json.role === 'admin', false, 'a player does not get the admin state');
 });
 
+test('a rule with a percentage gives the camp that won the tier +pct % on the points spent on the other planets', async () => {
+  const blank = { title: 'Bonus', text: '', url: '', caption: '', template: 'standard', cssClass: '', rule: '+5%', pct: 5, audience: 'camp' };
+  const cfg = (await admin('GET', '/api/state')).json.config;
+  const tier = cfg.targets.find((x) => x.id === 'draco').tiers.find((x) => x.id === 'draco-1');
+  tier.docs = tier.docs.filter((d) => d.type !== 'rule');
+  tier.docs.push({ ...blank, id: 'draco-1-pct', type: 'rule' });
+  assert.equal((await admin('PUT', '/api/admin/config', cfg)).status, 200);
+  let st = (await admin('GET', '/api/state')).json;
+  let won = st.targets.find((x) => x.id === 'draco').tiers.find((x) => x.id === 'draco-1');
+  if (!won.unlocked) { const lo = byFaction('loyalist')[0]; await give(lo, 300); await invest(lo, 'draco-loyalist', 300); st = (await admin('GET', '/api/state')).json; won = st.targets.find((x) => x.id === 'draco').tiers.find((x) => x.id === 'draco-1'); }
+  assert.ok(won.unlocked && won.winnerSide, 'the tier is won by a camp');
+  const side = won.winnerSide, armies = st.config.armies;
+  const planets = ['grus', 'phoenix', 'scorpius', 'cancer', 'unicornis', 'leo'];
+  const player = roster.find((q) => st.factions.find((f) => f.id === q.factionId)?.gauge === side && !armies.find((a) => a.name === q.army)?.wipe);
+  const bonusPlanet = armies.find((a) => a.name === player.army)?.bonus?.planetId;
+  const planet = planets.find((x) => x !== bonusPlanet);
+  const total = async () => (await admin('GET', '/api/state')).json.targets.find((x) => x.id === planet + '-' + side).total;
+  await give(player, 100);
+  const before = await total();
+  await invest(player, planet + '-' + side, 100);
+  const gain = (await total()) - before;
+  assert.ok(gain >= 104 && gain <= 105, 'a hundred points count about 105: ' + gain);
+  // on the planet of the tier itself: no bonus
+  await give(player, 100);
+  const dBefore = (await admin('GET', '/api/state')).json.targets.find((x) => x.id === 'draco-' + side).total;
+  await invest(player, 'draco-' + side, 100);
+  const dGain = (await admin('GET', '/api/state')).json.targets.find((x) => x.id === 'draco-' + side).total - dBefore;
+  const dBonus = armies.find((a) => a.name === player.army)?.bonus?.planetId === 'draco' ? 125 : 100;
+  assert.ok(Math.abs(dGain - dBonus) <= 1, 'no tier bonus on Draco itself: ' + dGain);
+});
+
 // ---------- unknown errors ----------
 test('a malformed request answers 400 in French, a server bug answers 500 without internals', async () => {
   const bad = await fetch(base + '/api/admin/config', { method: 'PUT', headers: { 'x-token': ADMIN, 'Content-Type': 'application/json' }, body: '{pas du json' });

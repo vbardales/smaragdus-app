@@ -243,15 +243,12 @@
     "id": "cancer-3",
     "threshold": 155,
     "label": "Palier 3",
-    "title": "L'explosion d'un moteur Warp a agrandi la faille. Les démons sont jouables",
-    "fluff": "PIÈCE JOINTE : alerte de quarantaine, secteur des cales sèches.\n\nUne nouvelle secousse, attribuée à l'explosion d'un moteur Warp, a élargi la faille. Des démons franchissent désormais son seuil et ont engagé les équipes de sécurité dans les cales. Le commandement reçoit la confirmation que ces entités peuvent être déployées au combat ; les unités de défense réclament des protocoles de confinement et d'engagement.",
-    "images": [
-     "/img/cancer-rift.jpg",
-     "/img/evidence/cancer-warp-breach-report-01.jpg"
-    ],
-    "rules": "La faille Warp s'est ouverte : les Démons de la Tempête de la Ruine sont désormais jouables.",
-    "nature": "Faille Warp (type Ω)",
-    "teaser": "CANCER — QUARANTAINE RENFORCÉE\nUne secousse a modifié les mesures de la faille. L’équipe de confinement demande le maintien du périmètre et la suspension des communications non essentielles."
+    "title": "L'inventaire des absences",
+    "fluff": "PIÈCE JOINTE : rapport d'expertise des cales sèches.\n\nLes cartes impériales désignent ce secteur comme un chantier naval. Les équipes n'y trouvent pourtant ni cale, ni grue, ni fondation capable de porter une infrastructure lourde. Les relevés ne montrent pas non plus de destruction assez importante pour expliquer leur disparition. Les installations auraient-elles été démontées puis retirées du service ? Aucun registre de transfert ne l'atteste.\n\nÀ l'inverse, les équipes ont recensé une abondance de reliques, au point que leur première expertise en a surestimé le nombre et la diversité. Le second inventaire corrige plusieurs identifications : l'accumulation d'objets remarquables a orienté le jugement des spécialistes. Le rapport recommande de reprendre les conclusions sans présumer que chaque vestige appartient à un ensemble cohérent.",
+    "images": [],
+    "rules": "",
+    "nature": "",
+    "teaser": "CANCER — INVENTAIRE REPRIS\nLes cartes nomment des chantiers, mais aucune infrastructure lourde n'a été retrouvée. Les reliques abondent au point que les équipes doivent reprendre leur inventaire."
    },
    {
     "id": "cancer-4",
@@ -390,12 +387,15 @@
     "id": "draco-3",
     "threshold": 135,
     "label": "Palier 3",
-    "title": "Archives du Conclave Oublié",
-    "fluff": "PIÈCE JOINTE : fragments déchiffrés des banques centrales de la flèche.\n\nLes entrées relient les projets découverts sur les autres mondes : armures sur Leo, disparition de Xian, recherche génétique sur Phoenix, essais sur Scorpius et complexes d'Unicornis. Le conclave suivait ces dossiers depuis des décennies. Toutes les archives s'interrompent à la même date, sur une consigne : « Attendre le signal de rappel. »",
-    "images": [],
-    "rules": "",
+    "title": "Le chœur captif",
+    "fluff": "PIÈCE JOINTE : transcription astropathique et relevé de route.\n\nLes relevés des stations d'écoute rapprochent la route d'exploration de Draco de l'anomalie de Cancer. Le chœur astropathique ne cherchait pas à joindre les relais du système : ses sièges et ses cristaux étaient orientés vers la faille. À la première mise en phase, une réponse est revenue de Cancer, bien que les lignes de transmission fussent coupées. L'astropathe décrit une brèche dans la réalité, maintenue ouverte par une cadence que le chœur répète encore. Sur une copie des calculs de route, une correction menant vers Cancer paraît avoir été tracée avant la fin des relevés.",
+    "images": [
+     "/img/cancer-rift.jpg",
+     "/img/evidence/cancer-warp-breach-report-01.jpg"
+    ],
+    "rules": "Les Démons de la Tempête de la Ruine deviennent jouables. La brèche leur est favorable et aggrave les Périls du Warp. Effets chiffrés : à appliquer selon les règles de la MC.",
     "nature": "",
-    "teaser": "DRACO — INDEX CENTRAL\nLes fragments retrouvés relient des relevés issus de plusieurs mondes. L’index mentionne également une pièce absente des inventaires."
+    "teaser": "DRACO — CHŒUR ASTROPATHIQUE\nLe chœur n'écoutait pas le système : il attendait une réponse. Les relevés rapprochent la route d'exploration de Draco de l'anomalie de Cancer."
    },
    {
     "id": "draco-4",

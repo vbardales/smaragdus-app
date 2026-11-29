@@ -156,7 +156,7 @@ test('player state exposes only the camp share, never raw planet or camp scores'
 });
 
 test('the document of a won tier is for the whole camp (and free players), the bonus only for those who invested', async () => {
-  const free = byFaction('neutral')[0], lo = byFaction('loyalist')[4];
+  const free = byFaction('alpha')[0], lo = byFaction('loyalist')[4];
   const need = firstTier('phoenix') + 5;
   await give(lo, need);
   await invest(lo, 'phoenix-loyalist', need); // a tier is won here, whatever the other tests did
@@ -374,7 +374,7 @@ test('importing points below what was invested drops the assignment instead of r
 });
 
 test('admin corrections and grants accept an hour (pasted register lines)', async () => {
-  const p = byFaction('neutral')[1], at = Date.now();
+  const p = byFaction('alpha')[1], at = Date.now();
   assert.equal((await admin('POST', '/api/admin/set-points', { playerId: p.id, points: 9, at })).status, 200);
   assert.equal((await admin('POST', '/api/admin/grant', { playerId: p.id, amount: 2, at: at + 1000 })).status, 200);
   const log = (await admin('GET', '/api/state')).json.log;
@@ -429,7 +429,7 @@ test('visitors see the points of each camp and legion (assigned or not), never o
   const st = (await admin('GET', '/api/state')).json;
   for (const side of ['loyalist', 'renegade']) {
     const camp = pub.camps.find((x) => x.id === side);
-    const fixed = st.players.filter((p) => st.factions.find((f) => f.id === p.factionId)?.gauge === side);
+    const fixed = st.players.filter((p) => { const g = st.factions.find((f) => f.id === p.factionId)?.gauge; return g === side || (side === 'loyalist' && g !== 'loyalist' && g !== 'renegade'); });
     assert.equal(camp.points, fixed.reduce((n, p) => n + p.points, 0), 'camp total of ' + side);
   }
   for (const l of pub.legions) {

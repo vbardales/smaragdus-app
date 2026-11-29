@@ -417,7 +417,7 @@ function legionsOf(planets, events = []) {
 }
 function campsOf(planets, events = []) {
   return ['loyalist', 'renegade'].map((side) => ({
-    points: Object.values(S.players).filter((p) => fixedSide(p) === side).reduce((n, p) => n + p.points, 0), // all the points of the camp's players, assigned or not
+    points: Object.values(S.players).filter((p) => fixedSide(p) === side || (side === 'loyalist' && !fixedSide(p))).reduce((n, p) => n + p.points, 0), // all the points of the camp's players, assigned or not; the players with no fixed camp (neutrals, Alpha Legion) count for the loyalists on this display
     id: side, name: SIDE_NAME[side], led: planets.filter((p) => p.lead === side).map((p) => p.name),
     tiers: planets.reduce((n, p) => n + p.flags[side], 0) ? (planets.reduce((n, p) => n + p.flags[side], 0) > 4 ? 'many' : 'some') : 'none',
     opinions: opinionsOfSubject('camp:' + side), history: historyFor(events, (e) => e.side === side),

@@ -304,6 +304,21 @@ test('a player never sees the points needed for a tier, neither on the tier list
   assert.ok(adminLog.some((l) => /^PALIER /.test(l.text)));
 });
 
+test('tiers lock: points are given but no tier is won or delivered until the admin unlocks', async () => {
+  const p = byFaction('loyalist')[6];
+  const count = async () => (await admin('GET', '/api/state')).json.targets.find((x) => x.id === 'leo').tiers.filter((x) => x.unlocked).length;
+  assert.equal((await admin('POST', '/api/admin/tiers-lock', { locked: true })).status, 200);
+  assert.equal((await admin('GET', '/api/state')).json.tiersLocked, true);
+  const before = await count(), inbox0 = (await api(p.code, 'GET', '/api/state')).json.inbox.length;
+  await give(p, 3000); await invest(p, 'leo-loyalist', 3000);
+  assert.equal(await count(), before, 'nothing won while locked');
+  assert.equal((await api(p.code, 'GET', '/api/state')).json.inbox.length, inbox0, 'nothing delivered');
+  assert.equal((await api(p.code, 'GET', '/api/state')).json.tiersLocked, undefined, 'players are not told');
+  assert.equal((await admin('POST', '/api/admin/tiers-lock', { locked: false })).status, 200);
+  const tiers = (await admin('GET', '/api/state')).json.targets.find((x) => x.id === 'leo').tiers;
+  assert.ok(tiers.every((x) => x.unlocked), 'everything reached is settled at once on release');
+});
+
 // ---------- unknown errors ----------
 test('a malformed request answers 400 in French, a server bug answers 500 without internals', async () => {
   const bad = await fetch(base + '/api/admin/config', { method: 'PUT', headers: { 'x-token': ADMIN, 'Content-Type': 'application/json' }, body: '{pas du json' });

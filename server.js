@@ -173,6 +173,7 @@ function allocate(p, target, amount, against = false) {
 // contributor of that camp also gets the earlier ones). Idempotent, so it also runs after a config edit: changing a
 // threshold or adding a prize on the day takes effect at once.
 function settle(planet) {
+  if (S.tiersLocked) return; // the admin froze the tiers: points are still given, nothing is won or delivered until he unlocks
   const camps = ['loyalist', 'renegade'].map((side) => ({ side, total: sideTotal(planet, side) }));
   for (const pa of planet.tiers) {
     if (pa.shared) { // first contact: unlocked by the planet's total, delivered to the contributors of both camps
@@ -299,6 +300,7 @@ function view(role, me) {
   }
   if (me || isAdmin) out.wheel = wheelView();
   out.ended = !!S.ended;
+  if (isAdmin) out.tiersLocked = !!S.tiersLocked;
   if (S.ended && (me || isAdmin)) out.lotsDone = S.targets.filter((t) => t.kind === 'planet').flatMap((t) => t.tiers.filter((pa) => pa.prize && pa.unlocked && pa.winnerSide).map((pa) => ({ planetName: t.name, tierId: pa.id, planetId: t.id, drawn: !!pa.winnerId, winner: pa.winnerName || null, real: pa.winnerId ? S.players[pa.winnerId]?.name || null : null })));
   { const { planets, share, idle, fx } = frontOf(); out.front = { planets: planets.map(({ id, x, y, share, ships, flags }) => ({ id, x, y, share, ships, flags })), share, idle, fx }; }
   if (isAdmin) {
@@ -766,6 +768,7 @@ function importGame(g) {
     pa.winnerId = st.winnerId ?? null; pa.winnerName = st.winnerName == null ? null : String(st.winnerName);
     if (st.drawn) pa.drawn = structuredClone(st.drawn); else delete pa.drawn;
   }
+  if (g.tiersLocked !== undefined) S.tiersLocked = !!g.tiersLocked;
   if (g.ended !== undefined) S.ended = g.ended ? { at: Number(g.ended.at) || Date.now() } : null;
   if (g.wheel !== undefined) S.wheel = g.wheel ? { ...structuredClone(g.wheel), startedAt: Date.now() } : null; // shown again to everyone who is connected
   if (log) { S.log = log; S.logSeq = Math.max(int(g.logSeq ?? 0), ...log.map((l) => l.n), 0); }
@@ -779,7 +782,7 @@ function exportGame() {
   const planets = S.targets.filter((t) => t.kind === 'planet');
   const tiers = Object.fromEntries(planets.flatMap((t) => t.tiers.map((pa) => [pa.id, { unlocked: pa.unlocked, winnerSide: pa.winnerSide, camps: pa.camps, winnerId: pa.winnerId, winnerName: pa.winnerName, ...(pa.drawn ? { drawn: pa.drawn } : {}) }])));
   const gauges = Object.fromEntries(S.targets.filter((t) => t.kind === 'gauge' && t.adjust).map((t) => [t.id, t.adjust]));
-  return { players, game: { ended: S.ended, wheel: S.wheel, log: S.log, logSeq: S.logSeq || 0, comments: S.comments || [], notes: S.notes || [], gauges, tiers } };
+  return { players, game: { ended: S.ended, tiersLocked: !!S.tiersLocked, wheel: S.wheel, log: S.log, logSeq: S.logSeq || 0, comments: S.comments || [], notes: S.notes || [], gauges, tiers } };
 }
 
 // ---------- lost code ----------
@@ -890,6 +893,13 @@ http.createServer(async (req, res) => {
           S.ended = { at: Date.now() };
           logEvt('La campagne est terminée : les investissements sont fermés', 'public');
           stimulate('end', { side: 'loyalist', force: true }); stimulate('end', { side: 'renegade', force: true });
+        }
+      } else if (route === 'POST /api/admin/tiers-lock') { // freeze or release the tier system; on release, everything reached meanwhile is settled at once
+        const lock = !!b.locked;
+        if (lock !== !!S.tiersLocked) {
+          S.tiersLocked = lock;
+          logEvt(lock ? 'Paliers bloqués : les points sont attribués, aucun palier franchi' : 'Paliers débloqués');
+          if (!lock) for (const t of S.targets) if (t.kind === 'planet') settle(t);
         }
       } else if (route === 'POST /api/admin/campaign-reopen') {
         if (S.ended) { S.ended = null; logEvt('La campagne est rouverte', 'public'); }

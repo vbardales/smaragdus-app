@@ -205,7 +205,8 @@ dialog.planetdlg.wide{width:min(920px,96vw)}
 @media(max-width:700px){.cols{grid-template-columns:1fr}}
 /* text above a planet portrait: a semi-opaque veil keeps it readable; the shadow widens it without moving the layout */
 #pzoom>:is(p,blockquote,h2,h3,.hist,.thinking),.planetdlg>:is(p,blockquote,h2,h3,ul),.reader>:is(p,blockquote,h2,h3,ul){background:rgba(6,5,3,.62);box-shadow:0 0 0 3px rgba(6,5,3,.62);border-radius:3px;width:fit-content;max-width:calc(100% - 6px)}
-.pbg{position:absolute;right:-110px;top:50%;margin-top:-150px;width:300px;height:300px;border-radius:50%;background:center/cover no-repeat;opacity:.85;pointer-events:none;-webkit-mask:radial-gradient(circle closest-side,#000 84%,transparent 100%);mask:radial-gradient(circle closest-side,#000 84%,transparent 100%)}
+.pbg{position:absolute;right:-110px;top:50%;margin-top:-150px;width:300px;height:300px;border-radius:50%;overflow:hidden;opacity:.85;pointer-events:none;-webkit-mask:radial-gradient(circle closest-side,#000 84%,transparent 100%);mask:radial-gradient(circle closest-side,#000 84%,transparent 100%)}
+.pbg::before{content:"";position:absolute;inset:0;background-image:var(--planet-bg);background-position:center;background-size:cover;background-repeat:no-repeat;animation:pturn var(--pturn,600s) linear infinite}
 #pzoom>*:not(.pbg){position:relative;z-index:1}
 .tools{margin:8px 0}.tools input[type=search]{flex:1;min-width:200px}
 dialog::before{content:"";display:block;height:34px;margin:-16px -16px 12px;background:url(/img/deco/dialog-banner.webp) center/100% 100% no-repeat}
@@ -346,7 +347,7 @@ dialog.reader{width:min(720px,94vw);max-height:88vh;overflow-x:hidden;overflow-y
 .reader>*:not(.pbg){position:relative;z-index:1}
 .reader .pbg{opacity:.45}
 /* passive effects on the world cards: the portrait turns very slowly, a layer behind the text moves (one per world, quiet, never over the text) */
-.pbg{animation:pturn 160s linear infinite}@keyframes pturn{to{transform:rotate(360deg)}}
+@keyframes pturn{to{transform:rotate(360deg)}}
 .pfx{position:absolute!important;inset:0;z-index:0!important;pointer-events:none;opacity:.7;overflow:hidden}
 @keyframes risea{to{background-position:0 -240px,70px -200px}}@keyframes falla{to{background-position:0 240px,60px 210px}}
 @keyframes heat{0%,100%{opacity:.35;transform:translateY(0)}50%{opacity:.8;transform:translateY(-6px)}}
@@ -360,7 +361,7 @@ dialog.reader{width:min(720px,94vw);max-height:88vh;overflow-x:hidden;overflow-y
 .th-cancer .pfx{inset:-60% -60%;background:conic-gradient(from 0deg at 62% 50%,transparent 0 10%,rgba(200,116,232,.22) 18%,transparent 32% 52%,rgba(110,60,200,.2) 62%,transparent 76% 100%);animation:swirl 48s linear infinite}
 .th-unicornis .pfx{background:repeating-linear-gradient(100deg,transparent 0 46px,rgba(217,138,78,.11) 46px 48px,transparent 48px 120px);background-size:360px 100%;animation:wind 14s linear infinite}
 .th-draco .pfx{background:linear-gradient(115deg,transparent 0%,rgba(150,120,255,.22) 22%,rgba(240,176,90,.16) 48%,rgba(120,220,255,.14) 70%,transparent 100%);background-size:320% 100%;animation:aurora 18s ease-in-out infinite alternate}
-@media(prefers-reduced-motion:reduce){.pbg,.pfx{animation:none}}
+@media(prefers-reduced-motion:reduce){.pbg::before,.pfx{animation:none}}
 /* small screens: the world card goes under the map instead of covering it, the end banner shrinks */
 @media(max-width:640px){#pzoom{position:static;width:auto;max-height:none;margin:8px 0 0}.endbar{font-size:11px;letter-spacing:.14em;padding:4px 12px;top:6px}}
 /* the kind of document found (from its caption): the page looks like what the expedition holds in its hands */
@@ -1412,9 +1413,10 @@ function battleNodes(id, ships, flags) {
   return out;
 }
 function planetBg(id, flags, fleets, ships) {
-  const bg = h('div', { class: 'pbg' }, ...(flagNodes(flags, fleets).length ? [h('div', { class: 'pflags' }, ...flagNodes(flags, fleets))] : []), ...battleNodes(id, ships, flags)), src = `/img/planets/${id}.webp`;
-  if (planetPics.has(src)) bg.style.backgroundImage = `url(${src})`; // already known: no flash on live refreshes
-  else { const probe = new Image(); probe.onload = () => { planetPics.add(src); bg.style.backgroundImage = `url(${src})`; }; probe.src = src; }
+  const spinSeconds = { leo: 480, grus: 520, phoenix: 560, scorpius: 600, unicornis: 640, cancer: 680, draco: 720 }[id] || 600;
+  const bg = h('div', { class: 'pbg', style: `--pturn:${spinSeconds}s` }, ...(flagNodes(flags, fleets).length ? [h('div', { class: 'pflags' }, ...flagNodes(flags, fleets))] : []), ...battleNodes(id, ships, flags)), src = `/img/planets/${id}.webp`;
+  if (planetPics.has(src)) bg.style.setProperty('--planet-bg', `url(${src})`); // already known: no flash on live refreshes
+  else { const probe = new Image(); probe.onload = () => { planetPics.add(src); bg.style.setProperty('--planet-bg', `url(${src})`); }; probe.src = src; }
   return bg;
 }
 function fillPlanetDialog() {

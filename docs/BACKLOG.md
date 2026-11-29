@@ -76,6 +76,7 @@ Last update: 2026-11-29.
 - [x] Ships follow the full elliptical orbital lane around Smaragdus for their planet; they stay outside the sun and orient to their actual direction of travel.
 - [x] Planet discs occlude far-side ships and near-side ships pass in front; orbit tracks no longer use straight patrol routes that can cut across the sun.
 - [x] Planet names and clickable labels are stacked above the fleet layer, including ships passing in front of a globe.
+- [x] La rotation axiale des globes sur les fiches dure environ 10 min par tour, avec une variation de ±20 % selon le monde ; elle reste distincte de la révolution orbitale autour de Smaragdus.
 - [x] Much slower: one orbit takes 50 to 140 s (was 5 to 10 s); idle ships take 70 s and more to cross the map.
 - [x] The lonely oversized banner: flags are now planted on the planet (9 px, sprites 13 px) instead of floating 38 px above it.
 - [x] Ambient orbital speed remains slow (210 to 510 s per turn); idle ships use the same safe orbital lanes. Pods fall in 9 to 14 s and leave every 7 to 16 s.
@@ -87,6 +88,7 @@ Last update: 2026-11-29.
 - [x] Tier markers (banner / tank / flyer / titan) shown on the planet portrait of the cards; the veil behind the texts now hugs the text (fit-content).
 - [x] Eight micro-map unit sprites generated at `public/img/units/micro-map/` (squad, tank, gunship, artillery, bunker, drop pod, titan, relay).
 - [ ] Place micro-map sprites at 8–12 px in stable, sparse positions; review clutter and legibility on the live map.
+- [?] Planet bodies orbit around Smaragdus (orbital motion, not axial spin): Virginie's proposal is a two-hour revolution with ±50% variation by world (1–3 h), independent of the 8–12 min axial spin on fiches. Await Sève and Mousse's view. The map has planets baked into `map.webp`, so a clean background and moving globe layers must keep names, targets, gauges and ground markers aligned.
 
 ## Special zones on the map
 

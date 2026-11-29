@@ -151,7 +151,7 @@ body:not(.spectator) #front{display:none!important} /* the big slider is for the
 #front .bar{flex:1;height:10px;background:var(--red,#b3362b);position:relative;border:1px solid var(--line)}
 #front .bar i{display:block;height:100%;background:var(--gold)}
 #front .bar b{position:absolute;top:50%;width:14px;height:14px;background:var(--text);transform:translate(-50%,-50%) rotate(45deg);box-shadow:0 0 6px #000}
-#fleet{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#fleet{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
 .orbit-w{position:absolute;left:0;top:0;width:0;height:0;transform:translate(-50%,-50%)}
 .orbit{position:absolute;left:0;top:0;width:0;height:0}
 .orbit i,.roam{position:absolute;width:calc(5.5px*var(--u,1));height:calc(4.6px*var(--u,1));background:currentColor;clip-path:polygon(100% 50%,10% 0,35% 50%,10% 100%)}
@@ -225,7 +225,7 @@ dialog textarea{height:260px;font:13px Georgia,serif;margin:6px 0}
 @media(min-width:1200px){.ptsbadge{display:inline-block}} /* wide page: the points also lead the name */#players input[type=number]{width:64px}
 .panel{background:var(--panel);border:1px solid var(--line);padding:12px}
 #map{position:relative;aspect-ratio:1448/1086;background:#000 url(map.webp) center/cover;border:1px solid var(--line);overflow:hidden}
-.spot{position:absolute;translate:-50% -50%;width:92px;height:92px;border-radius:50%;border:2px solid transparent;background:transparent;color:var(--text);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 0 2px;font:bold 16px Georgia}
+.spot{position:absolute;z-index:2;translate:-50% -50%;width:92px;height:92px;border-radius:50%;border:2px solid transparent;background:transparent;color:var(--text);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 0 2px;font:bold 16px Georgia}
 #spec-wrap{text-align:center;margin:-16px 0 40px}#login.hide + #spec-wrap{display:none}
 body.spectator aside,body.spectator #players,body.spectator #journal{display:none}
 body.spectator main{grid-template-columns:1fr}
@@ -904,7 +904,7 @@ function drawFleet(f) {
 // drop pods: every few seconds a ship that orbits a planet releases a pod, which falls on the planet and flashes
 function launchPod() {
   if (document.body.classList.contains('ended') || document.hidden || fxOff || !lastFleet || matchMedia('(prefers-reduced-motion: reduce)').matches || fleetEl.querySelectorAll('.pod').length >= 4) return;
-  const ships = [...fleetEl.querySelectorAll('.orbit-w .orbit i')];
+  const ships = [...fleetEl.querySelectorAll('.orbit-w[data-p] .orbit i.sp')];
   if (!ships.length) return;
   const ship = ships[Math.floor(Math.random() * ships.length)], w = ship.closest('.orbit-w');
   const planet = lastFleet.planets.find((q) => q.id === w.dataset.p);

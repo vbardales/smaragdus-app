@@ -65,6 +65,7 @@ Last update: 2026-11-29.
 - [ ] Add short, clear transitions to map zoom, planet cards, dialogs and message reader.
 - [ ] Add satisfying action feedback: investment accepted, score changed, tier unlocked, message arrived.
 - [ ] Add a few rare narrative surprises tied to the campaign, not random page-wide effects.
+- [?] Easter egg proposal from Mousse: reveal a cryptic "Signal mystérieux" after 10 completed explorations (narrative only, no mechanical bonus). Prefer an in-world QG transmission over a hidden metadata code; decide whether the counter is global, per player or per camp before implementation.
 - [ ] Give placed micro-map sprites a few restrained, low-amplitude idle motions.
 - [ ] Check every new effect with reduced motion, the existing map-effects toggle, keyboard use and mobile layouts.
 
@@ -72,10 +73,12 @@ Last update: 2026-11-29.
 
 - [x] Ships smaller (arrow 5.5 px, sprite 15 px instead of 7 / 26 px).
 - [x] Ships in the colours of the legions present on the planet (livery table in the page; the camp colour if no legion is known). Sprites, when supplied, keep the camp colours.
-- [x] More random: each ship has its own tilted elliptical orbit, radius, speed and direction (stable between redraws); 3 ships in 10 are patrols drifting to another world and back.
+- [x] Ships follow the full elliptical orbital lane around Smaragdus for their planet; they stay outside the sun and orient to their actual direction of travel.
+- [x] Planet discs occlude far-side ships and near-side ships pass in front; orbit tracks no longer use straight patrol routes that can cut across the sun.
+- [x] Planet names and clickable labels are stacked above the fleet layer, including ships passing in front of a globe.
 - [x] Much slower: one orbit takes 50 to 140 s (was 5 to 10 s); idle ships take 70 s and more to cross the map.
 - [x] The lonely oversized banner: flags are now planted on the planet (9 px, sprites 13 px) instead of floating 38 px above it.
-- [x] Everything on the map slowed down again (owner: "fourmis"): orbits 200 to 560 s per turn, patrols and idle ships 4 times slower, pods fall in 9 to 14 s and leave every 7 to 16 s.
+- [x] Ambient orbital speed remains slow (210 to 510 s per turn); idle ships use the same safe orbital lanes. Pods fall in 9 to 14 s and leave every 7 to 16 s.
 - [ ] Check the speed and size by eye on the live site, tune `--t` and sizes if needed.
 - [x] Drop pods much smaller (2.4 px plain shape, 5 px sprite, short fall, small flash) to match the ship scale.
 - [x] Drop pods now leave an orbiting ship (script-driven, every 2.5-7 s, at most 4 at once) and fall on the planet with a flash; none under reduced motion or when animations are hidden.

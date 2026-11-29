@@ -229,9 +229,10 @@ function deliver(planet, pa, players) {
 // Who is told about a tier: the players tied to a camp it served (the winner of a race tier, the camps that invested for a shared one), and
 // the players who pick their camp at each investment (Alpha Legion, neutrals), since both camps are open to them. The other camp learns nothing:
 // not the tier, not its nature, not who won. The admin (viewer null) sees everything.
+const hasPublicDoc = (pa) => docsOf(pa).some((d) => d.audience === 'all');
 const servedBy = (viewer, pa) => {
   const side = fixedSide(viewer);
-  return !side || (pa.winnerSide ? [pa.winnerSide] : pa.camps).includes(side);
+  return !side || hasPublicDoc(pa) || (pa.winnerSide ? [pa.winnerSide] : pa.camps).includes(side);
 };
 // log line scope for the camps involved: one camp = only its players (and free-choice players), several = everyone
 const campScope = (sides) => (sides.length === 1 ? `camp:${sides[0]}` : 'public');
@@ -310,7 +311,9 @@ function view(role, me) {
       const won = pa.winnerId === me.id;
       // the document (title, text, images) is for the whole camp; the bonus (rules, lot) only for those who invested for the camp that won
       const contrib = pa.shared ? ['loyalist', 'renegade'].some((side) => me.alloc[gaugeOf(t, side)?.id] > 0) : me.alloc[gaugeOf(t, pa.winnerSide)?.id] > 0;
-      return { t: m.t, fx: t.fx || '', targetId: t.id, tierId: pa.id, targetName: t.name, side: pa.winnerSide, label: pa.label, title: pa.title, fluff: pa.fluff, docs: docsOf(pa).filter((d) => contrib || !['rule', 'prize'].includes(d.type)), hasPrize: contrib && !!pa.prize, won, winnerName: pa.winnerName };
+      const camp = !fixedSide(me) || (pa.winnerSide ? pa.winnerSide === fixedSide(me) : (pa.camps || []).includes(fixedSide(me))), level = contrib ? 3 : camp ? 2 : 1; // what the viewer is: contributor of the camp, member of the camp, anybody
+      const docs = docsOf(pa).filter((d) => ({ contrib: 3, camp: 2, all: 1 })[d.audience] <= level);
+      return { t: m.t, fx: t.fx || '', targetId: t.id, tierId: pa.id, targetName: t.name, side: pa.winnerSide, label: pa.label, title: pa.title, fluff: docs.find((d) => d.type === 'fluff')?.text ?? '', docs, hasPrize: contrib && !!pa.prize, won, winnerName: pa.winnerName };
     }).filter(Boolean).reverse();
   }
   if (me || isAdmin) out.wheel = wheelView();
@@ -640,13 +643,15 @@ function validateConfig(c) {
 const DOC_TYPES = ['fluff', 'image', 'prize', 'reclass', 'rule'];
 const str = (v) => String(v ?? '');
 // document templates: the transcript (vox) layout, or the look of a kind of document (audio log, technical plans, confidential memo, alert, parchment, survey)
+const AUDIENCES = ['contrib', 'camp', 'all'];
+const audienceOf = (v, type) => (AUDIENCES.includes(v) ? v : ['rule', 'prize'].includes(type) ? 'contrib' : 'camp');
 const TEMPLATES = ['standard', 'vox', 'audio', 'tech', 'memo', 'alert', 'parch', 'survey'];
 const templateOf = (v) => (TEMPLATES.includes(v) ? v : 'standard');
 const worldClass = (v) => str(v).toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 40);
 function docsOf(pa) {
-  const blank = { id: '', type: '', title: '', text: '', url: '', caption: '', template: 'standard', cssClass: '', rule: '' };
+  const blank = { id: '', type: '', title: '', text: '', url: '', caption: '', template: 'standard', audience: '', cssClass: '', rule: '' };
   if (Array.isArray(pa.docs)) {
-    return pa.docs.filter((d) => DOC_TYPES.includes(d?.type)).map((d, i) => ({ ...blank, id: str(d.id) || `${pa.id}-d${i}`, type: d.type, title: str(d.title).slice(0, 200), text: str(d.text), url: /^(\/|https?:\/\/)/.test(str(d.url).trim()) ? str(d.url).trim().slice(0, 500) : '', caption: str(d.caption).slice(0, 300), template: templateOf(d.template), cssClass: worldClass(d.cssClass), rule: str(d.rule).slice(0, 200) }));
+    return pa.docs.filter((d) => DOC_TYPES.includes(d?.type)).map((d, i) => ({ ...blank, id: str(d.id) || `${pa.id}-d${i}`, type: d.type, title: str(d.title).slice(0, 200), text: str(d.text), url: /^(\/|https?:\/\/)/.test(str(d.url).trim()) ? str(d.url).trim().slice(0, 500) : '', caption: str(d.caption).slice(0, 300), template: templateOf(d.template), audience: audienceOf(d.audience, d.type), cssClass: worldClass(d.cssClass), rule: str(d.rule).slice(0, 200) }));
   }
   const out = [];
   if (str(pa.fluff).trim()) out.push({ ...blank, type: 'fluff', text: str(pa.fluff), template: templateOf(pa.template) });
@@ -654,7 +659,7 @@ function docsOf(pa) {
   if (str(pa.rules).trim()) out.push({ ...blank, type: 'rule', title: 'Doctrine acquise', text: str(pa.rules) });
   if (str(pa.prize).trim()) out.push({ ...blank, type: 'prize', text: str(pa.prize) });
   if (str(pa.nature).trim()) out.push({ ...blank, type: 'reclass', text: str(pa.nature) });
-  return out.map((d, i) => ({ ...d, id: `${pa.id}-d${i}` }));
+  return out.map((d, i) => ({ ...d, audience: audienceOf(d.audience, d.type), id: `${pa.id}-d${i}` }));
 }
 const firstDoc = (docs, type) => docs.find((d) => d.type === type);
 

@@ -1726,7 +1726,7 @@ function buildEditor() {
     pa.docs ??= [];
     const world = (d) => text(d, 'cssClass', { placeholder: 'Classe CSS de monde', style: 'width:160px' });
     const fieldsOf = (d) => ({
-      fluff: () => [area(d, 'text', { placeholder: 'Texte du document (lignes [hh:mm:ss] ou ++ : affichées comme une vox)' }), h('div', { class: 'row' }, pick(d, 'template', [['standard', 'Gabarit automatique (selon la pièce jointe)'], ['vox', 'Transcription vox'], ['survey', 'Rapport de reconnaissance'], ['tech', 'Plans et fiches techniques'], ['memo', 'Mémorandum confidentiel'], ['alert', 'Alerte'], ['parch', 'Parchemin, poème'], ['audio', 'Enregistrement audio']]), world(d))],
+      fluff: () => [area(d, 'text', { placeholder: 'Texte du document (lignes [hh:mm:ss] ou ++ : affichées comme une vox)' }), h('div', { class: 'row' }, pick(d, 'audience', [['contrib', 'Contributeurs du camp'], ['camp', 'Tout le camp'], ['all', 'Tout le monde']]), pick(d, 'template', [['standard', 'Gabarit automatique (selon la pièce jointe)'], ['vox', 'Transcription vox'], ['survey', 'Rapport de reconnaissance'], ['tech', 'Plans et fiches techniques'], ['memo', 'Mémorandum confidentiel'], ['alert', 'Alerte'], ['parch', 'Parchemin, poème'], ['audio', 'Enregistrement audio']]), world(d))],
       image: () => [h('div', { class: 'row' }, text(d, 'url', { placeholder: 'Lien de l\'image (ex. /img/mk6.webp)', style: 'flex:1' }), text(d, 'caption', { placeholder: 'Légende', style: 'flex:1' }), world(d))],
       prize: () => [area(d, 'text', { placeholder: 'Texte de présentation du lot. Tirage au sort pondéré par les points investis.' }), world(d)],
       reclass: () => [area(d, 'text', { placeholder: 'Nouvelle nature de la planète, pour toute la faction' }), world(d)],
@@ -1745,7 +1745,6 @@ function buildEditor() {
     [...t.tiers].sort((a, b) => a.threshold - b.threshold).map((pa) => fold(`${t.id}/${pa.id}`, h('details', { class: 'tier' },
       h('summary', {}, `${pa.threshold} pts : ${pa.label}${live(t.id, pa.id)?.unlocked ? ' ✓ remporté' : ''}`),
       h('div', { class: 'row' }, text(pa, 'label', { placeholder: 'Nom du palier', style: 'width:140px' }), text(pa, 'title', { placeholder: 'Titre du document pour les contributeurs', style: 'flex:1' })),
-      area(pa, 'teaser', { placeholder: 'Texte pour la faction : encart court pour les membres du camp qui n\'ont pas investi ici (1re ligne = titre)' }),
       flag(pa, 'shared', 'Premier contact : pas de course, documents pour les deux camps'),
       docEditor(pa)))))));
 

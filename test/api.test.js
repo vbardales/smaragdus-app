@@ -452,6 +452,21 @@ test('document templates: the seed gives a look to the documents, an unknown tem
   assert.equal((await admin('PUT', '/api/admin/config', cfg)).status, 200);
 });
 
+test('document audience: defaults by type, unknown values fall back, saved as chosen', async () => {
+  const cfg = (await admin('GET', '/api/state')).json.config;
+  const tier = cfg.targets.flatMap((x) => x.tiers || []).find((x) => x.id === 'grus-3');
+  const rule = tier.docs.find((d) => d.type === 'rule'), fluff = tier.docs.find((d) => d.type === 'fluff');
+  assert.equal(rule.audience, 'contrib', 'a rule is for the contributors by default');
+  assert.equal(fluff.audience, 'camp', 'a document is for the whole camp by default');
+  rule.audience = 'all'; fluff.audience = 'bizarre';
+  assert.equal((await admin('PUT', '/api/admin/config', cfg)).status, 200);
+  const back = (await admin('GET', '/api/state')).json.config.targets.flatMap((x) => x.tiers || []).find((x) => x.id === 'grus-3');
+  assert.equal(back.docs.find((d) => d.type === 'rule').audience, 'all');
+  assert.equal(back.docs.find((d) => d.type === 'fluff').audience, 'camp', 'unknown: back to the default of its type');
+  back.docs.find((d) => d.type === 'rule').audience = 'contrib';
+  assert.equal((await admin('PUT', '/api/admin/config', { ...(await admin('GET', '/api/state')).json.config, targets: (await admin('GET', '/api/state')).json.config.targets.map((x) => (x.id === 'grus' ? { ...x, tiers: x.tiers.map((y) => (y.id === 'grus-3' ? back : y)) } : x)) })).status, 200);
+});
+
 // ---------- unknown errors ----------
 test('a malformed request answers 400 in French, a server bug answers 500 without internals', async () => {
   const bad = await fetch(base + '/api/admin/config', { method: 'PUT', headers: { 'x-token': ADMIN, 'Content-Type': 'application/json' }, body: '{pas du json' });

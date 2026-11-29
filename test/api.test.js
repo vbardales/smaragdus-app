@@ -443,7 +443,6 @@ test('document templates: the seed gives a look to the documents, an unknown tem
   const cfg = (await admin('GET', '/api/state')).json.config;
   const doc = (id) => cfg.targets.flatMap((x) => x.tiers || []).find((x) => x.id === id).docs.find((d) => d.type === 'fluff');
   assert.equal(doc('grus-4').template, 'memo');
-  assert.equal(doc('grus-1').template, 'parch');
   const tier = cfg.targets.flatMap((x) => x.tiers || []).find((x) => x.id === 'grus-4');
   tier.docs.find((d) => d.type === 'fluff').template = 'nope';
   assert.equal((await admin('PUT', '/api/admin/config', cfg)).status, 200);

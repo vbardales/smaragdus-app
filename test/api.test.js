@@ -439,6 +439,20 @@ test('visitors see the points of each camp and legion (assigned or not), never o
   }
 });
 
+test('document templates: the seed gives a look to the documents, an unknown template falls back to standard', async () => {
+  const cfg = (await admin('GET', '/api/state')).json.config;
+  const doc = (id) => cfg.targets.flatMap((x) => x.tiers || []).find((x) => x.id === id).docs.find((d) => d.type === 'fluff');
+  assert.equal(doc('grus-4').template, 'memo');
+  assert.equal(doc('grus-1').template, 'parch');
+  const tier = cfg.targets.flatMap((x) => x.tiers || []).find((x) => x.id === 'grus-4');
+  tier.docs.find((d) => d.type === 'fluff').template = 'nope';
+  assert.equal((await admin('PUT', '/api/admin/config', cfg)).status, 200);
+  const back = (await admin('GET', '/api/state')).json.config.targets.flatMap((x) => x.tiers || []).find((x) => x.id === 'grus-4');
+  assert.equal(back.docs.find((d) => d.type === 'fluff').template, 'standard');
+  tier.docs.find((d) => d.type === 'fluff').template = 'memo';
+  assert.equal((await admin('PUT', '/api/admin/config', cfg)).status, 200);
+});
+
 // ---------- unknown errors ----------
 test('a malformed request answers 400 in French, a server bug answers 500 without internals', async () => {
   const bad = await fetch(base + '/api/admin/config', { method: 'PUT', headers: { 'x-token': ADMIN, 'Content-Type': 'application/json' }, body: '{pas du json' });

@@ -1604,7 +1604,7 @@ function openMail(i) {
   applyAmbiance();
   const firstFluff = (m.docs || []).find((d) => d.type === 'fluff');
   const docs = (m.docs || []).filter((d) => d !== firstFluff); // the first document is the body of the message
-  const dlg = h('dialog', { class: 'reader th-' + m.targetId + ' doc-' + docKind(m.fluff) + (m.fx ? ' fx-' + m.fx : '') });
+  const dlg = h('dialog', { class: 'reader th-' + m.targetId + ' doc-' + (['audio', 'tech', 'memo', 'alert', 'parch', 'survey'].includes(firstFluff?.template) ? firstFluff.template : docKind(m.fluff)) + (m.fx ? ' fx-' + m.fx : '') });
   const go = (j) => { dlg.close(); openMail(j); };
   dlg.append(...[
     planetBg(m.targetId), // the planet the report comes from, faded behind the text
@@ -1726,7 +1726,7 @@ function buildEditor() {
     pa.docs ??= [];
     const world = (d) => text(d, 'cssClass', { placeholder: 'Classe CSS de monde', style: 'width:160px' });
     const fieldsOf = (d) => ({
-      fluff: () => [area(d, 'text', { placeholder: 'Texte du document (lignes [hh:mm:ss] ou ++ : affichées comme une vox)' }), h('div', { class: 'row' }, pick(d, 'template', [['standard', 'Gabarit standard'], ['vox', 'Gabarit vox']]), world(d))],
+      fluff: () => [area(d, 'text', { placeholder: 'Texte du document (lignes [hh:mm:ss] ou ++ : affichées comme une vox)' }), h('div', { class: 'row' }, pick(d, 'template', [['standard', 'Gabarit automatique (selon la pièce jointe)'], ['vox', 'Transcription vox'], ['survey', 'Rapport de reconnaissance'], ['tech', 'Plans et fiches techniques'], ['memo', 'Mémorandum confidentiel'], ['alert', 'Alerte'], ['parch', 'Parchemin, poème'], ['audio', 'Enregistrement audio']]), world(d))],
       image: () => [h('div', { class: 'row' }, text(d, 'url', { placeholder: 'Lien de l\'image (ex. /img/mk6.webp)', style: 'flex:1' }), text(d, 'caption', { placeholder: 'Légende', style: 'flex:1' }), world(d))],
       prize: () => [area(d, 'text', { placeholder: 'Texte de présentation du lot. Tirage au sort pondéré par les points investis.' }), world(d)],
       reclass: () => [area(d, 'text', { placeholder: 'Nouvelle nature de la planète, pour toute la faction' }), world(d)],

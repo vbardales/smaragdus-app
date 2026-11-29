@@ -639,14 +639,17 @@ function validateConfig(c) {
 // without `docs` (old files, seed-planets.json) gets its documents from those flat fields.
 const DOC_TYPES = ['fluff', 'image', 'prize', 'reclass', 'rule'];
 const str = (v) => String(v ?? '');
+// document templates: the transcript (vox) layout, or the look of a kind of document (audio log, technical plans, confidential memo, alert, parchment, survey)
+const TEMPLATES = ['standard', 'vox', 'audio', 'tech', 'memo', 'alert', 'parch', 'survey'];
+const templateOf = (v) => (TEMPLATES.includes(v) ? v : 'standard');
 const worldClass = (v) => str(v).toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 40);
 function docsOf(pa) {
   const blank = { id: '', type: '', title: '', text: '', url: '', caption: '', template: 'standard', cssClass: '', rule: '' };
   if (Array.isArray(pa.docs)) {
-    return pa.docs.filter((d) => DOC_TYPES.includes(d?.type)).map((d, i) => ({ ...blank, id: str(d.id) || `${pa.id}-d${i}`, type: d.type, title: str(d.title).slice(0, 200), text: str(d.text), url: /^(\/|https?:\/\/)/.test(str(d.url).trim()) ? str(d.url).trim().slice(0, 500) : '', caption: str(d.caption).slice(0, 300), template: d.template === 'vox' ? 'vox' : 'standard', cssClass: worldClass(d.cssClass), rule: str(d.rule).slice(0, 200) }));
+    return pa.docs.filter((d) => DOC_TYPES.includes(d?.type)).map((d, i) => ({ ...blank, id: str(d.id) || `${pa.id}-d${i}`, type: d.type, title: str(d.title).slice(0, 200), text: str(d.text), url: /^(\/|https?:\/\/)/.test(str(d.url).trim()) ? str(d.url).trim().slice(0, 500) : '', caption: str(d.caption).slice(0, 300), template: templateOf(d.template), cssClass: worldClass(d.cssClass), rule: str(d.rule).slice(0, 200) }));
   }
   const out = [];
-  if (str(pa.fluff).trim()) out.push({ ...blank, type: 'fluff', text: str(pa.fluff) });
+  if (str(pa.fluff).trim()) out.push({ ...blank, type: 'fluff', text: str(pa.fluff), template: templateOf(pa.template) });
   for (const u of pa.images || []) if (str(u).trim()) out.push({ ...blank, type: 'image', url: str(u) });
   if (str(pa.rules).trim()) out.push({ ...blank, type: 'rule', title: 'Doctrine acquise', text: str(pa.rules) });
   if (str(pa.prize).trim()) out.push({ ...blank, type: 'prize', text: str(pa.prize) });

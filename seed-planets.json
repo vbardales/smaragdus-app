@@ -19,7 +19,8 @@
     ],
     "rules": "",
     "nature": "Centre urbain (type γ)",
-    "teaser": "GRUS : SILENCE À XIAN\nLa cité conserve son alimentation et ses portes restent ouvertes. Aucun habitant ne répond aux appels."
+    "teaser": "GRUS : SILENCE À XIAN\nLa cité conserve son alimentation et ses portes restent ouvertes. Aucun habitant ne répond aux appels.",
+    "template": "survey"
    },
    {
     "id": "grus-1",
@@ -33,7 +34,8 @@
     ],
     "rules": "",
     "nature": "",
-    "teaser": "GRUS : FEUILLET SANS SIGNATURE\nUn texte a été retrouvé dans une bibliothèque épargnée. Son origine et sa date restent inconnues."
+    "teaser": "GRUS : FEUILLET SANS SIGNATURE\nUn texte a été retrouvé dans une bibliothèque épargnée. Son origine et sa date restent inconnues.",
+    "template": "parch"
    },
    {
     "id": "grus-2",
@@ -44,7 +46,8 @@
     "images": [],
     "rules": "",
     "nature": "Monde sauvage (type ɸλ)",
-    "teaser": "GRUS : TRACES AUX CONTREFORTS\nLa patrouille Est-04 signale une activité humaine au-delà du périmètre de Xian. Le contact n’a pas encore été établi."
+    "teaser": "GRUS : TRACES AUX CONTREFORTS\nLa patrouille Est-04 signale une activité humaine au-delà du périmètre de Xian. Le contact n’a pas encore été établi.",
+    "template": "survey"
    },
    {
     "id": "grus-3",
@@ -55,7 +58,8 @@
     "images": [],
     "rules": "Choisissez une unité ayant les Traits Solar Auxilia, Imperialis Militia ou la règle spéciale Inductii. Elle gagne la règle spéciale Feral Warriors (voir Liber Militia p.6).",
     "nature": "",
-    "teaser": "GRUS : ÉVALUATION DE TERRAIN\nLe rapport d’observation relève chez certains habitants une résistance inhabituelle aux conditions locales. Une expertise complémentaire est demandée."
+    "teaser": "GRUS : ÉVALUATION DE TERRAIN\nLe rapport d’observation relève chez certains habitants une résistance inhabituelle aux conditions locales. Une expertise complémentaire est demandée.",
+    "template": "tech"
    },
    {
     "id": "grus-4",
@@ -66,7 +70,8 @@
     "images": [],
     "rules": "",
     "nature": "",
-    "teaser": "GRUS : RÉVISION DU DOSSIER XIAN\nUne pièce d’archive contredit la chronologie retenue jusqu’ici. La note ne porte aucun nom d’autorité."
+    "teaser": "GRUS : RÉVISION DU DOSSIER XIAN\nUne pièce d’archive contredit la chronologie retenue jusqu’ici. La note ne porte aucun nom d’autorité.",
+    "template": "memo"
    }
   ]
  },
@@ -165,7 +170,8 @@
     "rules": "",
     "nature": "",
     "teaser": "SCORPIUS IV : GÉOMÉTRIE DES CRATÈRES\nLes impacts suivent une distribution trop régulière pour être attribuée aux seuls combats. Les équipes demandent l’accès au secteur central.",
-    "shared": true
+    "shared": true,
+    "template": "survey"
    },
    {
     "id": "scorpius-1",
@@ -176,7 +182,8 @@
     "images": [],
     "rules": "",
     "nature": "",
-    "teaser": ""
+    "teaser": "",
+    "template": "survey"
    },
    {
     "id": "scorpius-2",
@@ -188,7 +195,8 @@
     "rules": "Dotation : le gagnant du lot disposera de Grenades Vortex dans la suite de la campagne. Les détails lui sont remis en main propre par les organisateurs.",
     "nature": "",
     "teaser": "SCORPIUS IV : CAISSE SOUS SCELLÉS\nUne caisse porte le sceau de l’Ordonnance impériale et un inventaire incomplet. Son ouverture reste soumise au contrôle du commandement.",
-    "prize": "Des Grenades Vortex (lot pour un seul joueur, tiré au sort)"
+    "prize": "Des Grenades Vortex (lot pour un seul joueur, tiré au sort)",
+    "template": "tech"
    },
    {
     "id": "scorpius-3",
@@ -200,7 +208,8 @@
     "rules": "Espionnage (le joueur peut récupérer une info narrative d’un palier inférieur ou égal d’une autre planète)",
     "nature": "",
     "teaser": "SCORPIUS IV : SIGNAL SOUS LE BASALTE\nUn poste de mesure a transmis une courte séquence après sa remise sous tension. Les coordonnées associées ne figurent pas sur les cartes.",
-    "prize": "Tu peux choisir une info sur une planète pour un palier jusqu'au palier 3. (lot pour un seul joueur, tiré au sort)"
+    "prize": "Tu peux choisir une info sur une planète pour un palier jusqu'au palier 3. (lot pour un seul joueur, tiré au sort)",
+    "template": "memo"
    },
    {
     "id": "scorpius-4",
@@ -213,7 +222,8 @@
     ],
     "rules": "",
     "nature": "Monde mort (type δ)",
-    "teaser": ""
+    "teaser": "",
+    "template": "memo"
    }
   ]
  },
@@ -238,7 +248,8 @@
     ],
     "rules": "",
     "nature": "Monde hostile (type δτ)",
-    "teaser": "CANCER : ALERTE DE NAVIGATION\nUne perturbation demeure au-dessus des cales sèches. Les relevés d’approche et les cartes impériales ne décrivent pas le même relief."
+    "teaser": "CANCER : ALERTE DE NAVIGATION\nUne perturbation demeure au-dessus des cales sèches. Les relevés d’approche et les cartes impériales ne décrivent pas le même relief.",
+    "template": "survey"
    },
    {
     "id": "cancer-1",
@@ -249,7 +260,8 @@
     "images": [],
     "rules": "Bonus Legions Imperialis (Baie de Chargement de véhicules super-lourds). Bonus aéronefs (pas de malus au jet de Réserves dus aux Affectations de Combat successives)",
     "nature": "Monde hostile (type δτ) – (chantiers navals)",
-    "teaser": "CANCER : DÉPÔT K-04\nUne voûte intacte a été ouverte sous les chantiers. Les équipes inventorient son contenu avant toute redistribution."
+    "teaser": "CANCER : DÉPÔT K-04\nUne voûte intacte a été ouverte sous les chantiers. Les équipes inventorient son contenu avant toute redistribution.",
+    "template": "survey"
    },
    {
     "id": "cancer-2",
@@ -263,7 +275,8 @@
     "rules": "Le Land Speeder Tempest est jouable (dans un hangar).\n\nDotation : le gagnant du lot pourra jouer le Land Speeder Tempest dans la suite de la campagne. Les plans et détails lui sont remis en main propre par les organisateurs.",
     "nature": "",
     "teaser": "CANCER : JOURNAL DU HANGAR H-12\nLes registres de maintenance indiquent qu’un appareil attend ici depuis plus longtemps que ne le permettent les archives du chantier.",
-    "prize": "Blueprint du Land Speeder Tempest, puis Land Speeder Tempest (lot pour un seul joueur, tiré au sort)"
+    "prize": "Blueprint du Land Speeder Tempest, puis Land Speeder Tempest (lot pour un seul joueur, tiré au sort)",
+    "template": "tech"
    },
    {
     "id": "cancer-3",
@@ -274,7 +287,8 @@
     "images": [],
     "rules": "",
     "nature": "",
-    "teaser": "CANCER : INVENTAIRE REPRIS\nLes cartes nomment des chantiers, mais aucune infrastructure lourde n'a été retrouvée. Les reliques abondent au point que les équipes doivent reprendre leur inventaire."
+    "teaser": "CANCER : INVENTAIRE REPRIS\nLes cartes nomment des chantiers, mais aucune infrastructure lourde n'a été retrouvée. Les reliques abondent au point que les équipes doivent reprendre leur inventaire.",
+    "template": "memo"
    },
    {
     "id": "cancer-4",
@@ -288,7 +302,8 @@
     "rules": "Plans du Stormraven. Le Stormraven est jouable pendant les Chroniques de l’Hérésie.\n\nDotation : le gagnant du lot pourra jouer le Stormraven dans la suite de la campagne. Les plans et détails lui sont remis en main propre par les organisateurs.",
     "nature": "",
     "teaser": "CANCER : CALE SÈCHE 9\nUne coque a été repérée sous les décombres, toujours retenue par ses berceaux. Le rapport d’état est en cours de vérification.",
-    "prize": "Un Stormraven (lot pour un seul joueur, tiré au sort)"
+    "prize": "Un Stormraven (lot pour un seul joueur, tiré au sort)",
+    "template": "tech"
    }
   ],
   "lbl": "up"

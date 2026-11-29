@@ -1898,7 +1898,7 @@ function buildPlayersUi() {
       h('p', { class: 'dim' }, 'Import d\'un fichier JSON : planètes (comme seed-planets.json), joueurs (comme seed-players.json) ou configuration complète.'),
       h('label', { class: 'dim', style: 'display:block' }, keep, ' Conserver les scores (investissements et paliers remportés). Décoché : la partie est remise à zéro après l\'import.'),
       h('div', { class: 'row' }, h('button', { onclick: () => file.click() }, 'Importer un fichier JSON…'), file), ioNote,
-      h('p', { class: 'dim' }, 'JSON brut (avancé), configuration et joueurs sans leurs points : "Sauvegarder" l\'applique immédiatement à tout le système.'), json, h('div', { class: 'row' }, jsonFull, jsonSave), jsonNote,
+      h('p', { class: 'dim' }, 'JSON brut (avancé), configuration et joueurs avec leurs points et leurs assignations : "Sauvegarder" l\'applique immédiatement à tout le système.'), json, h('div', { class: 'row' }, jsonFull, jsonSave), jsonNote,
       h('p', { class: 'dim' }, 'Reset : efface tous les investissements, gagnants de paliers, rapports reçus et le journal. Les joueurs, leurs points et la config sont conservés. « + points à zéro » remet aussi le total de points de chaque joueur à 0.'),
       h('div', { class: 'row' },
         h('button', { onclick: () => confirm('Remettre la partie à zéro ? (les points des joueurs sont conservés)') && act('POST', '/api/admin/reset', {}) }, 'Reset partie'),
@@ -1934,7 +1934,7 @@ function renderPlayers() {
   playersUi.fillScribe(state.scribe);
   playersUi.comState.textContent = (cm?.provider ? `API ${cm.provider.name === 'anthropic' ? 'Claude' : 'OpenAI'} (modèle ${cm.provider.model})` :'Aucune clé API : phrases préécrites.')
     + (cm?.last ? ` Dernier commentaire : ${cm.last.source === 'api' ? 'API' : 'phrases préécrites' + (cm.last.error ? ' (' + cm.last.error + ')' : '')}.` : '');
-  if (!playersUi.isJsonDirty()) playersUi.json.value = JSON.stringify({ ...state.config, players: state.players.map(({ id, name, fluffName, email, factionId, army, code }) => ({ id, name, fluffName, email, factionId, army, code })) }, null, 1);
+  if (!playersUi.isJsonDirty()) playersUi.json.value = JSON.stringify({ ...state.config, players: state.players.map(({ id, name, fluffName, email, discord, factionId, army, code, points, alloc, against, abilityUsed }) => ({ id, name, fluffName, email, discord, factionId, army, code, points, alloc: alloc || {}, against: against || {}, abilityUsed: !!abilityUsed })) }, null, 1);
   setOptions(playersUi.fs, state.factions.map((f) => [f.id, f.name]));
   setOptions(playersUi.ar, (state.config.armies || []).map((x) => [x.name, x.name]), 'Légion');
   const typing = playersUi.rows.contains(document.activeElement) && document.activeElement.tagName === 'INPUT'; // an amount being typed

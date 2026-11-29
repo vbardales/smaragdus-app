@@ -109,7 +109,8 @@ function save() {
   }, 100);
 }
 // scope: 'public' = every player, 'camp:<side>' = that camp's players (and the players without a fixed camp), a player id = that player (and admin), undefined = admin only
-const logEvt = (text, scope) => { S.log.unshift({ n: S.logSeq = (S.logSeq || 0) + 1, t: Date.now(), text, scope }); S.log.length = Math.min(S.log.length, 200); };
+let logClock = null; // set while the admin injects a line: the register then shows the hour he gave, as if it had passed
+const logEvt = (text, scope) => { S.log.unshift({ n: S.logSeq = (S.logSeq || 0) + 1, t: logClock ?? Date.now(), text, scope }); S.log.length = Math.min(S.log.length, 200); };
 
 // ---------- logic ----------
 // Players invest on a planet's loyalist or renegade gauge (their camp). Neutral players and the Alpha Legion pick the camp
@@ -894,6 +895,15 @@ http.createServer(async (req, res) => {
           logEvt('La campagne est terminée : les investissements sont fermés', 'public');
           stimulate('end', { side: 'loyalist', force: true }); stimulate('end', { side: 'renegade', force: true });
         }
+      } else if (route === 'POST /api/admin/inject') { // an investment applied as if it had been made at the given hour (register, tiers and the rest follow)
+        const p = S.players[b.playerId], t = S.targets.find((x) => x.id === b.targetId);
+        if (!p) throw new Error('Joueur inconnu');
+        if (!t) throw new Error('Cible inconnue');
+        const at = b.at === undefined || b.at === null ? null : int(b.at);
+        if (at !== null && (at > Date.now() + 60_000 || at < Date.now() - 7 * 864e5)) throw new Error('Heure hors limites (7 jours dans le passé au plus)');
+        logClock = at;
+        try { allocate(p, t, int(b.amount), !!b.against); } finally { logClock = null; }
+        S.log.sort((x, y) => y.t - x.t); // the injected line takes its place in time
       } else if (route === 'POST /api/admin/tiers-lock') { // freeze or release the tier system; on release, everything reached meanwhile is settled at once
         const lock = !!b.locked;
         if (lock !== !!S.tiersLocked) {

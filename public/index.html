@@ -928,9 +928,38 @@ function updateDaylight() {
 updateDaylight(); setInterval(updateDaylight, 60_000);
 
 // campaign log: the admin can filter it by text (also on player names) and by kind
-let logQuery = '', logScope = '', logUi = null;
+let logQuery = '', logScope = '', logUi = null, injectUi = null, injectSig = '';
+// admin: a line under the register to apply an investment as if it had been made at a given hour
+function fillInject() {
+  const isAdmin = state.role === 'admin';
+  if (!isAdmin) { injectUi?.classList.add('hide'); return; }
+  const gauges = state.targets.filter((t) => t.kind === 'gauge'), sig = state.players.map((p) => p.id).join() + gauges.length;
+  if (!injectUi) {
+    injectUi = h('div', { class: 'row tools', style: 'margin-top:8px' });
+    $('#log').after(injectUi);
+  }
+  injectUi.classList.remove('hide');
+  if (sig === injectSig) return;
+  injectSig = sig;
+  const who = h('select', {}, state.players.map((p) => h('option', { value: p.id }, p.name)));
+  const tgt = h('select', {}, gauges.map((t) => h('option', { value: t.id }, t.name)));
+  const amt = h('input', { type: 'number', min: 1, step: 1, value: '1', style: 'width:70px', title: 'Points' });
+  const neg = h('input', { type: 'checkbox' });
+  const hour = h('input', { type: 'time', title: 'Heure du jour (vide : maintenant)' });
+  const note = h('span', { class: 'dim' });
+  const go = h('button', { type: 'button', onclick: async () => {
+    let at; if (hour.value) { const [hh, mm] = hour.value.split(':').map(Number), d = new Date(); d.setHours(hh, mm, 0, 0); at = d.getTime(); }
+    if (!confirm('Appliquer cette ligne' + (hour.value ? ' à ' + hour.value : '') + ' ?')) return;
+    go.disabled = true;
+    try { await api('POST', '/api/admin/inject', { playerId: who.value, targetId: tgt.value, amount: Number(amt.value), against: neg.checked, ...(at ? { at } : {}) }); note.textContent = 'Ligne appliquée ✓'; await refresh(); }
+    catch (e) { note.textContent = e.message; }
+    go.disabled = false;
+  } }, 'Injecter');
+  injectUi.replaceChildren(who, tgt, amt, h('label', { class: 'dim', title: 'Points contre l’autre camp (pouvoir de légion)' }, neg, ' contre'), hour, go, note);
+}
 function fillLog() {
   const isAdmin = state.role === 'admin';
+  fillInject();
   if (isAdmin && !logUi) {
     const q = h('input', { type: 'search', placeholder: 'Filtrer le registre : texte, nom de joueur…', style: 'flex:1' });
     const sc = h('select', {}, [['', 'Tout'], ['public', 'Public'], ['camp', 'Camps'], ['player', 'Joueurs'], ['admin', 'Admin']].map(([val, l]) => h('option', { value: val }, l)));

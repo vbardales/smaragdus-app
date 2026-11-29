@@ -319,6 +319,20 @@ test('tiers lock: points are given but no tier is won or delivered until the adm
   assert.ok(tiers.every((x) => x.unlocked), 'everything reached is settled at once on release');
 });
 
+test('inject: an investment applied as if it had been made at a given hour; refused outside the limits and for a player', async () => {
+  const p = byFaction('loyalist')[7];
+  await give(p, 20);
+  const at = Date.now() - 3 * 3600_000;
+  const r = await admin('POST', '/api/admin/inject', { playerId: p.id, targetId: 'grus-loyalist', amount: 5, at });
+  assert.equal(r.status, 200);
+  const line = (await admin('GET', '/api/state')).json.log.find((l) => l.scope === p.id && /→ .*: \+5/.test(l.text));
+  assert.ok(line, 'the line is in the register');
+  assert.equal(line.t, at, 'with the hour given');
+  assert.equal((await admin('POST', '/api/admin/inject', { playerId: p.id, targetId: 'grus-loyalist', amount: 1, at: Date.now() - 30 * 864e5 })).status, 400);
+  assert.equal((await admin('POST', '/api/admin/inject', { playerId: p.id, targetId: 'grus-loyalist', amount: 1, at: Date.now() + 3600_000 })).status, 400);
+  assert.equal((await api(p.code, 'POST', '/api/admin/inject', { playerId: p.id, targetId: 'grus-loyalist', amount: 1 })).status, 403);
+});
+
 // ---------- unknown errors ----------
 test('a malformed request answers 400 in French, a server bug answers 500 without internals', async () => {
   const bad = await fetch(base + '/api/admin/config', { method: 'PUT', headers: { 'x-token': ADMIN, 'Content-Type': 'application/json' }, body: '{pas du json' });

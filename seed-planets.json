@@ -220,6 +220,18 @@
       "audience": "camp",
       "cssClass": "",
       "rule": ""
+     },
+     {
+      "id": "grus-4-dfabius",
+      "type": "image",
+      "title": "",
+      "text": "",
+      "url": "/img/evidence/phoenix-fabius-bile-heresy-report-01.jpg",
+      "caption": "",
+      "template": "standard",
+      "audience": "camp",
+      "cssClass": "",
+      "rule": ""
      }
     ],
     "teaser": "",
@@ -241,64 +253,218 @@
     "threshold": 1,
     "label": "Premier contact",
     "title": "Rapport de reconnaissance : Biosphère de Phoenix",
-    "shared": true,
-    "fluff": "PIÈCE JOINTE : relevé cartographique et atmosphérique du système Phoenix.\n\nForêts tempérées, plaines côtières, chaînes de montagnes modérées : la biosphère est remarquablement préservée et aucune pollution industrielle n'a été détectée. Une ceinture d'astéroïdes rend l'approche extérieure périlleuse. Aucune installation n'est visible depuis l'orbite ; nous recommandons une reconnaissance au sol.",
-    "images": [
-     "/img/phoenix-world.jpg"
+    "docs": [
+     {
+      "id": "phoenix-0-d0",
+      "type": "fluff",
+      "title": "",
+      "text": "1.\tLes analyses cartographiques font état d’une planète à l’écosystème remarquablement préservé. Les paysages sont variés, avec des zones côtières paisibles, des forêts tempérées et des chaînes de montagnes moyennes. Pourquoi ce monde idéal n’a-t-il pas été exploité ? La seule hypothèse qui nous vient serait que la ceinture d’astéroïdes qui le sépare de l’extérieur du système ait participé à l’abandon d’un monde autrement prometteur.",
+      "url": "",
+      "caption": "",
+      "template": "survey",
+      "audience": "camp",
+      "cssClass": "",
+      "rule": ""
+     },
+     {
+      "id": "phoenix-0-d1",
+      "type": "image",
+      "title": "",
+      "text": "",
+      "url": "/img/phoenix-world.jpg",
+      "caption": "",
+      "template": "standard",
+      "audience": "camp",
+      "cssClass": "",
+      "rule": ""
+     }
     ],
-    "rules": "",
-    "nature": "",
-    "teaser": ""
+    "teaser": "",
+    "shared": true
    },
    {
     "id": "phoenix-1",
     "threshold": 40,
     "label": "Palier 1",
-    "title": "Un slot d'Apothicaire gratuit dans le Détachement Principal",
-    "fluff": "PIÈCE JOINTE : requête du Maître Apothicaire Asclépios au commandement.\nVISUEL AJOUTÉ : pict-capture interprétatif de Fabius Bile en tant qu'Apothicaire des Emperor’s Children pendant l’Hérésie ; ce n’est pas une représentation officielle de son apparence.\n\nJe demande l'autorisation de mobiliser un Apothicaire pour rechercher un laboratoire génétique sur Phoenix. Un environnement aussi peu pollué permettrait d'étudier les implants transhumains sans les variables propres aux mondes industriels. Les coordonnées du site restent à établir ; je requiers l'appui de confrères spécialisés.",
-    "images": [
-     "/img/phoenix-apothecary.jpg",
-     "/img/evidence/phoenix-fabius-bile-heresy-report-01.jpg"
+    "title": "Les théories du Maitre Apothicaire",
+    "docs": [
+     {
+      "id": "phoenix-1-d0",
+      "type": "fluff",
+      "title": "",
+      "text": "2.\tNous avons suivi l’hypothèse du Maître Apothicaire Asclépios, lui-même disciple des théories du seigneur Fabius Bile (réf. 3ème Légion). Nous recherchons un environnement libre de toute pollution visant à obtenir les conditions optimales à des expériences génétiques de grande ampleur. Un tel laboratoire, et je suis convaincu qu’il existe, abritera sans nul doute des avancées scientifiques majeures. Toutefois, le champ de recherche est particulièrement vaste, je vous prie d’appuyer ma requête pour que mes confrères se joignent à cette quête diligemment.",
+      "url": "",
+      "caption": "",
+      "template": "survey",
+      "audience": "camp",
+      "cssClass": "",
+      "rule": ""
+     },
+     {
+      "id": "phoenix-1-d1",
+      "type": "image",
+      "title": "",
+      "text": "",
+      "url": "/img/phoenix-apothecary.jpg",
+      "caption": "",
+      "template": "standard",
+      "audience": "camp",
+      "cssClass": "",
+      "rule": ""
+     },
+     {
+      "id": "phoenix-1-d3",
+      "type": "rule",
+      "title": "Doctrine acquise",
+      "text": "Je demande l'autorisation de mobiliser un Apothicaire pour rechercher un laboratoire génétique sur Phoenix. Un environnement aussi peu pollué permettrait d'étudier les implants transhumains sans les variables propres aux mondes industriels. Les coordonnées du site restent à établir ; je requiers l'appui de confrères spécialisés.",
+      "url": "",
+      "caption": "",
+      "template": "standard",
+      "audience": "contrib",
+      "cssClass": "",
+      "rule": "Votre Détachement Principal gagne un Choix de Support. Ce Choix ne peut servir qu'à sélectionner une unité d'Apothicaire."
+     }
     ],
-    "rules": "Votre Détachement Principal gagne un Choix de Support. Ce Choix ne peut servir qu'à sélectionner une unité d'Apothicaire.",
-    "nature": "",
-    "teaser": ""
+    "teaser": "",
+    "shared": false
    },
    {
     "id": "phoenix-2",
     "threshold": 95,
     "label": "Palier 2",
-    "title": "Une étude sur les organes Primaris",
-    "fluff": "PIÈCE JOINTE : dossier génétique extrait du laboratoire ; plusieurs sections volontairement purgées.\n\nLes notes décrivent le Magnificat, implant destiné à soutenir la croissance et à renforcer d'autres organes Astartes. Le dossier le présente comme la moitié d'une glande Immortis conçue pour les Primarques. Les plans de la seconde moitié, le Sintarius, ont été effacés. L'auteur attribue ces recherches à une lignée de travaux interdits.",
-    "images": [
-     "/img/phoenix-lab.jpg",
-     "/img/evidence/phoenix-genetics-report-01.jpg"
+    "title": "Une étude sur les organes Space Marines",
+    "docs": [
+     {
+      "id": "phoenix-2-d0",
+      "type": "fluff",
+      "title": "",
+      "text": "Mon seigneur, pardonnez-moi cette intrusion, mais nous avons trouvé le laboratoire ! A l’intérieur, nous avons fait une découverte majeure. Les données étaient là, librement accessibles,  comme si elles nous attendaient depuis toutes ces années. Je vous envoie immédiatement le dossier, tant mon exaltation en grande.",
+      "url": "",
+      "caption": "",
+      "template": "vox",
+      "audience": "camp",
+      "cssClass": "",
+      "rule": ""
+     },
+     {
+      "id": "phoenix-2-d1",
+      "type": "image",
+      "title": "",
+      "text": "",
+      "url": "/img/phoenix-lab.jpg",
+      "caption": "",
+      "template": "standard",
+      "audience": "camp",
+      "cssClass": "",
+      "rule": ""
+     },
+     {
+      "id": "phoenix-2-d2",
+      "type": "image",
+      "title": "",
+      "text": "",
+      "url": "/img/evidence/phoenix-genetics-report-01.jpg",
+      "caption": "",
+      "template": "standard",
+      "audience": "camp",
+      "cssClass": "",
+      "rule": ""
+     },
+     {
+      "id": "phoenix-2-dmx1u8rnz",
+      "type": "fluff",
+      "title": "",
+      "text": "Magnificat - Le Magnificat, également appelé \"l'Amplificateur\". C'est un petit lobe de la taille d'une vignette qui est inséré dans le cortex du cerveau. Le Magnificat sécrète des hormones qui augmentent les fonctions de croissance de l'organisme tout en intensifiant la fonction des autres implants transhumains, en particulier ceux du Bioscopea et de l'Ossmodula. En conséquence, les Astartes soumis à l’implantation sont encore plus grands d'un pied terrien (environ 0,31 mètre) et physiquement plus forts que leurs homologues.",
+      "url": "",
+      "caption": "",
+      "template": "tech",
+      "audience": "camp",
+      "cssClass": "",
+      "rule": ""
+     },
+     {
+      "id": "phoenix-2-dmx1u9huy",
+      "type": "fluff",
+      "title": "",
+      "text": "En vérité, le Magnificat n'est que la moitié de la véritable Glande Immortis à double valve (la soi-disant \"créatrice de Dieu\") que l'Empereur a créée pour ses primarques. Cependant, nous n’avons pu trouver que des matériaux et des plans génétiques pour construire le \"lobe dextrophique\" (la moitié droite de la glande Immortis), tandis que les plans pour le \"Sintarius\" (la moitié gauche) qui compléteraient le super-organe d'origine auraient été entièrement éradiqués de l’Imperium. Que cela ait été fait par la propre main de l'Empereur ou par une source infâme, nous ne pouvons le dire.",
+      "url": "",
+      "caption": "",
+      "template": "memo",
+      "audience": "camp",
+      "cssClass": "",
+      "rule": ""
+     }
     ],
-    "rules": "",
-    "nature": "Laboratoire génétique (type ρ)",
-    "teaser": ""
+    "teaser": "",
+    "shared": false
    },
    {
     "id": "phoenix-3",
     "threshold": 210,
     "label": "Palier 3",
-    "title": "Une unité Astartes de votre armée gagne la règle Expendable (1)",
-    "fluff": "PIÈCE JOINTE : extrait du journal clinique, essais du lobe dextrophique.\n\nLes essais sur le lobe ont échoué. Les sujets n'ont pas supporté la maturation accélérée. Pourtant, les données sur les implants de phase III restent prometteuses. Je demande l'assistance de mes pairs avant de reprendre les expériences. Aucun nouvel essai ne devra être lancé sans autorisation.",
-    "images": [],
-    "rules": "Une unité Astartes de votre armée gagne la règle spéciale Expendable (1) (Sacrifiable (1)).",
-    "nature": "",
-    "teaser": ""
+    "title": "Cuisant échec...",
+    "docs": [
+     {
+      "id": "phoenix-3-d0",
+      "type": "fluff",
+      "title": "",
+      "text": "Je dois concéder que les expériences sur le lobe se sont révélées des échecs cuisants. Je requiers l’assistance de mes pairs généticiens pour sortir de l’impasse. Cependant, les théories de maturation avancée sont prometteuses. Dans quelques temps, je serai à même de les mettre en pratique pour accélérer la création d’implants Space Marine de phase 3.",
+      "url": "",
+      "caption": "",
+      "template": "survey",
+      "audience": "camp",
+      "cssClass": "",
+      "rule": ""
+     },
+     {
+      "id": "phoenix-3-d1",
+      "type": "rule",
+      "title": "Doctrine acquise",
+      "text": "Les essais sur le lobe ont échoué. Les sujets n'ont pas supporté la maturation accélérée. Pourtant, les données sur les implants de phase III restent prometteuses. Je demande l'assistance de mes pairs avant de reprendre les expériences. Aucun nouvel essai ne devra être lancé sans autorisation.",
+      "url": "",
+      "caption": "",
+      "template": "standard",
+      "audience": "contrib",
+      "cssClass": "",
+      "rule": "Une unité Astartes de votre armée gagne la règle spéciale Sacrifiable (1) [Expendable (1)]."
+     }
+    ],
+    "teaser": "",
+    "shared": false
    },
    {
     "id": "phoenix-4",
     "threshold": 380,
     "label": "Palier 4",
-    "title": "Un Détachement Principal avec tous les choix de Troupes en Prime (comme pour les Primarques)",
-    "fluff": "PIÈCE JOINTE : transmission prioritaire d'Asclépios, laboratoire de Phoenix.\n\nSeigneur Bile avait raison : les fragments retrouvés permettent enfin d'approcher les secrets génétiques de l'Empereur. Les chercheurs proposent un protocole de maturation qui bouleverserait l'organisation habituelle des forces Astartes. Les dernières lignes sont tachées et la transmission s'interrompt après : « Il ne reste qu'à oser transgresser les interdits. »",
-    "images": [],
-    "rules": "Tous les Choix de Troupes de votre Détachement Principal sont des Choix Principaux (comme pour les Primarques).",
-    "nature": "",
-    "teaser": ""
+    "title": "Le centre de recherche génétique",
+    "docs": [
+     {
+      "id": "phoenix-4-d0",
+      "type": "fluff",
+      "title": "",
+      "text": "5.\tLe Seigneur Bile avait raison ! Aujourd’hui, les secrets de la science génétique de l’Empereur paraissent enfin à portée de main ! Tout ce qu’il nous reste à faire, c’est oser transgresser les interdits d’un autre âge et nous aurons magnifié le travail des Séléniens.",
+      "url": "",
+      "caption": "",
+      "template": "survey",
+      "audience": "camp",
+      "cssClass": "",
+      "rule": ""
+     },
+     {
+      "id": "phoenix-4-dmx1u2wn5",
+      "type": "prize",
+      "title": "",
+      "text": "Tous les Choix de Troupes de Votre Détachement Principal sont des Choix Principaux (comme pour les Primarques)",
+      "url": "",
+      "caption": "",
+      "template": "standard",
+      "audience": "contrib",
+      "cssClass": "",
+      "rule": ""
+     }
+    ],
+    "teaser": "",
+    "shared": false
    }
   ]
  },

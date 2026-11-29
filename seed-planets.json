@@ -949,64 +949,219 @@
     "id": "unicornis-0",
     "threshold": 1,
     "label": "Premier contact",
-    "title": "Rapport de reconnaissance : Steppes du Continent Sud",
-    "shared": true,
-    "fluff": "PIÈCE JOINTE : compte rendu d'insertion et carte des onze complexes industriels.\n\nLes vents dégagent les lignes de vue sur les steppes. Onze installations sont réparties de façon régulière sur le continent sud. Au moins trois sont défendues par des serviteurs en protocole Protector. Pertes estimées à 24 % lors des approches précédentes ; chaque tentative devra être préparée avec soin.",
-    "images": [],
-    "rules": "",
-    "nature": "",
-    "teaser": ""
+    "title": "Rapport de reconnaissance : steppes du Continent Sud",
+    "docs": [
+     {
+      "id": "unicornis-0-d0",
+      "type": "fluff",
+      "title": "",
+      "text": "1.\tNous avons atterri sur une planète faite de steppes balayées par les vents. La morne toponomie nous a permis de repérer aisément les onze installations industrielles réparties de manière singulièrement homogène sur l’ensemble du contient sud. ATTENTION : les périmètres d’au moins trois de ces complexes sont défendus par des serviteurs en protocole Protector. La plus grande prudence est de mise lors de chaque tentative approche (pertes estimées : 24%).",
+      "url": "",
+      "caption": "",
+      "template": "survey",
+      "audience": "camp",
+      "cssClass": "",
+      "rule": ""
+     }
+    ],
+    "teaser": "",
+    "shared": true
    },
    {
     "id": "unicornis-1",
     "threshold": 35,
     "label": "Palier 1",
     "title": "BluePrint Repulsor",
-    "fluff": "PIÈCE JOINTE : archives extraites de la chambre-forte du complexe sud-03.\n\nLe site servait à la recherche véhiculaire. Les plans d'un prototype lourd sont complets, mais les notes d'atelier signalent des problèmes de rendement et de maintenance. Un annotateur a ajouté : « L'idée est viable ; la machine, pas encore. »",
-    "images": [
-     "/img/unicornis-repulsor.jpg"
+    "docs": [
+     {
+      "id": "unicornis-1-d0",
+      "type": "fluff",
+      "title": "",
+      "text": "2.\tLa cinquième approche a été la bonne. Nous avons pénétré dans la chambre-forte et percé les codes d’activations des archives. Ce lieu, semble être un site de recherche et développement véhiculaire. Nous avons découvert plusieurs plans, dont l’étude d’un prototype avancé. La maturité technologique de ce projet reste toutefois très faible et je ne vois pas comment aboutir à une solution viable, preuve une nouvelle fois des dangers de l’innovation débridée.",
+      "url": "",
+      "caption": "",
+      "template": "survey",
+      "audience": "camp",
+      "cssClass": "",
+      "rule": ""
+     },
+     {
+      "id": "unicornis-1-d1",
+      "type": "image",
+      "title": "",
+      "text": "",
+      "url": "/img/unicornis-repulsor.jpg",
+      "caption": "",
+      "template": "standard",
+      "audience": "camp",
+      "cssClass": "",
+      "rule": ""
+     },
+     {
+      "id": "unicornis-1-d2",
+      "type": "rule",
+      "title": "Doctrine acquise",
+      "text": "Les plans d'un prototype lourd sont complets, mais les notes d'atelier signalent des problèmes de rendement et de maintenance. Un annotateur a ajouté : « L'idée est viable ; la machine, pas encore. »",
+      "url": "",
+      "caption": "",
+      "template": "standard",
+      "audience": "contrib",
+      "cssClass": "",
+      "rule": "Dotation : le gagnant du lot pourra jouer le Repulsor dans la suite de la campagne. Les plans et détails lui sont remis en main propre par les organisateurs."
+     },
+     {
+      "id": "unicornis-1-d3",
+      "type": "prize",
+      "title": "",
+      "text": "Un Repulsor (lot pour un seul joueur, tiré au sort)",
+      "url": "",
+      "caption": "",
+      "template": "standard",
+      "audience": "contrib",
+      "cssClass": "",
+      "rule": ""
+     }
     ],
-    "rules": "Dotation : le gagnant du lot pourra jouer le Repulsor dans la suite de la campagne. Les plans et détails lui sont remis en main propre par les organisateurs.",
-    "nature": "",
     "teaser": "",
-    "prize": "Un Repulsor (lot pour un seul joueur, tiré au sort)"
+    "shared": false
    },
    {
     "id": "unicornis-2",
     "threshold": 80,
     "label": "Palier 2",
-    "title": "Razorback",
-    "fluff": "PIÈCE JOINTE : dossier de conception et relevé des exemplaires saisis, complexe sud-09.\n\nLes archives décrivent une variante du Predator destinée au transport et à l'appui-feu. Les avis des ingénieurs sont partagés : compromis utile pour les uns, véhicule inférieur aux modèles spécialisés pour les autres. Plusieurs exemplaires ont été construits, signe que le projet avait dépassé le stade des plans. Des clans humains féodaux occupent les vallées entre les complexes, vivant d'élevage et de cultures rudimentaires. Leurs anciens racontent que des chars dorment sous les steppes et se réveilleront si l'on ouvre les portes interdites.",
-    "images": [
-     "/img/unicornis-razorback.webp"
+    "title": "Meilleures banques de données",
+    "docs": [
+     {
+      "id": "unicornis-2-d0",
+      "type": "fluff",
+      "title": "",
+      "text": "Ce lieu présente les mêmes dispositions que le site précédent. Cette fois-ci, nous avons eu plus de chance car les banques de données sont en meilleure. Le projet étudié ici concerne une variante du char d’assaut Predator, conçue pour transporter des troupes. Certains de mes collègues estiment que cette évolution ne mène à rien, car il lui manque la capacité de transport, la puissance de feu et le blindage des véhicules spécialisés. D'autres le considèrent comme un compromis entre les deux, capable de fournir un appui-feu important aux escouades lançant des assauts contre l'ennemi. Plusieurs exemplaires de cette variante on pu être saisis, preuve du stade avancée de ce projet.",
+      "url": "",
+      "caption": "",
+      "template": "vox",
+      "audience": "camp",
+      "cssClass": "",
+      "rule": ""
+     },
+     {
+      "id": "unicornis-2-d1",
+      "type": "image",
+      "title": "",
+      "text": "",
+      "url": "/img/unicornis-razorback.webp",
+      "caption": "",
+      "template": "standard",
+      "audience": "camp",
+      "cssClass": "",
+      "rule": ""
+     },
+     {
+      "id": "unicornis-2-d2",
+      "type": "rule",
+      "title": "Doctrine acquise",
+      "text": "Les archives décrivent une variante du Predator destinée au transport et à l'appui-feu. Les avis des ingénieurs sont partagés : compromis utile pour les uns, véhicule inférieur aux modèles spécialisés pour les autres. Plusieurs exemplaires ont été construits, signe que le projet avait dépassé le stade des plans. Des clans humains féodaux occupent les vallées entre les complexes, vivant d'élevage et de cultures rudimentaires. Leurs anciens racontent que des chars dorment sous les steppes et se réveilleront si l'on ouvre les portes interdites.",
+      "url": "",
+      "caption": "",
+      "template": "standard",
+      "audience": "contrib",
+      "cssClass": "",
+      "rule": "Dotation : le gagnant du lot pourra jouer le Razorback dans la suite de la campagne. Les plans et détails lui sont remis en main propre par les organisateurs."
+     },
+     {
+      "id": "unicornis-2-d3",
+      "type": "prize",
+      "title": "",
+      "text": "Un Razorback (lot pour un seul joueur, tiré au sort)",
+      "url": "",
+      "caption": "",
+      "template": "standard",
+      "audience": "contrib",
+      "cssClass": "",
+      "rule": ""
+     },
+     {
+      "id": "unicornis-2-d4",
+      "type": "reclass",
+      "title": "",
+      "text": "Monde féodal (type μ)",
+      "url": "",
+      "caption": "",
+      "template": "standard",
+      "audience": "camp",
+      "cssClass": "",
+      "rule": ""
+     }
     ],
-    "rules": "Dotation : le gagnant du lot pourra jouer le Razorback dans la suite de la campagne. Les plans et détails lui sont remis en main propre par les organisateurs.",
-    "nature": "Monde féodal (type μ)",
     "teaser": "",
-    "prize": "Un Razorback (lot pour un seul joueur, tiré au sort)"
+    "shared": false
    },
    {
     "id": "unicornis-3",
     "threshold": 180,
     "label": "Palier 3",
-    "title": "Anachronisme du Fabricator-General Kane et de la techno-prêtresse Vethorel",
-    "fluff": "PIÈCE JOINTE : note de l'archiviste en chef, complexe sud-10 ; sceaux joints pour authentification.\n\nPlusieurs dossiers portent l'empreinte sécurisée de la techno-prêtresse Vethorel, ambassadrice du Fabricator-General Kane au Conseil de Terra. Cette signature est postérieure à la datation supposée du site. Les sceaux semblent authentiques ; nous ne pouvons expliquer leur présence dans ces archives.",
-    "images": [],
-    "rules": "",
-    "nature": "",
-    "teaser": ""
+    "title": "Anachronisme",
+    "docs": [
+     {
+      "id": "unicornis-3-d0",
+      "type": "fluff",
+      "title": "",
+      "text": "Un nouveau site découvert et toujours le même constat. Nous avons mis la main sur plusieurs SCS et autres trésors du Moyen-Âge Technologique dans un état de dégradation plus ou moins avancée. Ces éléments ne fussent-ils que de bribes du passé, représentent un pas de plus dans la Quête du Savoir. Toutefois, je dois vous avertir, mon maître, que j’ai repéré un certain nombre d’anachronismes dans la chaîne d’événements qui nous ont mené à ces reliques. Au moins quatre des dossiers retrouvés portent l’empreinte sécurisée de la techno-prêtresse Vethorel, qui, comme vous le savez, n’est autre que l’ambassadrice du Fabricator-général Kane au Conseil de Terra. Si le site est aussi ancien qu’il semble l’être, il m’est impossible d’y établir comment une ordonnance de l’Adeptus Mechanicus et donc postérieure à la Succession Binaire, ait pu se retrouver ici.",
+      "url": "",
+      "caption": "",
+      "template": "vox",
+      "audience": "camp",
+      "cssClass": "",
+      "rule": ""
+     }
+    ],
+    "teaser": "",
+    "shared": false
    },
    {
     "id": "unicornis-4",
     "threshold": 330,
     "label": "Palier 4",
-    "title": "Land Raider Redeemer",
-    "fluff": "PIÈCE JOINTE : schémas et fiche technique du complexe sud-11.\n\nLe dossier décrit une variante d'assaut du Land Raider. Les concepteurs ont augmenté la capacité de transport en réduisant une partie de l'armement lourd ; des charges à fragmentation couvrent le débarquement par la trappe frontale. La fiche porte un sceau de validation, sans date de mise en service.",
-    "images": [],
-    "rules": "Dotation : le gagnant du lot pourra jouer le Land Raider Redeemer dans la suite de la campagne. Les plans et détails lui sont remis en main propre par les organisateurs.",
-    "nature": "",
+    "title": "Variante du Land Raider",
+    "docs": [
+     {
+      "id": "unicornis-4-d0",
+      "type": "fluff",
+      "title": "",
+      "text": "Voici ce qui me semble être un développement intéressant. Nous sommes en présence d’une variante du Land Raider, conçue pour l'assaut et à destination des Legiones Astartes. Il a fait l'objet de plusieurs modifications destinées à soutenir les guerriers qui lancent un assaut depuis sa trappe frontale. Il bénéficie par ailleurs d'une capacité de transport nettement accrue, rendue possible par le retrait d'une grande partie des générateurs d'énergie imposants nécessaires à l'alimentation des canons laser ; il est en outre doté de charges à fragmentation spéciales, capables de saturer l'espace devant lui de shrapnels mortels afin de couvrir les Space Marines lors de leur débarquement.",
+      "url": "",
+      "caption": "",
+      "template": "survey",
+      "audience": "camp",
+      "cssClass": "",
+      "rule": ""
+     },
+     {
+      "id": "unicornis-4-d1",
+      "type": "rule",
+      "title": "Doctrine acquise",
+      "text": "Le dossier décrit une variante d'assaut du Land Raider. Les concepteurs ont augmenté la capacité de transport en réduisant une partie de l'armement lourd ; des charges à fragmentation couvrent le débarquement par la trappe frontale. La fiche porte un sceau de validation, sans date de mise en service.",
+      "url": "",
+      "caption": "",
+      "template": "standard",
+      "audience": "contrib",
+      "cssClass": "",
+      "rule": "Dotation : le gagnant du lot pourra jouer le Land Raider Redeemer dans la suite de la campagne. Les plans et détails lui sont remis en main propre par les organisateurs."
+     },
+     {
+      "id": "unicornis-4-d2",
+      "type": "prize",
+      "title": "",
+      "text": "Un Land Raider Redeemer (lot pour un seul joueur, tiré au sort)",
+      "url": "",
+      "caption": "",
+      "template": "standard",
+      "audience": "contrib",
+      "cssClass": "",
+      "rule": ""
+     }
+    ],
     "teaser": "",
-    "prize": "Un Land Raider Redeemer (lot pour un seul joueur, tiré au sort)"
+    "shared": false
    }
   ],
   "lbl": "up"

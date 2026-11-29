@@ -439,32 +439,41 @@ test('visitors see the points of each camp and legion (assigned or not), never o
   }
 });
 
-test('document templates: the seed gives a look to the documents, an unknown template falls back to standard', async () => {
+test('document templates: chosen per document, an unknown template falls back to standard', async () => {
   const cfg = (await admin('GET', '/api/state')).json.config;
-  const doc = (id) => cfg.targets.flatMap((x) => x.tiers || []).find((x) => x.id === id).docs.find((d) => d.type === 'fluff');
-  assert.equal(doc('grus-4').template, 'memo');
-  const tier = cfg.targets.flatMap((x) => x.tiers || []).find((x) => x.id === 'grus-4');
-  tier.docs.find((d) => d.type === 'fluff').template = 'nope';
+  const tier = () => cfg.targets.flatMap((x) => x.tiers || []).find((x) => x.id === 'draco-2');
+  const fluff = () => tier().docs.find((d) => d.type === 'fluff');
+  fluff().template = 'nope';
   assert.equal((await admin('PUT', '/api/admin/config', cfg)).status, 200);
-  const back = (await admin('GET', '/api/state')).json.config.targets.flatMap((x) => x.tiers || []).find((x) => x.id === 'grus-4');
+  let back = (await admin('GET', '/api/state')).json.config.targets.flatMap((x) => x.tiers || []).find((x) => x.id === 'draco-2');
   assert.equal(back.docs.find((d) => d.type === 'fluff').template, 'standard');
-  tier.docs.find((d) => d.type === 'fluff').template = 'memo';
+  fluff().template = 'memo';
   assert.equal((await admin('PUT', '/api/admin/config', cfg)).status, 200);
+  back = (await admin('GET', '/api/state')).json.config.targets.flatMap((x) => x.tiers || []).find((x) => x.id === 'draco-2');
+  assert.equal(back.docs.find((d) => d.type === 'fluff').template, 'memo');
 });
 
 test('document audience: defaults by type, unknown values fall back, saved as chosen', async () => {
   const cfg = (await admin('GET', '/api/state')).json.config;
-  const tier = cfg.targets.flatMap((x) => x.tiers || []).find((x) => x.id === 'grus-3');
-  const rule = tier.docs.find((d) => d.type === 'rule'), fluff = tier.docs.find((d) => d.type === 'fluff');
-  assert.equal(rule.audience, 'camp', 'a bonus (rule of a tier without lot) is for the whole camp by default');
-  assert.equal(fluff.audience, 'camp', 'a document is for the whole camp by default');
-  rule.audience = 'all'; fluff.audience = 'bizarre';
+  const tier = cfg.targets.flatMap((x) => x.tiers || []).find((x) => x.id === 'draco-2'); // a tier without lot
+  const blank = { title: '', text: 'x', url: '', caption: '', template: 'standard', cssClass: '', rule: '' };
+  tier.docs.push({ ...blank, id: 'aud-rule', type: 'rule' }, { ...blank, id: 'aud-bad', type: 'rule', audience: 'bizarre' }, { ...blank, id: 'aud-all', type: 'image', audience: 'all' });
   assert.equal((await admin('PUT', '/api/admin/config', cfg)).status, 200);
-  const back = (await admin('GET', '/api/state')).json.config.targets.flatMap((x) => x.tiers || []).find((x) => x.id === 'grus-3');
-  assert.equal(back.docs.find((d) => d.type === 'rule').audience, 'all');
-  assert.equal(back.docs.find((d) => d.type === 'fluff').audience, 'camp', 'unknown: back to the default of its type');
-  back.docs.find((d) => d.type === 'rule').audience = 'contrib';
-  assert.equal((await admin('PUT', '/api/admin/config', { ...(await admin('GET', '/api/state')).json.config, targets: (await admin('GET', '/api/state')).json.config.targets.map((x) => (x.id === 'grus' ? { ...x, tiers: x.tiers.map((y) => (y.id === 'grus-3' ? back : y)) } : x)) })).status, 200);
+  const back = (await admin('GET', '/api/state')).json.config.targets.flatMap((x) => x.tiers || []).find((x) => x.id === 'draco-2');
+  const aud = (id) => back.docs.find((d) => d.id === id).audience;
+  assert.equal(aud('aud-rule'), 'camp', 'a bonus is for the whole camp by default');
+  assert.equal(aud('aud-bad'), 'camp', 'unknown: back to the default');
+  assert.equal(aud('aud-all'), 'all', 'saved as chosen');
+  back.docs.push({ ...blank, id: 'aud-prize', type: 'prize' }); // a lot is for the contributors by default
+  const withLot = (await admin('GET', '/api/state')).json.config;
+  withLot.targets = withLot.targets.map((x) => (x.id === 'draco' ? { ...x, tiers: x.tiers.map((y) => (y.id === 'draco-2' ? back : y)) } : x));
+  assert.equal((await admin('PUT', '/api/admin/config', withLot)).status, 200);
+  const lot = (await admin('GET', '/api/state')).json.config.targets.flatMap((x) => x.tiers || []).find((x) => x.id === 'draco-2');
+  assert.equal(lot.docs.find((d) => d.id === 'aud-prize').audience, 'contrib');
+  back.docs = lot.docs.filter((d) => !d.id.startsWith('aud-'));
+  const again = (await admin('GET', '/api/state')).json.config;
+  again.targets = again.targets.map((x) => (x.id === 'draco' ? { ...x, tiers: x.tiers.map((y) => (y.id === 'draco-2' ? back : y)) } : x));
+  assert.equal((await admin('PUT', '/api/admin/config', again)).status, 200);
 });
 
 // ---------- unknown errors ----------

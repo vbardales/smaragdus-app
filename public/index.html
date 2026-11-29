@@ -1745,7 +1745,7 @@ function buildEditor() {
     [...t.tiers].sort((a, b) => a.threshold - b.threshold).map((pa) => fold(`${t.id}/${pa.id}`, h('details', { class: 'tier' },
       h('summary', {}, `${pa.threshold} pts : ${pa.label}${live(t.id, pa.id)?.unlocked ? ' ✓ remporté' : ''}`),
       h('div', { class: 'row' }, text(pa, 'label', { placeholder: 'Nom du palier', style: 'width:140px' }), text(pa, 'title', { placeholder: 'Titre du document pour les contributeurs', style: 'flex:1' })),
-      flag(pa, 'shared', 'Premier contact : pas de course, le palier s'ouvre avec le total des deux camps (chaque document garde son audience)'),
+      flag(pa, 'shared', 'Premier contact : pas de course, le palier s’ouvre avec le total des deux camps (chaque document garde son audience)'),
       docEditor(pa)))))));
 
   // ---- part III: legion bonuses (one bonus at most: points on a planet, or a power) ----

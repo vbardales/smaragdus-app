@@ -1277,7 +1277,6 @@ function render() {
     const l = gaugeOf(t, 'loyalist')?.total ?? 0, r = gaugeOf(t, 'renegade')?.total ?? 0;
     map.append(h('button', { class: 'spot' + (selected === t.id ? ' sel' : '') + lblClass(t.lbl), style: `left:${t.x}%;top:${t.y}%`, title: t.name, onclick: () => openPlanet(t.id) },
       h('span', {}, t.name),
-      t.natureKnown ? h('span', { class: 'nat' }, t.nature) : null, // the subtitle only appears once it has been discovered
       s.me && t.mine ? h('span', { class: 'mine' }, `vous : ${t.mine}`) : null, // a player's own points on the planet
       miniGauge(l, r, isAdmin)));
   }

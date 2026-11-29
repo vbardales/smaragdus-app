@@ -135,10 +135,13 @@ const army = (p) => S.armies.find((a) => a.name === p.army);
 const planetBonus = (p, planet) => (army(p)?.bonus?.planetId === planet.id ? army(p).bonus.pct : 0); // % on the player's points on that planet
 // A camp's score on a planet: the points of its players, each boosted by their legion bonus, times the planet multiplier.
 // +pct % of points on the other planets, from a rule document of a tier that the camp won (Draco 1: +5 % to explore the other worlds)
-function leaderOf(t) { // the camp with the most points on a planet, null on a tie or when nobody has points
+function leaderOf(t, threshold) { // the camp with the most points (all worlds) among the camps that passed the tier on its world; null on a tie or when nobody passed
   // plain points (legion bonus only, no tier bonus): a bonus never depends on another bonus
-  const plain = (side) => { const g = gaugeOf(t, side); return g ? Object.values(S.players).reduce((n, p) => n + ((p.alloc[g.id] || 0) - (p.against?.[g.id] || 0)) * (1 + planetBonus(p, t) / 100), 0) : 0; };
-  const ly = plain('loyalist'), rn = plain('renegade');
+  const plain = (planet, side) => { const g = gaugeOf(planet, side); return g ? Object.values(S.players).reduce((n, p) => n + ((p.alloc[g.id] || 0) - (p.against?.[g.id] || 0)) * (1 + planetBonus(p, planet) / 100), 0) : 0; };
+  const eligible = ['loyalist', 'renegade'].filter((side) => plain(t, side) >= threshold); // a camp that did not pass the step cannot lead if the other did
+  if (eligible.length < 2) return eligible[0] || null;
+  const all = (side) => S.targets.filter((x) => x.kind === 'planet').reduce((n, x) => n + plain(x, side), 0);
+  const ly = all('loyalist'), rn = all('renegade');
   return ly > rn ? 'loyalist' : rn > ly ? 'renegade' : null;
 }
 function tierBonuses(planet, side) {
@@ -150,7 +153,7 @@ function tierBonuses(planet, side) {
       for (const d of pa.docs || []) {
         if (d.type !== 'rule' || !(Number(d.pct) > 0)) continue;
         // "lead": the bonus goes to the camp with the most points on the world of the tier (nobody on a tie), whoever opened the tier first
-        const mine = d.lead ? leaderOf(t) === side : pa.winnerSide === side;
+        const mine = d.lead ? leaderOf(t, pa.threshold) === side : pa.winnerSide === side;
         if (mine) out.push({ pct: Number(d.pct), contrib: d.audience === 'contrib', gauge: gaugeOf(t, side)?.id });
       }
     }

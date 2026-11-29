@@ -533,6 +533,26 @@ test('a bonus with "lead" goes to the camp with the most points on the world of 
   assert.ok(gr >= 99 && gr <= 100, 'the other camp does not: ' + gr);
 });
 
+test('a camp that did not pass the tier cannot take the lead of a "lead" bonus when the other camp did', async () => {
+  const cfg = (await admin('GET', '/api/state')).json.config;
+  const tier = cfg.targets.find((x) => x.id === 'draco').tiers.find((x) => x.id === 'draco-1');
+  const old = tier.threshold;
+  assert.ok(tier.docs.some((d) => d.type === 'rule' && d.lead && d.pct > 0), 'the previous test left a lead bonus on this tier');
+  const st = (await admin('GET', '/api/state')).json;
+  const dracoRn = st.targets.find((x) => x.id === 'draco-renegade').total, dracoLy = st.targets.find((x) => x.id === 'draco-loyalist').total;
+  tier.threshold = Math.floor((dracoRn + dracoLy) / 2) + 1; // above the renegades, below the loyalists
+  assert.ok(dracoLy >= tier.threshold && dracoRn < tier.threshold);
+  assert.equal((await admin('PUT', '/api/admin/config', cfg)).status, 200);
+  const elia = roster.find((q) => q.army === 'World Eaters'), emm = roster.find((q) => q.army === 'Militia Imperialis');
+  await give(elia, 50000); await invest(elia, 'grus-renegade', 50000); // the renegades lead overall by far
+  const gain = async (p, side) => { await give(p, 100); const get = async () => (await admin('GET', '/api/state')).json.targets.find((x) => x.id === 'phoenix-' + side).total; const b = await get(); await invest(p, 'phoenix-' + side, 100); return (await get()) - b; };
+  const gl = await gain(emm, 'loyalist'), gr = await gain(elia, 'renegade');
+  assert.ok(gl >= 104 && gl <= 105, 'the camp that passed the tier leads: ' + gl);
+  assert.ok(gr >= 99 && gr <= 100, 'the camp that did not pass it does not, even with more points overall: ' + gr);
+  tier.threshold = old;
+  assert.equal((await admin('PUT', '/api/admin/config', cfg)).status, 200);
+});
+
 // ---------- unknown errors ----------
 test('a malformed request answers 400 in French, a server bug answers 500 without internals', async () => {
   const bad = await fetch(base + '/api/admin/config', { method: 'PUT', headers: { 'x-token': ADMIN, 'Content-Type': 'application/json' }, body: '{pas du json' });

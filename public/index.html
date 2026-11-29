@@ -1433,7 +1433,9 @@ function buildEditor() {
   const live = (tid, pid) => state.targets.find((x) => x.id === tid)?.tiers.find((x) => x.id === pid);
   // Every change is sent as soon as the field loses focus: the whole draft goes to the server, which settles the tiers that are now
   // reached (a tier nobody reaches any more stays won, as with negative points). When the server refuses, the editor goes back to the saved state.
-  async function commit(rebuild) {
+  let inflight = Promise.resolve(); // the save in progress: a click on a document waits for it, then edits the fresh draft (never a stale one)
+  const commit = (rebuild) => (inflight = inflight.catch(() => {}).then(() => doCommit(rebuild)));
+  async function doCommit(rebuild) {
     try {
       await api('PUT', '/api/admin/config', draft); $('#err').textContent = '';
       await refresh();
@@ -1489,9 +1491,9 @@ function buildEditor() {
     const add = h('select', {}, Object.entries(DOC_LABEL).map(([v, l]) => h('option', { value: v }, l)));
     return h('div', { class: 'docs' }, h('p', { class: 'dim', style: 'margin:6px 0 2px' }, `Documents déverrouillés pour les contributeurs (${pa.docs.length})`),
       pa.docs.map((d) => h('div', { class: 'doc' },
-        h('div', { class: 'row', style: 'justify-content:space-between' }, h('b', {}, DOC_LABEL[d.type]), h('button', { onclick: () => { pa.docs = pa.docs.filter((x) => x !== d); commit(true); }, title: 'Supprimer ce document' }, '✕')),
+        h('div', { class: 'row', style: 'justify-content:space-between' }, h('b', {}, DOC_LABEL[d.type]), h('button', { onclick: async () => { await inflight.catch(() => {}); const cur = draft.targets.flatMap((t) => t.tiers || []).find((x) => x.id === pa.id); if (cur) cur.docs = (cur.docs || []).filter((x) => x.id !== d.id); commit(true); }, title: 'Supprimer ce document' }, '✕')),
         ...fieldsOf(d))),
-      h('div', { class: 'row' }, add, h('button', { onclick: () => { pa.docs.push({ id: `${pa.id}-d${Date.now().toString(36)}`, type: add.value, title: '', text: '', url: '', caption: '', template: 'standard', cssClass: '', rule: '' }); commit(true); } }, 'Ajouter')));
+      h('div', { class: 'row' }, add, h('button', { onclick: async () => { await inflight.catch(() => {}); const cur = draft.targets.flatMap((t) => t.tiers || []).find((x) => x.id === pa.id); if (cur) (cur.docs ??= []).push({ id: `${pa.id}-d${Date.now().toString(36)}`, type: add.value, title: '', text: '', url: '', caption: '', template: 'standard', cssClass: '', rule: '' }); commit(true); } }, 'Ajouter')));
   };
   const fold = (key, d) => { d.open = openEd.has(key); d.ontoggle = () => (d.open ? openEd.add(key) : openEd.delete(key)); return d; };
   const details = planets.map((t) => fold(t.id, h('details', { class: 'ed' }, h('summary', {}, `${t.name} (${t.tiers.length} palier${t.tiers.length > 1 ? 's' : ''})`),

@@ -176,7 +176,8 @@
     "images": [],
     "rules": "Peut récupérer une info d'une autre planète de rang équivalent.",
     "nature": "",
-    "teaser": "SCORPIUS IV — SIGNAL SOUS LE BASALTE\nUn poste de mesure a transmis une courte séquence après sa remise sous tension. Les coordonnées associées ne figurent pas sur les cartes."
+    "teaser": "SCORPIUS IV — SIGNAL SOUS LE BASALTE\nUn poste de mesure a transmis une courte séquence après sa remise sous tension. Les coordonnées associées ne figurent pas sur les cartes.",
+    "prize": "Tu peux choisir une info sur une planète pour un palier jusqu'au palier 3. (lot pour un seul joueur, tiré au sort)"
    },
    {
     "id": "scorpius-3",

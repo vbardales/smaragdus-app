@@ -841,7 +841,7 @@ async function body(req) {
   return s ? JSON.parse(s) : {};
 }
 
-S.comments ??= []; S.fx ??= []; S.notes ??= [];
+S.comments ??= []; S.fx ??= []; S.notes ??= []; for (const l of S.log) if (l.scope === 'public' && /^RESET/.test(l.text)) l.scope = undefined; // a reset is for the admin only (older saves showed it to everybody)
 // register numbers (#n): entries saved before they existed are numbered from the oldest
 if (S.log.some((l) => !l.n)) { let n = 0; for (const l of S.log.slice().reverse()) l.n = ++n; S.logSeq = n; } else S.logSeq ??= Math.max(0, ...S.log.map((l) => l.n));
 for (const t of S.targets) if (t.kind === 'gauge') t.name = t.name.replace(/Traître$/, 'Renégat'); // names saved before the rename
@@ -1012,7 +1012,7 @@ http.createServer(async (req, res) => {
         else for (const p of Object.values(S.players)) { p.alloc = {}; p.abilityUsed = false; p.inbox = []; }
         S.log = []; S.logSeq = 0; S.wheel = null; S.ended = null; S.fx = []; S.comments = []; S.notes = [];
         for (const t of S.targets) if (t.kind === 'gauge') t.adjust = 0; // score corrections of the admin go too
-        logEvt(b.deletePlayers ? 'RESET complet (joueurs supprimés)' : 'RESET : investissements et gagnants effacés', 'public');
+        logEvt(b.deletePlayers ? 'RESET complet (joueurs supprimés)' : 'RESET : investissements et gagnants effacés');
       } else if (route === 'POST /api/admin/delete-player') {
         delete S.players[b.playerId];
       } else if (route === 'POST /api/admin/import-planets') {

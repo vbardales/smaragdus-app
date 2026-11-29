@@ -397,6 +397,19 @@ test('scribe prompts: admin only, saved, empty means the default; reset with poi
   for (const q of roster) await give(q, 0);
 });
 
+test('Word Bearers (Lorenzo): negative points against the other camp instead of the Cancer bonus', async () => {
+  const lo = roster.find((q) => q.army === 'Word Bearers');
+  const army = (await admin('GET', '/api/state')).json.config.armies.find((a) => a.name === 'Word Bearers');
+  assert.equal(army.wipe, 'opponent');
+  assert.equal(army.bonus, null);
+  assert.equal((await api(lo.code, 'GET', '/api/state')).json.me.wipe, 'loyalist');
+  await give(lo, 10);
+  assert.equal((await api(lo.code, 'POST', '/api/allocate', { targetId: 'grus-loyalist', amount: 3, against: true })).status, 200);
+  const mine = (await admin('GET', '/api/state')).json.players.find((q) => q.id === lo.id);
+  assert.equal(mine.against['grus-loyalist'], 3);
+  assert.equal(mine.alloc['grus-loyalist'] || 0, 0, 'nothing for the lots');
+});
+
 // ---------- unknown errors ----------
 test('a malformed request answers 400 in French, a server bug answers 500 without internals', async () => {
   const bad = await fetch(base + '/api/admin/config', { method: 'PUT', headers: { 'x-token': ADMIN, 'Content-Type': 'application/json' }, body: '{pas du json' });

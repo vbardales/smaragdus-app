@@ -158,38 +158,62 @@
     "threshold": 1,
     "label": "Premier contact",
     "title": "Rapport de reconnaissance — Plaines vitrifiées",
-    "shared": true,
-    "fluff": "PIÈCE JOINTE : relevé orbital et consignes de déploiement.\n\nAucune civilisation n'est visible depuis l'espace. La surface est couverte de cratères et les relevés indiquent des radiations élevées. Nous avons divisé la planète en secteurs ; les équipes devront opérer par rotations courtes et éviter les plaines vitrifiées jusqu'à la fin des analyses.",
+    "fluff": "Depuis l’espace, aucune trace de civilisation n’est visible. Une analyse suborbitale nous a permis de quadriller la planète en différents quadrants, qu’il nous faudra approcher individuellement tant les conditions atmosphériques sont épouvantables",
     "images": [
      "/img/scorpius-world.jpg"
     ],
     "rules": "",
     "nature": "",
-    "teaser": "SCORPIUS IV — GÉOMÉTRIE DES CRATÈRES\nLes impacts suivent une distribution trop régulière pour être attribuée aux seuls combats. Les équipes demandent l’accès au secteur central."
+    "teaser": "SCORPIUS IV — GÉOMÉTRIE DES CRATÈRES\nLes impacts suivent une distribution trop régulière pour être attribuée aux seuls combats. Les équipes demandent l’accès au secteur central.",
+    "shared": true
+   },
+   {
+    "id": "scorpius-1",
+    "threshold": 35,
+    "label": "Palier 1",
+    "title": "Reconnaissance de surface",
+    "fluff": "La reconnaissance de surface est éprouvante. Il est recommandé aux équipes d’opérer une rotation tous les six cycles afin de maintenir le niveau de radiation à de seuils acceptables. La région semble avoir été la cible d’une bataille de grande envergure. Nombre de carcasses de véhicules sont présentes, dans un agencement curieux.",
+    "images": [],
+    "rules": "",
+    "nature": "",
+    "teaser": ""
    },
    {
     "id": "scorpius-2",
     "threshold": 70,
-    "label": "Palier 1",
-    "title": "Espionnage",
-    "fluff": "PIÈCE JOINTE : journal récupéré dans un poste de télémétrie enseveli.\n\n« Les impacts ne correspondent à aucune position ennemie. Les corrections de tir suivent un quadrillage régulier. » La comparaison des coordonnées confirme que les bombardements visaient des secteurs d'essai et non des objectifs de valeur. Le poste contient aussi des relevés d'écoute dont la destination reste à identifier.",
+    "label": "Palier 2",
+    "title": "Cache d'armes prohibées par décret impérial (Grenade Vortex)",
+    "fluff": "Progressant dans le quadrant Nord-Nord-Est, l’équipe Gamma est tombée sur un bunker enfoui dans le basalte vitrifié. Le sas d’entrée porte le sceau de l’Ordonnance impériale. A l’intérieur, on a découvert un vaste entrepôt de stockage d’ogives. Un inventaire est en cours. L’ouverture des articles stockés ici reste soumise au contrôle du commandement.",
     "images": [],
-    "rules": "Peut récupérer une info d'une autre planète de rang équivalent.",
+    "rules": "Une caisse contient une grenade vortex, matériel dont la détention est proscrite par décret impérial. Les scellés ont été rompus de l'intérieur. Le Magos demande que l'arme soit isolée et que l'inventaire reste classifié.\n\nDotation : le gagnant du lot disposera de Grenades Vortex dans la suite de la campagne. Les détails lui sont remis en main propre par les organisateurs.",
+    "nature": "",
+    "teaser": "SCORPIUS IV — CAISSE SOUS SCELLÉS\nUne caisse porte le sceau de l’Ordonnance impériale et un inventaire incomplet. Son ouverture reste soumise au contrôle du commandement.",
+    "prize": "Des Grenades Vortex (lot pour un seul joueur, tiré au sort)"
+   },
+   {
+    "id": "scorpius-3",
+    "threshold": 155,
+    "label": "Palier 3",
+    "title": "Espionnage",
+    "fluff": "Les découvertes se tarissent. Je ne crois pas que nous ne découvrions plus de choses sur ce monde stérile. Je recommande donc de relocaliser nos équipes d’exploration et de se servir de Scorpius comme camp de base pour espionner le reste du système",
+    "images": [],
+    "rules": "Espionnage (le joueur peut récupérer une info narrative d’un palier inférieure ou égale d'une autre planète)",
     "nature": "",
     "teaser": "SCORPIUS IV — SIGNAL SOUS LE BASALTE\nUn poste de mesure a transmis une courte séquence après sa remise sous tension. Les coordonnées associées ne figurent pas sur les cartes.",
     "prize": "Tu peux choisir une info sur une planète pour un palier jusqu'au palier 3. (lot pour un seul joueur, tiré au sort)"
    },
    {
-    "id": "scorpius-3",
-    "threshold": 155,
-    "label": "Palier 2",
-    "title": "Cache d'armes prohibées par décret impérial (Grenade Vortex)",
-    "fluff": "PIÈCE JOINTE : inventaire d'une cache découverte dans le basalte vitrifié.\n\nLes ogives ont été entreposées avant le dernier bombardement. Une caisse contient une grenade vortex, matériel dont la détention est proscrite par décret impérial. Les scellés ont été rompus de l'intérieur. Le Magos demande que l'arme soit isolée et que l'inventaire reste classifié.",
-    "images": [],
-    "rules": "Dotation : le gagnant du lot disposera de Grenades Vortex dans la suite de la campagne. Les détails lui sont remis en main propre par les organisateurs.",
-    "nature": "Pas de tir d'artillerie impériale",
-    "teaser": "SCORPIUS IV — CAISSE SOUS SCELLÉS\nUne caisse porte le sceau de l’Ordonnance impériale et un inventaire incomplet. Son ouverture reste soumise au contrôle du commandement.",
-    "prize": "Des Grenades Vortex (lot pour un seul joueur, tiré au sort)"
+    "id": "scorpius-4",
+    "threshold": 280,
+    "label": "Palier 4",
+    "title": "Un champ de tir",
+    "fluff": "J’en suis persuadé désormais : les bombardements ne visaient aucune cible de quelconque valeur. Cela ressemble plus à un champ de tir qu’à une bataille rangée. Il n’y a jamais eu et il n’y aura jamais de quelconque objectif stratégique sur ce caillou",
+    "images": [
+     "/img/evidence/scorpius-telemetry-report-01.jpg"
+    ],
+    "rules": "",
+    "nature": "[monde mort type δ] (planète test de tir de l’artillerie navale impériale)",
+    "teaser": ""
    }
   ]
  },

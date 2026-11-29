@@ -1079,9 +1079,9 @@ function render() {
 function tierBlocks(t) {
   const isAdmin = state.role === 'admin';
   const L = gaugeOf(t, 'loyalist')?.total ?? 0, R = gaugeOf(t, 'renegade')?.total ?? 0;
-  const shown = t.tiers.filter((p) => !p.hidden).sort((a, b) => a.threshold - b.threshold);
+  const shown = t.tiers.filter((p) => !p.hidden).sort((a, b) => (a.threshold ?? 0) - (b.threshold ?? 0)); // players get no threshold: the order of the list is kept
   return [...shown.map((p) => h('div', { class: 'tier' + (p.unlocked ? ' won' : '') },
-    h('b', {}, `${p.threshold} — ${p.label}`), p.unlocked ? h('span', { class: 'dim' }, p.winnerSide ? [' · franchi par les ', campName(p.winnerSide)] : ' · ✦ jalon franchi') : null,
+    h('b', {}, isAdmin ? `${p.threshold} — ${p.label}` : p.label), p.unlocked ? h('span', { class: 'dim' }, p.winnerSide ? [' · franchi par les ', campName(p.winnerSide)] : ' · ✦ jalon franchi') : null,
     isAdmin && p.title ? h('div', { class: 'dim' }, p.title) : null,
     isAdmin && !p.unlocked ? h('div', { class: 'dim' }, campName('loyalist'), ` ${L}/${p.threshold} · `, campName('renegade'), ` ${R}/${p.threshold}`) : null,
     isAdmin && p.prize ? h('div', { class: 'dim' }, `Lot : ${p.prize}${p.winnerName ? ` → ${p.winnerName}` : ' (tirage à venir)'}`) : null,

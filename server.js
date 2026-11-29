@@ -182,7 +182,7 @@ function settle(planet) {
       pa.winnerSide = top[crypto.randomInt(top.length)].side;
       pa.unlocked = true;
       stimulate('tier', { planet, side: pa.winnerSide, force: true });
-      logEvt(`PALIER ${planet.name} « ${pa.label} » (${pa.threshold}) franchi par les ${SIDE_NAME[pa.winnerSide]}`, campScope([pa.winnerSide]));
+      logEvt(`PALIER ${planet.name} « ${pa.label} » franchi par les ${SIDE_NAME[pa.winnerSide]}`, campScope([pa.winnerSide]));
     }
     const g = pa.winnerSide && gaugeOf(planet, pa.winnerSide);
     if (!g) continue; // tier won before camps existed (old save): nothing to deliver
@@ -304,10 +304,10 @@ function view(role, me) {
     // Players need only the relative split for the map bar. Never send raw camp scores or their sum.
     total: isAdmin ? (t.kind === 'planet' ? sideTotal(t, 'loyalist') + sideTotal(t, 'renegade') : sideTotal(planetOfGauge(t), t.side)) : (t.kind === 'gauge' ? playerGaugeTotal(planetOfGauge(t), t.side) : undefined),
     mine: me ? (t.kind === 'planet' ? ['loyalist', 'renegade'].reduce((n, side) => n + (me.alloc[gaugeOf(t, side)?.id] || 0), 0) : me.alloc[t.id] || 0) : 0,
-    // players never learn the tiers nobody has unlocked yet, not even how many there are; unlocked ones show only threshold, public label and prize winner
+    // players never learn the tiers nobody has unlocked yet, not even how many there are; unlocked ones show only the public label (never the threshold) and prize winner
     // (the report itself, rules and prize text go to the inbox of the contributors)
     tiers: t.tiers.filter((pa) => isAdmin || (pa.unlocked && servedBy(me, pa))).map((pa) => (isAdmin ? { id: pa.id, threshold: pa.threshold, label: pa.label, title: pa.title, prize: pa.prize, unlocked: pa.unlocked, winnerSide: pa.winnerSide, winnerId: pa.winnerId, winnerName: pa.winnerName }
-      : pa.unlocked ? { id: pa.id, threshold: pa.threshold, label: pa.label, unlocked: true, winnerSide: pa.winnerSide, hasPrize: !!pa.prize, winnerName: pa.winnerName }
+      : pa.unlocked ? { id: pa.id, label: pa.label, unlocked: true, winnerSide: pa.winnerSide, hasPrize: !!pa.prize, winnerName: pa.winnerName }
       : null)),
   }));
   const campLog = (l) => me && l.scope?.startsWith('camp:') && (!fixedSide(me) || fixedSide(me) === l.scope.slice(5)); // a camp's own news
@@ -446,7 +446,7 @@ function publicEvents() {
   for (const l of S.log) {
     let m, e = null;
     // A raced tier is scoped to its winning camp. Never turn that private registry line into a public hint.
-    if (l.scope === 'public' && (m = /^PALIER (.+?) « .* » \(\d+\) franchi par les (Loyalistes|Renégats)/.exec(l.text))) e = { planet: m[1], side: m[2] === 'Loyalistes' ? 'loyalist' : 'renegade', text: `Une étape est franchie sur ${m[1]} par les ${m[2].toLowerCase()}` };
+    if (l.scope === 'public' && (m = /^PALIER (.+?) « .* » franchi par les (Loyalistes|Renégats)/.exec(l.text))) e = { planet: m[1], side: m[2] === 'Loyalistes' ? 'loyalist' : 'renegade', text: `Une étape est franchie sur ${m[1]} par les ${m[2].toLowerCase()}` };
     else if ((m = /^Premier contact établi sur (.+)$/.exec(l.text))) e = { planet: m[1], text: `Premier contact établi sur ${m[1]}` };
     else if ((m = /^(.+?) → (.+?) · (Loyaliste|Renégat|Traître) : \+/.exec(l.text))) {
       const army = armyLabel(armyOf.get(m[1])), side = m[3] === 'Loyaliste' ? 'loyalist' : 'renegade';
@@ -505,7 +505,7 @@ function recentEvents() {
   for (const l of S.log) { // newest first
     if (Date.now() - l.t > 20 * 60_000 || out.length >= 8) break;
     let m, e = null;
-    if ((m = /^PALIER (.+?) « .* » \(\d+\) franchi par les (Loyalistes|Renégats)/.exec(l.text))) e = `un palier a été franchi sur ${m[1]} par les ${m[2].toLowerCase()}`;
+    if ((m = /^PALIER (.+?) « .* » franchi par les (Loyalistes|Renégats)/.exec(l.text))) e = `un palier a été franchi sur ${m[1]} par les ${m[2].toLowerCase()}`;
     else if ((m = /^Premier contact établi sur (.+)$/.exec(l.text))) e = `premier contact établi sur ${m[1]}`;
     else if ((m = /→ (.+?) · (Loyaliste|Renégat|Traître) : \+/.exec(l.text))) e = `des renforts ${m[2] === 'Traître' ? 'renégat' : m[2].toLowerCase()}s arrivent sur ${m[1]}`;
     else if ((m = /détruit (?:les|des) points des (Loyalistes|Renégats) sur (.+?) :/.exec(l.text))) e = `des points des ${m[1].toLowerCase()} ont été détruits sur ${m[2]}`;

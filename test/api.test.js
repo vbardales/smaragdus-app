@@ -292,6 +292,17 @@ test('export then import rebuilds the whole game: assignments, end of campaign, 
   assert.equal((await admin('POST', '/api/admin/campaign-reopen', {})).status, 200);
 });
 
+test('a player never sees the points needed for a tier, neither on the tier list nor in the register', async () => {
+  assert.equal((await admin('POST', '/api/admin/import-players', { players: [{ name: 'Seuil Test', code: 'seuiltst1', factionId: 'renegade', points: 500, alloc: { 'grus-renegade': 400 } }] })).status, 200);
+  const s = (await api('seuiltst1', 'GET', '/api/state')).json;
+  const tiers = s.targets.flatMap((t) => t.tiers || []);
+  assert.ok(tiers.some((t) => t.unlocked), 'some tier is won');
+  assert.ok(tiers.every((t) => !('threshold' in t)), 'no threshold sent to a player');
+  assert.ok(!s.log.some((l) => /^PALIER .*\(\d+\)/.test(l.text)), 'no figure in the register line of a tier');
+  const adminLog = (await admin('GET', '/api/state')).json.log;
+  assert.ok(adminLog.some((l) => /^PALIER /.test(l.text)));
+});
+
 // ---------- unknown errors ----------
 test('a malformed request answers 400 in French, a server bug answers 500 without internals', async () => {
   const bad = await fetch(base + '/api/admin/config', { method: 'PUT', headers: { 'x-token': ADMIN, 'Content-Type': 'application/json' }, body: '{pas du json' });

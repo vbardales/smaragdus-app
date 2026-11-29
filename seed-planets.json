@@ -1270,6 +1270,18 @@
       "audience": "all",
       "cssClass": "",
       "rule": "Le nombre de Blessures causées par un résultat de 1-6 (Rupture Warp) sur le Tableau de Péril Warp est de 15 (au lieu de 13)."
+     },
+     {
+      "id": "draco-3-demons",
+      "type": "rule",
+      "title": "Bonus pour les armées de Démons",
+      "text": "",
+      "url": "",
+      "caption": "",
+      "template": "standard",
+      "audience": "camp",
+      "cssClass": "",
+      "rule": "+2 sur le tableau de l’Incursion Démoniaque (voir Journal Tactica The Judgement of Valor p.27)"
      }
     ],
     "teaser": "",

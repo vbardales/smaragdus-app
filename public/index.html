@@ -152,22 +152,23 @@ body:not(.spectator) #front{display:none!important} /* the big slider is for the
 #front .bar i{display:block;height:100%;background:var(--gold)}
 #front .bar b{position:absolute;top:50%;width:14px;height:14px;background:var(--text);transform:translate(-50%,-50%) rotate(45deg);box-shadow:0 0 6px #000}
 #fleet{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.orbit-w{position:absolute;width:0;height:0;transform:rotate(var(--tilt,0deg)) scaleY(var(--e,1))}
-.orbit{position:absolute;left:0;top:0;width:0;height:0;animation:spin var(--t,60s) linear infinite}
+.orbit-w{position:absolute;left:0;top:0;width:0;height:0;transform:translate(-50%,-50%)}
+.orbit{position:absolute;left:0;top:0;width:0;height:0}
 .orbit i,.roam{position:absolute;width:calc(5.5px*var(--u,1));height:calc(4.6px*var(--u,1));background:currentColor;clip-path:polygon(100% 50%,10% 0,35% 50%,10% 100%)}
-.orbit i{left:calc(var(--r,50px)*var(--u,1));top:calc(-1.9px*var(--u,1))}
-.orbit i:not(.sp){rotate:90deg}.orbit.rev i:not(.sp){rotate:-90deg}
-@keyframes spin{to{transform:rotate(360deg)}}
+.orbit i:not(.sp){left:0;top:0;transform:translate(-50%,-50%) rotate(var(--heading,0deg))}
+.planet-cover{position:absolute;transform:translate(-50%,-50%);border-radius:50%;background-image:url(/map.webp);background-repeat:no-repeat;pointer-events:none;z-index:1}
+.orbit-w{z-index:0}.orbit-w.in-front{z-index:2}
+.surf,.flags,.smoke,.bomb,.scorch,.pod,.podflash{z-index:3}
 .roam{color:#cfe8ff;opacity:.8;animation:fly var(--t,14s) ease-in-out infinite alternate;left:var(--x0);top:var(--y0)}
 @keyframes fly{to{left:var(--x1);top:var(--y1)}}
 .fleet-ly{color:#e6c36a}.fleet-rn{color:#e0452f}
 .flags .ico{width:calc(9px*var(--u,1));height:calc(9px*var(--u,1));filter:drop-shadow(0 0 2px #000)}
 .flags{position:absolute;transform:translate(-50%,-100%);display:flex;gap:1px;font-size:11px;line-height:1;text-shadow:0 0 3px #000}
 #sun{position:absolute;left:38%;top:49%;width:9%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:none;border:0;padding:0;cursor:default;pointer-events:auto}
-.orbit i.sp{background:none;clip-path:none;top:0;width:calc(15px*var(--u,1));height:calc(15px*var(--u,1));margin:calc(-7.5px*var(--u,1)) 0 0 calc(-7.5px*var(--u,1))}
+.orbit i.sp{left:0;top:0;width:calc(15px*var(--u,1));height:calc(15px*var(--u,1));margin:0;background:none;clip-path:none;transform:translate(-50%,-50%) rotate(var(--heading,0deg))}
 .tint{position:relative;display:inline-flex}.tint img{width:100%;height:100%;object-fit:contain;display:block}
 .tint::after{content:"";position:absolute;inset:0;background:var(--c);mix-blend-mode:color;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;pointer-events:none}
-.orbit i.sp>*{width:100%;height:100%;object-fit:contain;transform:rotate(90deg);filter:drop-shadow(0 0 3px #000)}.orbit.rev i.sp>*{transform:rotate(-90deg)}
+.orbit i.sp>*{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 3px #000)}
 .flags .unit{width:calc(13px*var(--u,1));height:calc(13px*var(--u,1));object-fit:contain;filter:drop-shadow(0 0 2px #000)}
 /* a drop pod falls from orbit onto the planet, flashes, then waits for the next drop */
 /* a drop pod leaves an orbiting ship and falls on the planet (script-driven, see launchPod) */
@@ -1492,6 +1493,8 @@ async function importFile(file, note, keepScores) {
   try {
     const data = JSON.parse(await file.text());
     const list = Array.isArray(data) && data.length ? data : null;
+    // "Conserver les scores" ticked: the scores in the file (points, assignments) are ignored and the current ones stay; unticked: the file wins, then the game is reset (the points just imported are kept)
+    const noScores = (arr) => (keepScores() ? arr.map(({ points, alloc, against, abilityUsed, carry, ...p }) => p) : arr);
     let call, ask, done;
     if (list?.every((p) => p && Array.isArray(p.tiers))) {
       ask = `Importer ${list.length} planète${list.length > 1 ? 's' : ''} ?`;
@@ -1499,14 +1502,14 @@ async function importFile(file, note, keepScores) {
       done = (r) => `${r.updated} planète(s) mise(s) à jour, ${r.added} ajoutée(s).`;
     } else if (list?.every((p) => p && p.code)) {
       ask = `Importer ${list.length} joueur${list.length > 1 ? 's' : ''} ?`;
-      call = () => api('POST', '/api/admin/import-players', { players: list });
+      call = () => api('POST', '/api/admin/import-players', { players: noScores(list) });
       done = (r) => `${r.added} joueur(s) ajouté(s), ${r.updated} mis à jour.`;
     } else if (data && !Array.isArray(data) && Array.isArray(data.targets)) {
       ask = 'Importer cette configuration complète (planètes, jauges, paliers, légions, factions) ?';
-      call = () => api('PUT', '/api/admin/config', data);
+      call = () => api('PUT', '/api/admin/config', Array.isArray(data.players) ? { ...data, players: noScores(data.players), ...(keepScores() ? { game: undefined } : {}) } : data);
       done = () => 'Configuration importée.';
     } else throw new Error('Fichier non reconnu : une liste de planètes, une liste de joueurs ou une configuration complète est attendue.');
-    ask += keepScores() ? ' Les investissements et les paliers déjà remportés sont conservés.' : ' ATTENTION : les investissements, les paliers remportés, les transmissions reçues et le registre seront effacés (les points des joueurs sont conservés).';
+    ask += keepScores() ? ' Les points, les investissements et les paliers déjà remportés sont conservés (les points du fichier sont ignorés).' : ' ATTENTION : les points du fichier sont appliqués, puis les investissements, les paliers remportés, les transmissions reçues et le registre sont effacés.';
     if (!confirm(ask)) return void (note.textContent = 'Import annulé.');
     note.textContent = 'Import…';
     const r = await call();
@@ -1896,7 +1899,7 @@ function buildPlayersUi() {
     h('details', { class: 'ed', style: 'margin-top:12px' }, h('summary', { style: 'color:var(--red)' }, 'Zone dangereuse'),
       sendAll,
       h('p', { class: 'dim' }, 'Import d\'un fichier JSON : planètes (comme seed-planets.json), joueurs (comme seed-players.json) ou configuration complète.'),
-      h('label', { class: 'dim', style: 'display:block' }, keep, ' Conserver les scores (investissements et paliers remportés). Décoché : la partie est remise à zéro après l\'import.'),
+      h('label', { class: 'dim', style: 'display:block' }, keep, ' Conserver les scores (points, investissements et paliers remportés ; ceux du fichier sont ignorés). Décoché : les points du fichier sont appliqués, puis la partie est remise à zéro.'),
       h('div', { class: 'row' }, h('button', { onclick: () => file.click() }, 'Importer un fichier JSON…'), file), ioNote,
       h('p', { class: 'dim' }, 'JSON brut (avancé), configuration et joueurs avec leurs points et leurs assignations : "Sauvegarder" l\'applique immédiatement à tout le système.'), json, h('div', { class: 'row' }, jsonFull, jsonSave), jsonNote,
       h('p', { class: 'dim' }, 'Reset : efface tous les investissements, gagnants de paliers, rapports reçus et le journal. Les joueurs, leurs points et la config sont conservés. « + points à zéro » remet aussi le total de points de chaque joueur à 0.'),

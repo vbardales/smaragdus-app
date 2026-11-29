@@ -183,9 +183,9 @@
     "threshold": 155,
     "label": "Palier 2",
     "title": "Cache d'armes prohibées par décret impérial (Grenade Vortex)",
-    "fluff": "Progressant dans le quadrant Nord-Nord-Est, l’équipe Gamma est tombée sur un bunker enfoui dans le basalte vitrifié. Le sas d’entrée porte le sceau de l’Ordonnance impériale. À l’intérieur, on a découvert un vaste entrepôt de stockage d’ogives. Un inventaire est en cours. L’ouverture des articles stockés ici reste soumise au contrôle du commandement.",
+    "fluff": "Progressant dans le quadrant Nord-Nord-Est, l’équipe Gamma est tombée sur un bunker enfoui dans le basalte vitrifié. Le sas d’entrée porte le sceau de l’Ordonnance impériale. À l’intérieur, on a découvert un vaste entrepôt de stockage d’ogives. Un inventaire est en cours. L’ouverture des articles stockés ici reste soumise au contrôle du commandement.\n\nUne caisse contient une grenade vortex, matériel dont la détention est proscrite par décret impérial. Les scellés ont été rompus de l'intérieur. Le Magos demande que l'arme soit isolée et que l'inventaire reste classifié.",
     "images": [],
-    "rules": "Une caisse contient une grenade vortex, matériel dont la détention est proscrite par décret impérial. Les scellés ont été rompus de l'intérieur. Le Magos demande que l'arme soit isolée et que l'inventaire reste classifié.\n\nDotation : le gagnant du lot disposera de Grenades Vortex dans la suite de la campagne. Les détails lui sont remis en main propre par les organisateurs.",
+    "rules": "Dotation : le gagnant du lot disposera de Grenades Vortex dans la suite de la campagne. Les détails lui sont remis en main propre par les organisateurs.",
     "nature": "",
     "teaser": "SCORPIUS IV : CAISSE SOUS SCELLÉS\nUne caisse porte le sceau de l’Ordonnance impériale et un inventaire incomplet. Son ouverture reste soumise au contrôle du commandement.",
     "prize": "Des Grenades Vortex (lot pour un seul joueur, tiré au sort)"
@@ -212,7 +212,7 @@
      "/img/evidence/scorpius-telemetry-report-01.jpg"
     ],
     "rules": "",
-    "nature": "Monde mort (type δ), planète test de tir de l’artillerie navale impériale",
+    "nature": "Monde mort (type δ)",
     "teaser": ""
    }
   ]

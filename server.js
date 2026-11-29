@@ -508,6 +508,21 @@ function worldsContext(f) {
     return `- ${p.name} : ${p.nature ? `monde de type « ${p.nature} »` : 'nature encore inconnue'} ; ${hold[p.lead] || hold.none} ; ${won ? 'des étapes de recherche y ont été franchies' : 'aucune étape de recherche franchie'} ; ${here.length ? 'légions engagées : ' + here.join(', ') : 'aucune légion engagée'}${p.excerpts?.[0] ? ` ; premier rapport connu des deux camps : « ${p.excerpts[0].text} »` : ''}`;
   }).join('\n');
 }
+// The documents already read by a camp (the winner of a race tier, the camps that took part in a shared one): title and a cut of the text, for that camp's scribe only.
+// No rules, no lot. The scribes are told to allude to them, never to quote them (their comments are read by both camps).
+function discoveriesOf(camp) {
+  const out = [];
+  for (const t of S.targets.filter((x) => x.kind === 'planet')) {
+    for (const pa of [...t.tiers].sort((a, b) => a.threshold - b.threshold)) {
+      if (!pa.unlocked || !(pa.shared ? (pa.camps || []).includes(camp) : pa.winnerSide === camp)) continue;
+      const raw = docsOf(pa).find((d) => d.type === 'fluff')?.text || '';
+      const clean = raw.split('\n').filter((l) => l.trim() && !/^CLASSIFICATION|^PIÈCE JOINTE|^\[\d\d:\d\d:\d\d\]|^\+\+/.test(l.trim())).join(' ').replace(/\s+/g, ' ').trim();
+      if (clean) out.push(t.name + ' : « ' + pa.title + ' » : ' + (clean.length > 450 ? clean.slice(0, 450).replace(/\s+\S*$/, '') + '…' : clean));
+    }
+  }
+  return out.slice(-10);
+}
+const lastComments = (camp) => (S.comments || []).filter((c) => c.camp === camp).slice(-3).map((c) => c.text);
 // edits of the notes that follow each other are one news item: the scribes speak once per 25 seconds for them, not at each keystroke of the organizer
 let noteTimer = null;
 function stimulateNote(planet) {
@@ -521,9 +536,10 @@ function stimulate(kind, { planet = null, side = null, force = false, focus = ''
   if (!force && (commenting || now - lastComment < COMMENT_GAP || Math.random() > 0.45)) return; // a power or a tier won always speaks, the rest is throttled
   lastComment = now;
   const f = frontOf(), lead = (s) => names(f.planets.filter((p) => p.lead === s).map((p) => p.name));
+  const camp = side || (Math.random() < 0.5 ? 'loyalist' : 'renegade');
   const args = {
-    prompts: S.scribePrompts || null,
-    kind, camp: side || (Math.random() < 0.5 ? 'loyalist' : 'renegade'), planet: planet && { id: planet.id, name: planet.name }, events: recentEvents(), notes: recentNotes(), focus, worlds: worldsContext(f),
+    prompts: S.scribePrompts || null, discoveries: discoveriesOf(camp), previous: lastComments(camp),
+    kind, camp, planet: planet && { id: planet.id, name: planet.name }, events: recentEvents(), notes: recentNotes(), focus, worlds: worldsContext(f),
     situation: f.planets.every((p) => p.lead === 'none') ? 'aucun camp ne tient encore de monde'
       : `les loyalistes dominent ${lead('loyalist') || 'aucun monde'} ; les renégats dominent ${lead('renegade') || 'aucun monde'}`,
   };

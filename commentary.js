@@ -85,7 +85,9 @@ Contexte (ne pas citer tel quel) :
 ${LORE}` : '');
   const recent = facts.events?.length ? `\nÉvénements récents (du plus récent au plus ancien) :\n- ${facts.events.join('\n- ')}` : '';
   const info = facts.notes?.length ? `\nInformations de l'organisateur de la campagne (exactes, à intégrer dans ton récit avec tes propres mots, sans les recopier ni citer de chiffre) :\n- ${facts.notes.join('\n- ')}` : '';
-  const user0 = `Événement : ${facts.event}\nSituation du front : ${facts.situation}${worlds}${recent}${info}`;
+  const found = facts.discoveries?.length ? `\nDécouvertes de ton camp (documents déjà lus par ton camp ; inspire-t'en pour l'ambiance et fais-y allusion, sans jamais les citer, les recopier ni révéler un détail précis, car les deux camps te lisent) :\n- ${facts.discoveries.join('\n- ')}` : '';
+  const before = facts.previous?.length ? `\nTes derniers commentaires (ne les répète pas, change d'angle et de tournure) :\n- ${facts.previous.join('\n- ')}` : '';
+  const user0 = `Événement : ${facts.event}\nSituation du front : ${facts.situation}${worlds}${found}${recent}${info}${before}`;
   const user = user0;
   lastSent[camp] = { at: Date.now(), system, user };
   const signal = AbortSignal.timeout(15000);
@@ -103,11 +105,11 @@ ${LORE}` : '');
 }
 
 // returns { camp, author, text, planetId, source, error }; never throws (an API failure falls back on the phrase banks, and says why)
-export async function comment({ kind, camp, planet, situation, events = [], notes = [], focus = '', worlds = '', prompts = null }, env = process.env) {
+export async function comment({ kind, camp, planet, situation, events = [], notes = [], focus = '', worlds = '', prompts = null, discoveries = [], previous = [] }, env = process.env) {
   const side = camp === 'loyalist' ? 'loyaliste' : 'renégat';
   const event = { invest: `des renforts du camp ${side} arrivent sur ${planet?.name}`, grant: 'de nouveaux moyens parviennent aux combattants', focus: `l'organisateur te demande de donner ton avis sur ${focus || 'un sujet'}, en t'appuyant sur ce que tu sais du front et des informations de l'organisateur`, note: `des nouvelles du front viennent d'arriver à propos de ${planet?.name || 'la campagne'}`, tier: `le camp ${side} vient de franchir une étape de ses recherches sur ${planet?.name}, sans qu'on sache ce qu'il a trouvé`, power: `un pouvoir de légion a détruit des forces sur ${planet?.name}`, end: 'la campagne de Smaragdus vient de s\'achever : les investissements sont clos et les lots vont être attribués', idle: 'rien de notable, une pause dans les combats' }[kind] || 'rien de notable';
   let text = null, error = null;
-  try { text = await askLlm(camp, { event, situation, events, notes, worlds }, env, prompts); } catch (e) { error = e.name === 'TimeoutError' ? 'délai dépassé' : e.message; console.error('Commentary:', error); }
+  try { text = await askLlm(camp, { event, situation, events, notes, worlds, discoveries, previous }, env, prompts); } catch (e) { error = e.name === 'TimeoutError' ? 'délai dépassé' : e.message; console.error('Commentary:', error); }
   text = String(text || '').replace(/\s*[—–]\s*/g, ', ').replace(/\s+/g, ' ').trim().replace(/^["«]\s*|\s*["»]$/g, '');
   let source = 'api';
   if (!text || /\d/.test(text) || text.length > 300) {

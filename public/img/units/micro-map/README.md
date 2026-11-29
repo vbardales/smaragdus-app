@@ -11,4 +11,4 @@ Eight 128×128 transparent WebP sprites for tiny military activity markers on th
 - `titan.webp` — bipedal Titan
 - `relay.webp` — command and communications relay
 
-These assets are not yet wired into the map renderer. See `docs/PROMPTS-ASSETS.md`, section 8.
+The planetary map uses tanks, bunkers, Titans, relays and gunships as the large forms visible at this scale. Infantry, artillery emplacements and drop pods remain available as assets but are omitted from the planetary surface view.

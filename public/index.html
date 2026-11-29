@@ -109,7 +109,7 @@ main{--mapw:100%}
 @keyframes bub{0%{opacity:0}3%{opacity:1}90%{opacity:1}100%{opacity:0;visibility:hidden}}
 #daylight{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;transition:background 2s}
 body.zoomable #map{cursor:grab}
-#map.nofx .orbit-w,#map.nofx .orbit,#map.nofx .pod,#map.nofx .podflash,#map.nofx .roam,#map.nofx .flags,#map.nofx .smoke,#map.nofx .bomb,#map.nofx .scorch,#map.nofx .ship-burst,#map.nofx .warp-pulse,#map.nofx .bubble,#map.nofx .zone-field,#map.nofx #daylight{display:none}
+#map.nofx .orbit-w,#map.nofx .orbit,#map.nofx .pod,#map.nofx .podflash,#map.nofx .roam,#map.nofx .flags,#map.nofx .smoke,#map.nofx .bomb,#map.nofx .scorch,#map.nofx .ship-burst,#map.nofx .warp-pulse,#map.nofx .ship-skirmish,#map.nofx .ground-skirmish,#map.nofx .bubble,#map.nofx .zone-field,#map.nofx .map-telemetry,#map.nofx #daylight,#map.nofx #sun::before,#map.nofx #sun::after{display:none}
 #map .spot{scale:calc(var(--k,1) / var(--z,1))}
 #map .bubble{scale:calc(var(--k,1) / var(--z,1));transform-origin:50% 100%}
 body.spectator main{grid-template-columns:1fr}
@@ -152,15 +152,14 @@ body:not(.spectator) #front{display:none!important} /* the big slider is for the
 #front .bar i{display:block;height:100%;background:var(--gold)}
 #front .bar b{position:absolute;top:50%;width:14px;height:14px;background:var(--text);transform:translate(-50%,-50%) rotate(45deg);box-shadow:0 0 6px #000}
 #fleet{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.orbit-w{position:absolute;left:0;top:0;width:0;height:0;transform:translate(-50%,-50%)}
+.orbit-w{position:absolute;left:0;top:0;width:0;height:0;transform:translate(-50%,-50%);will-change:translate}
 .orbit{position:absolute;left:0;top:0;width:0;height:0}
-.orbit i,.roam{position:absolute;width:calc(5.5px*var(--u,1));height:calc(4.6px*var(--u,1));background:currentColor;clip-path:polygon(100% 50%,10% 0,35% 50%,10% 100%)}
-.orbit i:not(.sp){left:0;top:0;transform:translate(-50%,-50%) rotate(var(--heading,0deg))}
+.orbit i:not(.sp),.roam{display:none}
 .zone-field{position:absolute;z-index:0;transform:translate(-50%,-50%);pointer-events:none;mix-blend-mode:screen}
 .zone-belt{border:1px solid #9ddbc51c;border-radius:50%;box-shadow:inset 0 0 12px #9ddbc50b;animation:belt-breathe 18s ease-in-out infinite alternate}
 .zone-belt::before,.zone-belt::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none}
 .zone-belt::before{border:1px dotted #b4e6d21c}
-.zone-belt::after{background:radial-gradient(circle at 50% 0,#d8fff2a6 0 2px,transparent 5px);animation:belt-glint 52s linear infinite}
+.zone-belt::after{background:radial-gradient(circle at 50% 0,#d8fff2a6 0 2px,transparent 5px),radial-gradient(circle at 13% 28%,#d8fff277 0 1px,transparent 4px),radial-gradient(circle at 84% 22%,#d8fff288 0 1.5px,transparent 4px),radial-gradient(circle at 73% 88%,#d8fff255 0 1px,transparent 3px),radial-gradient(circle at 29% 76%,#d8fff266 0 1px,transparent 3px);animation:belt-glint 52s linear infinite}
 .zone-gravity::before,.zone-gravity::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none}
 .zone-gravity::before{background:radial-gradient(ellipse,transparent 25%,#f0d58b12 26%,#f0d58b30 27%,transparent 28%,transparent 54%,#f0d58b10 55%,#f0d58b24 56%,transparent 57%);animation:gravity-wave 8s ease-in-out infinite alternate}
 .zone-gravity::after{inset:16%;border:1px solid #f0d58b25;animation:gravity-lens 12s ease-in-out infinite alternate}
@@ -181,10 +180,61 @@ body:not(.spectator) #front{display:none!important} /* the big slider is for the
 .map-globe img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover}
 .orbit-w{z-index:0}.orbit-w.in-front{z-index:2}
 .orbit-w.gravity-near .orbit i{filter:drop-shadow(0 0 4px #d9c986)}
+.map-telemetry{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;mix-blend-mode:screen;color:#a9d2b1}
+.map-telemetry .augur-wave{position:absolute;left:54.8%;top:7.1%;width:17.2%;height:3.7%;opacity:.58;overflow:hidden}
+.map-telemetry .augur-wave svg{display:block;width:100%;height:100%}
+.map-telemetry .augur-wave path{fill:none;stroke:currentColor;stroke-width:1.15;stroke-dasharray:18 7;animation:telemetry-wave 8s linear infinite}
+.map-telemetry .augur-wave::after{content:"";position:absolute;top:0;bottom:0;left:-8%;width:8%;background:linear-gradient(90deg,transparent,#c9ffd577,transparent);animation:telemetry-scan 9s linear infinite}
+.map-telemetry .code-readout{position:absolute;font:clamp(3px,.42vw,6px)/1.5 Consolas,monospace;letter-spacing:.16em;color:#b6d5ba;white-space:pre;opacity:.55;text-shadow:0 0 4px #7dcf9a;animation:telemetry-flicker 6s steps(2,end) infinite}
+.map-telemetry .code-readout.a{left:45.2%;top:16.2%;width:5.2%;height:2.8%}
+.map-telemetry .code-readout.b{left:59.6%;top:16.7%;width:5.8%;height:2.8%;animation-delay:-2.8s}
+.map-telemetry .chart-signals{position:absolute;left:82.4%;top:80.8%;width:15.8%;height:11%;color:#b7d2ba;opacity:.58}
+.map-telemetry .chart-signals .signal-cluster{position:absolute;font:clamp(3px,.38vw,5.5px)/1.55 Consolas,monospace;letter-spacing:.18em;white-space:pre;text-shadow:0 0 4px #8db69a;animation:telemetry-flicker 5.4s steps(2,end) infinite}
+.map-telemetry .chart-signals .signal-cluster.a{left:4%;top:8%;width:34%}
+.map-telemetry .chart-signals .signal-cluster.b{left:74%;top:23%;width:24%;animation-delay:-1.7s}
+.map-telemetry .chart-signals .signal-cluster.c{left:8%;top:72%;width:32%;animation-delay:-3.1s}
+.map-telemetry .chart-signals::after{content:"";position:absolute;right:1%;top:6%;bottom:6%;width:8%;background:repeating-linear-gradient(180deg,#b7d2ba77 0 1px,transparent 1px 4px);opacity:.38;animation:telemetry-flicker 4.2s steps(2,end) infinite}
+.map-telemetry .radar-live{position:absolute;left:88.6%;top:82.5%;width:4.2%;aspect-ratio:1;border:1px solid #a9d2b144;border-radius:50%;opacity:.55;background:repeating-radial-gradient(circle,transparent 0 20%,#a9d2b124 21% 22%,transparent 23% 40%),linear-gradient(90deg,transparent 49%,#a9d2b133 50%,transparent 51%),linear-gradient(transparent 49%,#a9d2b133 50%,transparent 51%)}
+.map-telemetry .radar-live::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 300deg,#a9d2b144 348deg,#d2ffe699 360deg);animation:telemetry-radar 11s linear infinite}
+.map-telemetry .radar-live::after{content:"";position:absolute;width:4%;height:4%;left:66%;top:28%;border-radius:50%;background:#d8ffe5;box-shadow:0 0 5px 2px #9dffc588;animation:telemetry-blip 4.8s ease-in-out infinite}
+.map-telemetry .status-wave{position:absolute;left:76.8%;top:89.1%;width:15.4%;height:2.2%;opacity:.4;background:linear-gradient(90deg,transparent 0 2%,#a9d2b155 2.2% 2.5%,transparent 2.7% 5%,#a9d2b177 5.2% 5.5%,transparent 5.7%);mask:repeating-linear-gradient(90deg,#000 0 1px,transparent 1px 4px);animation:telemetry-flicker 5s steps(2,end) infinite}
+.map-telemetry .scale-plot{position:absolute;left:3.6%;top:76.2%;width:10.2%;height:9.2%;overflow:hidden;opacity:.72}
+.map-telemetry .scale-plot::before{content:"";position:absolute;top:0;bottom:0;left:-4%;width:3%;background:linear-gradient(90deg,transparent,#b9f4c8a8,transparent);box-shadow:0 0 5px #a9d2b1;animation:scale-scan 11s ease-in-out infinite}
+.map-telemetry .scale-plot::after{content:"";position:absolute;left:0;top:66%;width:18%;height:1px;background:linear-gradient(90deg,transparent,#f2d49a,transparent);box-shadow:0 0 4px #f2d49a;animation:scale-trace 8s ease-in-out infinite}
+.map-telemetry .scale-ruler{position:absolute;left:1.4%;top:87.5%;width:31%;height:2.4%;overflow:hidden;opacity:.68;pointer-events:none}
+.map-telemetry .scale-ruler::after{content:"";position:absolute;inset:0 auto 0 -12%;width:12%;background:linear-gradient(90deg,transparent,#d5f6d988,transparent);filter:blur(1px);animation:ruler-scan 14s ease-in-out infinite}
+.map-telemetry .station-beacon{position:absolute;width:2.2%;aspect-ratio:1;border:1px solid #dec88822;border-radius:50%;transform:translate(-50%,-50%)}
+.map-telemetry .station-beacon::before{content:"";position:absolute;inset:10%;border:1px solid #d6c58a66;border-radius:50%;animation:station-pulse 6.8s ease-out infinite;animation-delay:var(--station-phase,0s)}
+.map-telemetry .station-beacon::after{content:"";position:absolute;inset:46%;border-radius:50%;background:#e5d59c;box-shadow:0 0 5px 2px #d8ca8a66;animation:station-light 3.8s ease-in-out infinite;animation-delay:var(--station-phase,0s)}
+.map-telemetry .station-hull{position:absolute;inset:39%;border-radius:50%;background:#e5d59c;box-shadow:0 0 3px 1px #d8ca8a88;animation:station-turn 42s linear infinite;animation-delay:var(--station-phase,0s)}
+.map-telemetry .station-hull::before,.map-telemetry .station-hull::after{content:"";position:absolute;left:50%;top:50%;background:#d6c58a;transform:translate(-50%,-50%);box-shadow:0 0 3px #d8ca8a88}
+.map-telemetry .station-hull::before{width:270%;height:22%}
+.map-telemetry .station-hull::after{width:22%;height:270%}
+@keyframes telemetry-wave{to{stroke-dashoffset:-200}}
+@keyframes telemetry-scan{to{left:105%}}
+@keyframes telemetry-radar{to{transform:rotate(1turn)}}
+@keyframes telemetry-blip{0%,100%{opacity:.15;transform:scale(.65)}45%,60%{opacity:1;transform:scale(1.25)}}
+@keyframes telemetry-flicker{0%,100%{opacity:.28}48%{opacity:.68}52%{opacity:.45}}
+@keyframes station-pulse{0%{opacity:.65;transform:scale(.45)}75%,100%{opacity:0;transform:scale(1.35)}}
+@keyframes station-light{0%,100%{opacity:.38}55%{opacity:.95}}
+@keyframes station-turn{to{transform:rotate(1turn)}}
+@keyframes scale-scan{0%{left:-4%;opacity:0}12%,85%{opacity:.7}100%{left:104%;opacity:0}}
+@keyframes scale-trace{0%,100%{left:0;opacity:.15}50%{left:80%;opacity:.8}}
+@keyframes ruler-scan{0%{left:-12%;opacity:0}12%,86%{opacity:.8}100%{left:104%;opacity:0}}
+@media(prefers-reduced-motion:reduce){.map-telemetry *,.map-telemetry::before,.map-telemetry::after{animation:none!important}}
 .surf,.flags,.smoke,.bomb,.scorch,.pod,.podflash{z-index:3}
 .ship-burst,.warp-pulse{position:absolute;z-index:3;pointer-events:none;transform:translate(-50%,-50%);border-radius:50%}
 .ship-burst{width:22px;height:22px;background:radial-gradient(circle,#fff 0 8%,#ffcf70 18%,#f05c32 38%,transparent 72%);animation:ship-burst .9s ease-out forwards}
 .warp-pulse{width:34px;height:34px;border:1px solid #d58cff;box-shadow:0 0 12px #ba69ff,inset 0 0 10px #a24aff;background:radial-gradient(circle,#fff9 0 4%,#a64eff88 18%,transparent 68%);animation:warp-pulse 1.8s ease-out forwards}
+.ship-skirmish,.ground-skirmish{position:absolute;z-index:4;pointer-events:none;transform:translate(-50%,-50%);border-radius:50%;animation:skirmish-flash .65s ease-out forwards}
+.ship-skirmish{width:30px;height:20px;background:radial-gradient(ellipse,#fff 0 4%,#f6d67a 10%,#ef6949 22%,transparent 72%)}
+.ground-skirmish{width:14px;height:12px;background:radial-gradient(circle,#fff 0 7%,#f6d67a 20%,#ef6949 38%,transparent 76%)}
+.ship-skirmish::before,.ship-skirmish::after,.ground-skirmish::before,.ground-skirmish::after{content:"";position:absolute;left:50%;top:50%;height:1px;transform-origin:center;opacity:.9}
+.ship-skirmish::before,.ship-skirmish::after{width:28px}
+.ground-skirmish::before,.ground-skirmish::after{width:12px}
+.ship-skirmish::before,.ground-skirmish::before{background:linear-gradient(90deg,transparent,#e05b4a 25%,#fff 50%,transparent);transform:translate(-50%,-50%) rotate(var(--angle,35deg))}
+.ship-skirmish::after,.ground-skirmish::after{background:linear-gradient(90deg,transparent,#e6c36a 25%,#fff 50%,transparent);transform:translate(-50%,-50%) rotate(calc(var(--angle,35deg) + 90deg))}
+@keyframes skirmish-flash{0%{opacity:0;scale:.35}18%{opacity:.95;scale:1}100%{opacity:0;scale:1.6}}
 @keyframes ship-burst{to{opacity:0;scale:2.2}}
 @keyframes warp-pulse{to{opacity:0;scale:1.9;filter:hue-rotate(60deg)}}
 .orbit-w.warp-arrival{animation:warp-arrival 1.4s ease-out both}
@@ -192,21 +242,30 @@ body:not(.spectator) #front{display:none!important} /* the big slider is for the
 .roam{color:#cfe8ff;opacity:.8;animation:fly var(--t,14s) ease-in-out infinite alternate;left:var(--x0);top:var(--y0)}
 @keyframes fly{to{left:var(--x1);top:var(--y1)}}
 .fleet-ly{color:#e6c36a}.fleet-rn{color:#e0452f}
-.flags .ico{width:calc(9px*var(--u,1));height:calc(9px*var(--u,1));filter:drop-shadow(0 0 2px #000)}
-.flags{position:absolute;transform:translate(-50%,-100%);display:flex;gap:1px;font-size:11px;line-height:1;text-shadow:0 0 3px #000}
+.flags .ico{width:calc(7px*var(--u,1));height:calc(7px*var(--u,1));filter:drop-shadow(0 0 2px #000)}
+.flags{position:absolute;width:0;height:0;display:block;pointer-events:none}
+.flags>span{position:absolute;left:0;top:0;width:calc(7px*var(--u,1));height:calc(7px*var(--u,1));transform:translate(-50%,-50%) rotate(var(--surface-angle,0deg));transform-origin:center}
+.flags .tint,.flags .unit{width:100%;height:100%;display:block;object-fit:contain}
 #sun{position:absolute;left:38%;top:49%;width:9%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:none;border:0;padding:0;cursor:default;pointer-events:auto}
-.orbit i.sp{left:0;top:0;width:calc(15px*var(--u,1));height:calc(15px*var(--u,1));margin:0;background:none;clip-path:none;transform:translate(-50%,-50%) rotate(var(--heading,0deg))}
+#sun::before,#sun::after{content:"";position:absolute;inset:22%;border-radius:50%;pointer-events:none}
+#sun::before{background:radial-gradient(circle,rgba(89,255,153,.22),rgba(69,221,130,.09) 48%,transparent 74%);filter:blur(2px);animation:sun-breathe 9s ease-in-out infinite alternate}
+#sun::after{border:1px solid rgba(145,255,190,.16);box-shadow:0 0 10px rgba(90,255,155,.12),inset 0 0 8px rgba(90,255,155,.08);animation:sun-corona 31s linear infinite}
+@keyframes sun-breathe{to{opacity:.52;transform:scale(1.13)}}
+@keyframes sun-corona{to{transform:rotate(1turn)}}
+@media(prefers-reduced-motion:reduce){#sun::before,#sun::after{animation:none!important}}
+.orbit i.sp{position:absolute;display:block;left:0;top:0;width:calc(15px*var(--u,1));height:calc(15px*var(--u,1));margin:0;background:none;clip-path:none;transform:translate(-50%,-50%) rotate(var(--heading,0deg))}
 .tint{position:relative;display:inline-flex}.tint img{width:100%;height:100%;object-fit:contain;display:block}
 .tint::after{content:"";position:absolute;inset:0;background:var(--c);mix-blend-mode:color;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;pointer-events:none}
 .orbit i.sp>*{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 3px #000)}
-.flags .unit{width:calc(13px*var(--u,1));height:calc(13px*var(--u,1));object-fit:contain;filter:drop-shadow(0 0 2px #000)}
+.orbit i.sp>.legion-mark{position:absolute;z-index:2;left:50%;top:50%;width:56%;height:56%;transform:translate(-50%,-50%);opacity:clamp(0,calc((var(--z,1) - 2.8) * .28),.9);filter:drop-shadow(0 0 2px #000)}
+.flags .unit{width:100%;height:100%;object-fit:contain}
 /* a drop pod falls from orbit onto the planet, flashes, then waits for the next drop */
 /* a drop pod leaves an orbiting ship and falls on the planet (script-driven, see launchPod) */
 .pod{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none}
 .podflash{position:absolute;width:calc(14px*var(--u,1));height:calc(14px*var(--u,1));margin:calc(-7px*var(--u,1)) 0 0 calc(-7px*var(--u,1));border-radius:50%;background:radial-gradient(circle,#fff 0,currentColor 40%,transparent 70%);pointer-events:none;opacity:0}
 .pod>*{position:absolute;left:calc(-2.5px*var(--u,1));top:calc(-2.5px*var(--u,1));width:calc(5px*var(--u,1));height:calc(5px*var(--u,1));object-fit:contain;filter:drop-shadow(0 0 3px #000)}
 .pod>i{left:calc(-1.2px*var(--u,1));top:calc(-1.2px*var(--u,1));width:calc(2.4px*var(--u,1));height:calc(2.4px*var(--u,1));background:currentColor;clip-path:polygon(50% 100%,10% 15%,90% 15%)}
-@media(prefers-reduced-motion:reduce){.orbit,.roam,.orbit-w.warp-arrival,.ship-burst,.warp-pulse,.zone-field,.zone-field::before,.zone-field::after{animation:none!important}.pod,.podflash,.ship-burst,.warp-pulse{display:none}}
+@media(prefers-reduced-motion:reduce){.orbit,.roam,.orbit-w.warp-arrival,.ship-burst,.warp-pulse,.ship-skirmish,.ground-skirmish,.zone-field,.zone-field::before,.zone-field::after{animation:none!important}.pod,.podflash,.ship-burst,.warp-pulse,.ship-skirmish,.ground-skirmish{display:none}}
 .docs .doc{border-left:2px solid var(--line);padding-left:8px;margin:6px 0}
 .docs .doc textarea{width:100%}
 .reader figure{margin:8px 0}.reader figure img{max-width:180px;max-height:140px;display:block;border:1px solid var(--line)}.reader figcaption{font-size:12px;color:var(--dim)}
@@ -415,12 +474,18 @@ dialog.reader{width:min(720px,94vw);max-height:88vh;overflow-x:hidden;overflow-y
 .reader .meta img,.reader .meta svg,.reader h2 img{display:inline;margin:0 2px;max-width:none;border:0;vertical-align:middle}
 a.btnlink{display:inline-block;padding:6px 8px;border:1px solid var(--line);color:var(--gold);background:var(--input);text-decoration:none;font:inherit}a.btnlink:hover{background:var(--hover);box-shadow:0 0 9px rgba(224,159,62,.35)}
 /* surface forces: tiny shapes around each world, invisible at the normal scale, readable once the map is zoomed (the magnifier brings the ants into focus) */
-.surf{position:absolute;width:calc(8px*var(--u,1));height:calc(8px*var(--u,1));margin:calc(-4px*var(--u,1)) 0 0 calc(-4px*var(--u,1));opacity:calc((var(--z,1) - 1.7) * 1.4);pointer-events:none}
+.surf{position:absolute;width:calc(6.5px*var(--u,1));height:calc(6.5px*var(--u,1));margin:calc(-3.25px*var(--u,1)) 0 0 calc(-3.25px*var(--u,1));opacity:clamp(0,calc((var(--z,1) - 1.7) * 1.4),1);pointer-events:none}
 .surf .tint,.surf>img{width:100%;height:100%;display:block}.surf img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 1px #000)}
+.surf .surface-unit{position:absolute;inset:0;transition:opacity .2s linear}
+.surf .surface-unit.zoom{opacity:0}
+.surf[data-kind="titan"] .surface-unit.zoom{opacity:clamp(0,calc(var(--z,1) - 3.5),1)}
+.surf[data-kind="titan"] .surface-unit.base{opacity:clamp(0,calc(4.5 - var(--z,1)),1)}
+.surf .legion-mark{position:absolute;z-index:5;left:50%;top:50%;width:58%;height:58%;transform:translate(-50%,-50%);object-fit:contain;opacity:clamp(0,calc((var(--z,1) - 2.8) * .28),.9);filter:drop-shadow(0 0 2px #000);pointer-events:none}
+.surf.atmo{z-index:4}
 .mytiers{margin-top:10px}.mytiers h3{margin:0 0 4px}.mytier{display:flex;align-items:center;gap:8px;width:100%;text-align:left;margin:2px 0;padding:4px 8px}.mytier .mtflags{margin-left:auto;display:flex;gap:2px}.mytier .mtflags .ico{width:14px;height:14px}.mytier .mtflags .unit{width:16px;height:16px}
 /* the tiers won by each camp, readable: a chip with the camp icon and the count */
 .mtchip{display:inline-flex;align-items:center;gap:4px;border:1px solid currentColor;padding:1px 8px;font:700 13px var(--mono);background:rgba(0,0,0,.3)}.mtchip.ly{color:#f0cf7a}.mtchip.rn{color:#ff7a70}.mytier .mtflags{gap:6px}.mytier .mtflags .mtchip .ico{width:16px;height:16px}
-.pflags{position:absolute;left:46%;top:80%;display:flex;gap:4px;align-items:flex-end}.pflags .ico{width:18px;height:18px;filter:drop-shadow(0 0 2px #000)}.pflags .unit{width:22px;height:22px;object-fit:contain;filter:drop-shadow(0 0 2px #000)}
+.pflags{position:absolute;left:46%;top:80%;display:flex;gap:3px;align-items:flex-end}.pflags>span{transform:rotate(var(--surface-angle,0deg))}.pflags .ico{width:15px;height:15px;filter:drop-shadow(0 0 2px #000)}.pflags .unit{width:16px;height:16px;object-fit:contain;filter:drop-shadow(0 0 2px #000)}
 .reader .head{border-bottom:1px solid var(--rule);padding-bottom:8px;margin-bottom:10px}.reader .meta{font-size:13px;color:var(--dim)}.reader h2{margin:6px 0 2px}
 .reader .fluff{white-space:pre-wrap;margin:10px 0;padding-left:10px;border-left:2px solid var(--line);font-size:14.5px;line-height:1.55}
 .reader img{max-width:100%;display:block;margin:8px 0;border:1px solid var(--line)}
@@ -657,7 +722,7 @@ const lblClass = (l) => (l === 'up' ? ' up' : l === 'middle' ? ' mid' : '');
 // a title without its leading article ("Le Maréchal-Prétorien…" becomes "Maréchal-Prétorien…"), for display only
 const slug = (s) => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 // faction symbol: /img/armies/<slug>.webp, silently absent until the file exists
-const armyIcon = (name) => h('img', { class: 'aico', src: `/img/armies/${slug(name)}.webp`, alt: '', onerror: (e) => e.target.remove() });
+const armyIcon = (name, className = 'aico') => name ? h('img', { class: className, src: `/img/armies/${slug(name)}.webp`, alt: '', title: name, draggable: 'false', onerror: (e) => e.target.remove() }) : null;
 const noArticle = (t) => String(t).trim().replace(/^(les|le|la|l['’])\s*/i, '').replace(/^./, (c) => c.toUpperCase());
 const SIDE = { loyalist: 'Loyalistes', renegade: 'Renégats' };
 // the name of a camp with its emblem: the simple one inside a sentence, the fine one (big) on its own line
@@ -846,6 +911,33 @@ const SUN_LINES = ['Smaragdus brille d’un vert que l’Administratum n’a jam
 let sunN = 0;
 const fleetEl = $('#fleet');
 fleetEl.append(h('button', { id: 'sun', type: 'button', tabindex: '-1', 'aria-hidden': 'true', onclick: () => toast('✦ ' + SUN_LINES[sunN++ % SUN_LINES.length]) }));
+// Subtle motion over the printed augur, binary readouts and lower-right radar on the chart.
+const mapTelemetry = h('div', { class: 'map-telemetry', 'aria-hidden': 'true' });
+const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+svg.setAttribute('viewBox', '0 0 320 70'); svg.setAttribute('preserveAspectRatio', 'none');
+const signalPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+signalPath.setAttribute('d', 'M0 37h22l5-5 6 9 7-20 7 35 8-25 7 11h18l5-8 6 13 7-29 7 42 8-28 7 10h20l6-6 7 12 7-22 7 30 8-20 8 6h26l7-9 6 16 7-27 8 38 8-28 7 10h22');
+svg.append(signalPath);
+const mapCode = () => Array.from({ length: 3 }, () => Array.from({ length: 8 }, () => Math.random() < .5 ? '0' : '1').join('')).join('\n');
+const codeReadoutA = h('div', { class: 'code-readout a' }, mapCode());
+const codeReadoutB = h('div', { class: 'code-readout b' }, mapCode());
+const signalClusters = ['a', 'b', 'c'].map((name) => h('div', { class: `signal-cluster ${name}` }, mapCode()));
+mapTelemetry.append(h('div', { class: 'augur-wave' }, svg), codeReadoutA, codeReadoutB,
+  h('div', { class: 'chart-signals' }, ...signalClusters),
+  h('div', { class: 'radar-live' }), h('div', { class: 'status-wave' }),
+  h('div', { class: 'scale-plot' }), h('div', { class: 'scale-ruler' }));
+for (const [i, station] of [
+  { name: 'Vigil IX', x: 75.2, y: 20.7 },
+  { name: 'Kardinalis', x: 90.8, y: 30.2 },
+  { name: 'Station non identifiée', x: 80.4, y: 38.3 },
+  { name: 'Obscura IV', x: 90.9, y: 46.5 },
+].entries()) mapTelemetry.append(h('i', { class: 'station-beacon', 'aria-label': station.name, style: `left:${station.x}%;top:${station.y}%;--station-phase:${-i * 1.1}s` }, h('i', { class: 'station-hull' })));
+fleetEl.prepend(mapTelemetry);
+setInterval(() => {
+  if (document.hidden || fxOff || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  codeReadoutA.textContent = mapCode(); codeReadoutB.textContent = mapCode();
+  signalClusters.forEach((cluster) => { cluster.textContent = mapCode(); });
+}, 3600);
 // ships and their orbits grow with the map: the same speed on a wide screen looks much slower
 const fitFleet = () => {
   fleetEl.style.setProperty('--u', Math.max(1, wrap.clientWidth / 900).toFixed(2));
@@ -878,8 +970,8 @@ const unitImg = (n, cls = 'unit', colour = null) => {
   const img = h('img', { class: cls, src: `/img/units/${n}.webp`, alt: '' });
   return colour ? h('span', { class: 'tint', style: `--c:${colour};--m:url(/img/units/${n}.webp)` }, img) : img;
 };
-const SURFACE = ['squad', 'tank', 'artillery', 'squad', 'bunker', 'relay']; // ground forces shown around a world, only readable when the map is zoomed
-const TIER_UNITS = ['banner', 'tank', 'flyer', 'titan', 'titan', 'titan']; // the unit planted for the 1st, 2nd... tier won by a camp
+const SURFACE = ['tank', 'bunker', 'titan', 'relay']; // only structures and major war machines are visible at planetary scale
+const TIER_UNITS = ['tank', 'flyer', 'titan', 'titan', 'titan', 'titan']; // large unit markers for the tiers won by each camp
 Promise.all(['ship-1', 'ship-2', 'ship-3', 'pod', ...new Set(TIER_UNITS)].flatMap((k) => ['ly', 'rn'].map((c) => k.startsWith('ship') ? `${k.replace('-', '-' + c + '-')}` : `${k}-${c}`)).map((n) => new Promise((ok) => { const im = new Image(); im.onload = () => { UNITS.add(n); ok(); }; im.onerror = ok; im.src = `/img/units/${n}.webp`; }))).then(() => { fleetSig = ''; if (lastFleet) drawFleet(lastFleet); });
 // tiny ships orbit the planets (more of them as a camp's points grow), flags mark the tiers won, and ships cross the map for the players who still hold points
 // stable pseudo-random numbers: a ship keeps its orbit between two redraws
@@ -902,12 +994,27 @@ fleetEl.append(
   zoneField('zone-warp', SPECIAL_ZONES.warp.x, SPECIAL_ZONES.warp.y, 20, 34),
 );
 const lostShips = new Set(), warpReplacements = new Map();
-function solarOrbitNode(p, seed, side, colour, ship = null) {
+const skirmishCooldowns = new Map();
+let lastShipSkirmishCheck = 0, lastGroundSkirmishCheck = 0, lastSkirmishAt = 0;
+function trySkirmish(kind, first, second, a, b, now, chance = 0.18) {
+  if (now - lastSkirmishAt < 1250 || Math.random() >= chance) return;
+  const key = `${kind}/${[first, second].sort().join('|')}`;
+  if (now - (skirmishCooldowns.get(key) || 0) < 14000) return;
+  skirmishCooldowns.set(key, now); lastSkirmishAt = now;
+  if (skirmishCooldowns.size > 256) for (const [id, at] of skirmishCooldowns) if (now - at > 120000) skirmishCooldowns.delete(id);
+  const x = (a.x + b.x) / 2, y = (a.y + b.y) / 2;
+  const angle = Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI;
+  const el = h('div', { class: kind === 'ship' ? 'ship-skirmish' : 'ground-skirmish', style: `left:${x}px;top:${y}px;--angle:${angle}deg` });
+  fleetEl.append(el); setTimeout(() => el.remove(), 700);
+}
+function solarOrbitNode(p, seed, side, colour, ship = null, legion = null) {
+  if (!ship) return null;
   const R = rng(hashStr(seed)), period = 210 + R() * 300;
   return h('div', { class: 'orbit-w', 'data-orbit': 'solar', 'data-x': p.x, 'data-y': p.y,
     'data-phase': (R() * Math.PI * 2).toFixed(4), 'data-dir': R() < 0.5 ? '-1' : '1',
-    'data-period': period.toFixed(1), 'data-start': performance.now().toFixed(1),
-    style: 'left:0;top:0' }, h('div', { class: 'orbit ' + side, style: `color:${colour}` }, h('i', { class: ship ? 'sp' : '' }, ship || '')));
+    'data-period': period.toFixed(1), 'data-start': '0',
+    style: 'left:0;top:0' }, h('div', { class: 'orbit ' + side, style: `color:${colour}` },
+    h('i', { class: ship ? 'sp' : '' }, ship || '', armyIcon(legion, 'legion-mark'))));
 }
 function phaseAtMapPoint(point, width, height) {
   const cx = width * SUN_X / 100, cy = height * SUN_Y / 100;
@@ -924,7 +1031,7 @@ function destroyInZone(w, x, y) {
   if (!shipId || lostShips.has(shipId)) return;
   lostShips.add(shipId);
   zonePulse('ship-burst', x, y);
-  const side = w.dataset.s, colour = w.dataset.c, planetId = w.dataset.p;
+  const side = w.dataset.s, colour = w.dataset.c, planetId = w.dataset.p, legion = w.dataset.legion || null;
   const kind = w.dataset.kind || null;
   w.remove();
   setTimeout(() => {
@@ -935,7 +1042,7 @@ function destroyInZone(w, x, y) {
     const id = `warp/${shipId}`;
     const tag = side === 'loyalist' ? 'ly' : 'rn';
     const R = rng(hashStr(id));
-    warpReplacements.set(id, { id, planetId: planet.id, side, colour, kind: kind || `ship-${tag}-${1 + Math.floor(R() * 3)}`,
+    warpReplacements.set(id, { id, planetId: planet.id, side, colour, legion, kind: kind || `ship-${tag}-${1 + Math.floor(R() * 3)}`,
       phase: phaseAtMapPoint(SPECIAL_ZONES.warp, mapW, mapH), dir: 1, period: 340, start: performance.now() });
     zonePulse('warp-pulse', mapW * SPECIAL_ZONES.warp.x / 100, mapH * SPECIAL_ZONES.warp.y / 100);
     fleetSig = ''; drawFleet(lastFleet);
@@ -996,12 +1103,46 @@ function positionPlanets(now) {
     lastPlanetLabelLayout = now;
   }
 
+  const groundUnits = [];
   for (const marker of fleetEl.querySelectorAll('.surf[data-planet-id],.flags[data-planet-id],.smoke[data-planet-id],.bomb[data-planet-id],.scorch[data-planet-id],.boom[data-planet-id],.puff[data-planet-id],.podflash[data-planet-id],.bubble[data-planet-id]')) {
     const point = positions.get(marker.dataset.planetId);
     if (!point) continue;
-    const dx = Number(marker.dataset.offsetX) || 0, dy = Number(marker.dataset.offsetY) || 0;
+    let dx = Number(marker.dataset.offsetX) || 0, dy = Number(marker.dataset.offsetY) || 0;
+    const diameter = (PLANET_DIAMETER[marker.dataset.planetId] || 44) * width / 1448;
+    if (marker.classList.contains('surf') && marker.classList.contains('atmo') && moving && marker.dataset.side) {
+      const phase = Number(marker.dataset.patrolPhase) || 0, period = Number(marker.dataset.patrolPeriod) || 12000;
+      const step = (now / period) * Math.PI * 2 + phase, amplitude = Number(marker.dataset.patrolAmplitude) || 5.5;
+      dx += Math.cos(step) * amplitude; dy += Math.sin(step) * amplitude * 0.75;
+    } else if (marker.classList.contains('surf') && moving && marker.dataset.side) {
+      const phase = Number(marker.dataset.patrolPhase) || 0, period = Number(marker.dataset.patrolPeriod) || 18000;
+      const step = (now / period) * Math.PI * 2 + phase, amplitude = Number(marker.dataset.patrolAmplitude) || 2.4;
+      dx += Math.cos(step) * amplitude; dy += Math.sin(step) * amplitude * 0.75;
+      groundUnits.push({ id: marker.dataset.unitId, planet: marker.dataset.planetId, side: marker.dataset.side, x: point.x + dx, y: point.y + dy });
+    }
+    if (marker.classList.contains('surf')) marker.style.rotate = `${(Math.atan2(dx, Math.max(1, diameter * 0.65)) * 22).toFixed(1)}deg`;
+    if (marker.classList.contains('flags')) {
+      const icons = [...marker.children];
+      for (const icon of icons) {
+        const sideIcons = icons.filter((candidate) => candidate.dataset.side === icon.dataset.side);
+        const index = sideIcons.indexOf(icon), center = icon.dataset.side === 'loyalist' ? Math.PI : 0;
+        const angle = center + (index - (sideIcons.length - 1) / 2) * 0.34, radius = diameter * 0.34;
+        const x = Math.cos(angle) * radius, y = Math.sin(angle) * radius;
+        const tilt = Math.atan2(x, diameter * 0.7) * 22 + Math.atan2(y, diameter * 0.7) * 10;
+        icon.style.left = `${x}px`; icon.style.top = `${y}px`; icon.style.setProperty('--surface-angle', `${tilt.toFixed(1)}deg`);
+      }
+    }
     marker.style.left = `${point.x + dx}px`;
     marker.style.top = `${marker.classList.contains('bubble') ? Math.max(point.y + dy, 40) : point.y + dy}px`;
+  }
+  if (moving && now - lastGroundSkirmishCheck > 220) {
+    lastGroundSkirmishCheck = now;
+    const byPlanet = new Map();
+    for (const unit of groundUnits) { if (!byPlanet.has(unit.planet)) byPlanet.set(unit.planet, []); byPlanet.get(unit.planet).push(unit); }
+    for (const units of byPlanet.values()) for (let i = 0; i < units.length; i++) for (let j = i + 1; j < units.length; j++) {
+      const a = units[i], b = units[j];
+      if (a.side === b.side || Math.hypot(a.x - b.x, a.y - b.y) > Math.max(6, width * 0.005)) continue;
+      trySkirmish('ground', a.id, b.id, a, b, now, 0.13);
+    }
   }
 }
 function positionOrbiters(now) {
@@ -1009,6 +1150,7 @@ function positionOrbiters(now) {
   if (!width || !height) return;
   positionPlanets(now);
   const cx = width * SUN_X / 100, cy = height * SUN_Y / 100;
+  const encounterShips = [];
   for (const w of fleetEl.querySelectorAll('.orbit-w[data-orbit="solar"]')) {
     const dx = Number(w.dataset.x) * width / 100 - cx, dy = Number(w.dataset.y) * height / 100 - cy;
     const rx = Math.max(Math.hypot(dx, dy / ORBIT_FLATTENING), width * SUN_CLEARANCE / ORBIT_FLATTENING), ry = rx * ORBIT_FLATTENING;
@@ -1023,7 +1165,7 @@ function positionOrbiters(now) {
     const point = pointAt(phase), ahead = pointAt(phase + dir * 0.002);
     const heading = Math.atan2(ahead.y - point.y, ahead.x - point.x) * 180 / Math.PI;
     const x = point.x, y = point.y;
-    w.style.left = `${x}px`; w.style.top = `${y}px`;
+    w.style.translate = `${x}px ${y}px`;
     w.classList.toggle('in-front', Math.sin(phase) >= 0);
     w.classList.toggle('gravity-near', point.influence > 0.12);
     w.querySelector('.orbit i')?.style.setProperty('--heading', `${heading}deg`);
@@ -1041,6 +1183,16 @@ function positionOrbiters(now) {
     const wasInMinefield = w.dataset.minefield === '1';
     w.dataset.minefield = inMinefield ? '1' : '0';
     if (inMinefield && !wasInMinefield && Math.random() < 0.05) { destroyInZone(w, x, y); continue; }
+    encounterShips.push({ id: w.dataset.shipId, side: w.dataset.s, x, y });
+  }
+  if (now - lastShipSkirmishCheck > 150) {
+    lastShipSkirmishCheck = now;
+    const threshold = Math.max(14, width * 0.014);
+    for (let i = 0; i < encounterShips.length; i++) for (let j = i + 1; j < encounterShips.length; j++) {
+      const a = encounterShips[i], b = encounterShips[j];
+      if (a.side === b.side || Math.hypot(a.x - b.x, a.y - b.y) > threshold) continue;
+      trySkirmish('ship', a.id, b.id, a, b, now, 0.2);
+    }
   }
 }
 function orbitLoop(now) {
@@ -1062,25 +1214,46 @@ function drawFleet(f) {
       const legions = p.fleets?.[side] || [];
       for (let i = 0; i < p.ships[side]; i++) {
         const R = rng(hashStr(p.id + side + i)), campCls = side === 'loyalist' ? 'fleet-ly' : 'fleet-rn';
-        const col = ARMY_COLORS[legions[i % Math.max(1, legions.length)]] || (side === 'loyalist' ? '#e6c36a' : '#e0452f');
+        const legion = legions[i % Math.max(1, legions.length)];
+        const col = ARMY_COLORS[legion] || (side === 'loyalist' ? '#e6c36a' : '#e0452f');
         const shipId = `${p.id}/${side}/${i}`;
         if (lostShips.has(shipId)) continue;
         const kind = `ship-${side === 'loyalist' ? 'ly' : 'rn'}-${1 + Math.floor(R() * 3)}`;
         const ship = unitImg(kind, '', col);
-        const orbital = solarOrbitNode(p, `${p.id}/${side}/${i}`, campCls, col, ship);
+        if (!ship) continue; // wait for the preloaded sprite instead of flashing a placeholder arrow
+        const orbital = solarOrbitNode(p, `${p.id}/${side}/${i}`, campCls, col, ship, legion);
         orbital.dataset.p = p.id; orbital.dataset.s = side; orbital.dataset.c = col; orbital.dataset.shipId = shipId; orbital.dataset.kind = kind;
+        orbital.dataset.legion = legion || '';
         nodes.push(orbital);
       }
     }
-    // surface forces: ground units of each camp around the world, one more per level of the fleet (squads, tanks, guns, bunkers, relays)
+    // planet-scale forces: only heavy vehicles, titans and large structures; each camp's gunship flies nearby
     for (const side of ['loyalist', 'renegade']) {
       const legs = p.fleets?.[side] || [];
       for (let i = 0; i < Math.min(6, p.ships[side]); i++) {
         const R = rng(hashStr('surf' + p.id + side + i)), kind = SURFACE[(i + pi + (side === 'loyalist' ? 0 : 3)) % SURFACE.length];
-        const col = ARMY_COLORS[legs[i % Math.max(1, legs.length)]] || (side === 'loyalist' ? '#e6c36a' : '#e0452f');
+        const legion = legs[i % Math.max(1, legs.length)];
+        const col = ARMY_COLORS[legion] || (side === 'loyalist' ? '#e6c36a' : '#e0452f');
         const a = R() * Math.PI * 2, r = 3 + R() * 11, dx = (Math.cos(a) * r).toFixed(1), dy = (Math.sin(a) * r * 0.85).toFixed(1);
-        const img = h('img', { src: `/img/units/micro-map/${kind}.webp`, alt: '', onerror: (e) => e.target.parentElement.remove() });
-        nodes.push(h('div', { class: 'surf', 'data-planet-id': p.id, 'data-offset-x': dx, 'data-offset-y': dy, style: `left:${p.x}%;top:${p.y}%` }, h('span', { class: 'tint', style: `--c:${col};--m:url(/img/units/micro-map/${kind}.webp)` }, img)));
+        const sprite = (src, layer) => h('span', { class: `tint surface-unit ${layer}`, style: `--c:${col};--m:url(${src})` }, h('img', { src, alt: '', onerror: (e) => e.target.closest('.surface-unit')?.remove() }));
+        const sprites = kind === 'titan'
+          ? [sprite(`/img/units/micro-map/${kind}.webp`, 'base'), sprite(`/img/units/titan-${side === 'loyalist' ? 'ly' : 'rn'}.webp`, 'zoom')]
+          : [sprite(`/img/units/micro-map/${kind}.webp`, 'base')];
+        nodes.push(h('div', { class: 'surf', 'data-kind': kind, 'data-planet-id': p.id, 'data-side': side,
+          'data-unit-id': `${p.id}/${side}/ground/${i}`, 'data-offset-x': dx, 'data-offset-y': dy,
+          'data-patrol-phase': (R() * Math.PI * 2).toFixed(4), 'data-patrol-period': (14000 + R() * 14000).toFixed(0),
+          'data-patrol-amplitude': (2 + R() * 1.8).toFixed(1), style: `left:${p.x}%;top:${p.y}%` }, ...sprites, armyIcon(legion, 'legion-mark')));
+      }
+      // Each occupied world also gets a small intra-atmospheric gunship, distinct from the orbital fleet.
+      if (p.ships[side] > 0) {
+        const R = rng(hashStr('atmo' + p.id + side)), a = R() * Math.PI * 2, r = 8 + R() * 6;
+        const dx = (Math.cos(a) * r).toFixed(1), dy = (Math.sin(a) * r * 0.85).toFixed(1);
+        const col = ARMY_COLORS[legs[0]] || (side === 'loyalist' ? '#e6c36a' : '#e0452f'), src = '/img/units/micro-map/gunship.webp';
+        const img = h('img', { src, alt: '', onerror: (e) => e.target.parentElement.remove() });
+        nodes.push(h('div', { class: 'surf atmo', 'data-kind': 'gunship', 'data-planet-id': p.id, 'data-side': side,
+          'data-offset-x': dx, 'data-offset-y': dy, 'data-patrol-phase': (R() * Math.PI * 2).toFixed(4),
+          'data-patrol-period': (9000 + R() * 9000).toFixed(0), 'data-patrol-amplitude': (4.5 + R() * 2.5).toFixed(1),
+          style: `left:${p.x}%;top:${p.y}%` }, h('span', { class: 'tint surface-unit base', style: `--c:${col};--m:url(${src})` }, img), armyIcon(legs[0], 'legion-mark')));
       }
     }
     const flags = flagNodes(p.flags, p.fleets);
@@ -1095,11 +1268,13 @@ function drawFleet(f) {
     const point = { x: SPECIAL_ZONES.warp.x, y: SPECIAL_ZONES.warp.y };
     const campCls = replacement.side === 'loyalist' ? 'fleet-ly' : 'fleet-rn';
     const ship = unitImg(replacement.kind, '', replacement.colour);
-    const orbital = solarOrbitNode(point, replacement.id, campCls, replacement.colour, ship);
+    if (!ship) continue;
+    const orbital = solarOrbitNode(point, replacement.id, campCls, replacement.colour, ship, replacement.legion);
     orbital.classList.add('warp-arrival');
     orbital.dataset.phase = replacement.phase; orbital.dataset.dir = replacement.dir; orbital.dataset.period = replacement.period; orbital.dataset.start = replacement.start;
     orbital.dataset.p = planet.id; orbital.dataset.s = replacement.side; orbital.dataset.c = replacement.colour;
     orbital.dataset.shipId = replacement.id; orbital.dataset.kind = replacement.kind;
+    orbital.dataset.legion = replacement.legion || '';
     nodes.push(orbital);
   }
   for (const x of f.fx || []) { // a bomb where a legion power hit: flash first, then a scorch mark that fades
@@ -1111,7 +1286,8 @@ function drawFleet(f) {
   const n = f.planets.length;
   for (let i = 0; i < Math.min(f.idle, 10) && n > 1; i++) {
     const p = f.planets[(i * 3) % n];
-    nodes.push(solarOrbitNode(p, `idle/${i}`, 'idle', '#cfe8ff'));
+    const kind = `ship-ly-${1 + (i % 3)}`, ship = unitImg(kind, '', '#cfe8ff');
+    if (ship) nodes.push(solarOrbitNode(p, `idle/${i}`, 'idle', '#cfe8ff', ship));
   }
   // Planet globes are separate layers so their orbits can move over the clean chart background.
   const mapW = mapEl.clientWidth, mapH = mapEl.clientHeight;
@@ -1137,8 +1313,26 @@ function launchPod() {
   const globe = fleetEl.querySelector(`.map-globe[data-planet-id="${planet.id}"]`);
   const x1 = Number.parseFloat(globe?.style.left) || fleetEl.offsetWidth * planet.x / 100;
   const y1 = Number.parseFloat(globe?.style.top) || fleetEl.offsetHeight * planet.y / 100;
+  const sunRect = $('#sun')?.getBoundingClientRect();
+  let sunImpact = null;
+  if (sunRect) {
+    const sx = (sunRect.left + sunRect.width / 2 - fr.left) / k, sy = (sunRect.top + sunRect.height / 2 - fr.top) / k;
+    const vx = x1 - x0, vy = y1 - y0, length2 = vx * vx + vy * vy;
+    const t = length2 ? Math.max(0, Math.min(1, ((sx - x0) * vx + (sy - y0) * vy) / length2)) : 0;
+    const ix = x0 + vx * t, iy = y0 + vy * t;
+    if (Math.hypot(sx - ix, sy - iy) <= sunRect.width / (2 * k) + 3) sunImpact = { x: ix, y: iy, t };
+  }
   const cls = w.dataset.s === 'loyalist' ? 'fleet-ly' : 'fleet-rn', tag = w.dataset.s === 'loyalist' ? 'ly' : 'rn';
   const pod = h('div', { class: 'pod ' + cls, style: `left:${x0}px;top:${y0}px;transform:rotate(${(Math.atan2(y1 - y0, x1 - x0) * 180 / Math.PI - 90).toFixed(0)}deg)` }, unitImg(`pod-${tag}`, '', w.dataset.c) || h('i', { style: `color:${w.dataset.c}` }));
+  if (sunImpact) {
+    fleetEl.append(pod);
+    const dur = Math.max(700, (9000 + Math.random() * 5000) * sunImpact.t);
+    const fall = pod.animate([{ translate: '0 0', opacity: 0 }, { opacity: 1, offset: 0.08 },
+      { translate: `${sunImpact.x - x0}px ${sunImpact.y - y0}px`, opacity: 1, offset: 0.92 },
+      { translate: `${sunImpact.x - x0}px ${sunImpact.y - y0}px`, opacity: 0 }], { duration: dur, easing: 'ease-in' });
+    fall.onfinish = () => { pod.remove(); zonePulse('ship-burst', sunImpact.x, sunImpact.y); };
+    return;
+  }
   const flash = h('div', { class: 'podflash ' + cls, 'data-planet-id': planet.id, style: `left:${x1}px;top:${y1}px` });
   fleetEl.append(pod, flash);
   const dur = 9000 + Math.random() * 5000;
@@ -1547,7 +1741,9 @@ const planetPics = new Set();
 // the markers of the tiers won (banner, tank, flyer, titan...), as on the map
 const flagNodes = (flags, fleets) => ['loyalist', 'renegade'].flatMap((side) => Array.from({ length: Math.min((flags || {})[side] || 0, 6) }, (_, k) => {
   const legs = (fleets || {})[side] || [], col = ARMY_COLORS[legs[k % Math.max(1, legs.length)]] || null;
-  return h('span', { class: side === 'loyalist' ? 'fleet-ly' : 'fleet-rn', style: col ? `color:${col}` : '' }, unitImg(`${TIER_UNITS[k]}-${side === 'loyalist' ? 'ly' : 'rn'}`, 'unit', col) || ico('flag'));
+  const tilt = (k - (((flags || {})[side] || 1) - 1) / 2) * (side === 'loyalist' ? 5 : -5);
+  return h('span', { class: side === 'loyalist' ? 'fleet-ly' : 'fleet-rn', 'data-side': side, 'data-tier': k,
+    style: `${col ? `color:${col};` : ''}--surface-angle:${tilt.toFixed(1)}deg` }, unitImg(`${TIER_UNITS[k]}-${side === 'loyalist' ? 'ly' : 'rn'}`, 'unit', col) || ico('flag'));
 }));
 // battle on the portrait of a world: flashes and columns of smoke, seeded per world; more where the two camps are both present, a little smoke where tiers were won
 function battleNodes(id, ships, flags) {

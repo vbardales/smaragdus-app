@@ -8,3 +8,7 @@ fresh-data.json*
 # master note of the campaign (secret): never published
 docs/FLUFF-PALIERS.md
 prod-regenerated.json
+
+# local work files, never pushed (public repo)
+/_sources/
+/_private/

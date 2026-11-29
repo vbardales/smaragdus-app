@@ -109,7 +109,7 @@ main{--mapw:100%}
 @keyframes bub{0%{opacity:0}3%{opacity:1}90%{opacity:1}100%{opacity:0;visibility:hidden}}
 #daylight{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;transition:background 2s}
 body.zoomable #map{cursor:grab}
-#map.nofx .orbit-w,#map.nofx .orbit,#map.nofx .pod,#map.nofx .podflash,#map.nofx .roam,#map.nofx .flags,#map.nofx .smoke,#map.nofx .bomb,#map.nofx .scorch,#map.nofx .ship-burst,#map.nofx .warp-pulse,#map.nofx .bubble,#map.nofx #daylight{display:none}
+#map.nofx .orbit-w,#map.nofx .orbit,#map.nofx .pod,#map.nofx .podflash,#map.nofx .roam,#map.nofx .flags,#map.nofx .smoke,#map.nofx .bomb,#map.nofx .scorch,#map.nofx .ship-burst,#map.nofx .warp-pulse,#map.nofx .bubble,#map.nofx .zone-field,#map.nofx #daylight{display:none}
 #map .spot{scale:calc(var(--k,1) / var(--z,1))}
 #map .bubble{scale:calc(var(--k,1) / var(--z,1));transform-origin:50% 100%}
 body.spectator main{grid-template-columns:1fr}
@@ -156,6 +156,27 @@ body:not(.spectator) #front{display:none!important} /* the big slider is for the
 .orbit{position:absolute;left:0;top:0;width:0;height:0}
 .orbit i,.roam{position:absolute;width:calc(5.5px*var(--u,1));height:calc(4.6px*var(--u,1));background:currentColor;clip-path:polygon(100% 50%,10% 0,35% 50%,10% 100%)}
 .orbit i:not(.sp){left:0;top:0;transform:translate(-50%,-50%) rotate(var(--heading,0deg))}
+.zone-field{position:absolute;z-index:0;transform:translate(-50%,-50%);pointer-events:none;mix-blend-mode:screen}
+.zone-belt{border:1px solid #9ddbc51c;border-radius:50%;box-shadow:inset 0 0 12px #9ddbc50b;animation:belt-breathe 18s ease-in-out infinite alternate}
+.zone-belt::before,.zone-belt::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none}
+.zone-belt::before{border:1px dotted #b4e6d21c}
+.zone-belt::after{background:radial-gradient(circle at 50% 0,#d8fff2a6 0 2px,transparent 5px);animation:belt-glint 52s linear infinite}
+.zone-gravity::before,.zone-gravity::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none}
+.zone-gravity::before{background:radial-gradient(ellipse,transparent 25%,#f0d58b12 26%,#f0d58b30 27%,transparent 28%,transparent 54%,#f0d58b10 55%,#f0d58b24 56%,transparent 57%);animation:gravity-wave 8s ease-in-out infinite alternate}
+.zone-gravity::after{inset:16%;border:1px solid #f0d58b25;animation:gravity-lens 12s ease-in-out infinite alternate}
+.zone-minefield{border:1px dashed #e0452f35;border-radius:50%;box-shadow:inset 0 0 14px #e0452f12;animation:minefield-beacon 7s steps(2,end) infinite}
+.zone-minefield::after{content:"";position:absolute;left:50%;top:50%;width:4px;height:4px;border-radius:50%;transform:translate(-50%,-50%);background:#ff806344;box-shadow:0 0 9px 3px #e0452f22}
+.zone-warp{border-radius:50%;background:radial-gradient(ellipse,#c482ff18 0,transparent 68%);filter:blur(2px);animation:warp-breathe 11s ease-in-out infinite alternate}
+.zone-warp::before,.zone-warp::after{content:"";position:absolute;inset:8%;border-radius:50%;pointer-events:none}
+.zone-warp::before{border:1px solid #c482ff25;border-left-color:#e6c5ff66;border-right-color:#8d4bdc22;box-shadow:0 0 14px #8c48d322;animation:warp-turn 37s linear infinite}
+.zone-warp::after{inset:24%;border:1px dashed #c482ff22;animation:warp-turn 61s linear infinite reverse}
+@keyframes belt-breathe{to{opacity:.55}}
+@keyframes belt-glint{to{transform:rotate(1turn)}}
+@keyframes gravity-wave{to{transform:scale(.82);opacity:.42}}
+@keyframes gravity-lens{to{inset:30%;opacity:.45}}
+@keyframes minefield-beacon{50%{opacity:.25}}
+@keyframes warp-breathe{to{opacity:.72;scale:1.08}}
+@keyframes warp-turn{to{transform:rotate(1turn)}}
 .map-globe{position:absolute;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;z-index:1;filter:drop-shadow(0 0 5px #a4e9cc66)}
 .map-globe img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover}
 .orbit-w{z-index:0}.orbit-w.in-front{z-index:2}
@@ -185,7 +206,7 @@ body:not(.spectator) #front{display:none!important} /* the big slider is for the
 .podflash{position:absolute;width:calc(14px*var(--u,1));height:calc(14px*var(--u,1));margin:calc(-7px*var(--u,1)) 0 0 calc(-7px*var(--u,1));border-radius:50%;background:radial-gradient(circle,#fff 0,currentColor 40%,transparent 70%);pointer-events:none;opacity:0}
 .pod>*{position:absolute;left:calc(-2.5px*var(--u,1));top:calc(-2.5px*var(--u,1));width:calc(5px*var(--u,1));height:calc(5px*var(--u,1));object-fit:contain;filter:drop-shadow(0 0 3px #000)}
 .pod>i{left:calc(-1.2px*var(--u,1));top:calc(-1.2px*var(--u,1));width:calc(2.4px*var(--u,1));height:calc(2.4px*var(--u,1));background:currentColor;clip-path:polygon(50% 100%,10% 15%,90% 15%)}
-@media(prefers-reduced-motion:reduce){.orbit,.roam,.orbit-w.warp-arrival,.ship-burst,.warp-pulse{animation:none}.pod,.podflash,.ship-burst,.warp-pulse{display:none}}
+@media(prefers-reduced-motion:reduce){.orbit,.roam,.orbit-w.warp-arrival,.ship-burst,.warp-pulse,.zone-field,.zone-field::before,.zone-field::after{animation:none!important}.pod,.podflash,.ship-burst,.warp-pulse{display:none}}
 .docs .doc{border-left:2px solid var(--line);padding-left:8px;margin:6px 0}
 .docs .doc textarea{width:100%}
 .reader figure{margin:8px 0}.reader figure img{max-width:180px;max-height:140px;display:block;border:1px solid var(--line)}.reader figcaption{font-size:12px;color:var(--dim)}
@@ -251,6 +272,7 @@ body.spectator main{grid-template-columns:1fr}
 #map.nolabels .spot .planet-label{visibility:hidden}
 .spot.up{justify-content:flex-start;padding:2px 0 0}
 .spot.mid{justify-content:center}
+button.spot:hover,button.spot:focus,button.spot:active{background:transparent;box-shadow:none}
 .spot:hover::before,.spot.sel::before{border-color:var(--gold);box-shadow:0 0 14px var(--gold)}
 .bar{height:8px;background:#000;border:1px solid var(--line);margin:3px 0 8px}
 .bar i{display:block;height:100%;background:var(--gold)}
@@ -852,6 +874,13 @@ const SPECIAL_ZONES = {
   gravity: { x: 39.5, y: 72.3, radius: 8.5 },
   warp: { x: 86.2, y: 36.6 }, // emergence point beside Cancer
 };
+const zoneField = (name, x, y, width, height) => h('div', { class: `zone-field ${name}`, 'aria-hidden': 'true', style: `left:${x}%;top:${y}%;width:${width}%;height:${height}%` });
+fleetEl.append(
+  zoneField('zone-belt', SUN_X, SUN_Y, SPECIAL_ZONES.asteroidBelt.outer * 200, SPECIAL_ZONES.asteroidBelt.outer * 200 * ORBIT_FLATTENING * 1448 / 1086),
+  zoneField('zone-gravity', SPECIAL_ZONES.gravity.x, SPECIAL_ZONES.gravity.y, SPECIAL_ZONES.gravity.radius * 2, SPECIAL_ZONES.gravity.radius * 2 * 1448 / 1086),
+  zoneField('zone-minefield', SPECIAL_ZONES.minefield.x, SPECIAL_ZONES.minefield.y, SPECIAL_ZONES.minefield.rx * 2, SPECIAL_ZONES.minefield.ry * 2),
+  zoneField('zone-warp', SPECIAL_ZONES.warp.x, SPECIAL_ZONES.warp.y, 20, 34),
+);
 const lostShips = new Set(), warpReplacements = new Map();
 function solarOrbitNode(p, seed, side, colour, ship = null) {
   const R = rng(hashStr(seed)), period = 210 + R() * 300;

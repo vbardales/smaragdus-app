@@ -5,7 +5,7 @@
   "specialty": "Arts",
   "x": 39,
   "y": 57.6,
-  "nature": "Capitale administrative",
+  "nature": "",
   "tiers": [
    {
     "id": "grus-0",
@@ -82,7 +82,7 @@
   "x": 51.7,
   "y": 56,
   "lbl": "up",
-  "nature": "Centre de recherche génétique",
+  "nature": "",
   "tiers": [
    {
     "id": "phoenix-0",
@@ -156,7 +156,7 @@
   "specialty": "Espionnage",
   "x": 66.6,
   "y": 47.1,
-  "nature": "Monde mort (type δ)",
+  "nature": "",
   "tiers": [
    {
     "id": "scorpius-0",
@@ -233,7 +233,7 @@
   "specialty": "Démonologie / Fortifications",
   "x": 80.8,
   "y": 31.3,
-  "nature": "Chantiers navals",
+  "nature": "",
   "tiers": [
    {
     "id": "cancer-0",
@@ -314,7 +314,7 @@
   "specialty": "Véhicule",
   "x": 74,
   "y": 42.5,
-  "nature": "Arsenal",
+  "nature": "",
   "tiers": [
    {
     "id": "unicornis-0",
@@ -388,7 +388,7 @@
   "specialty": "Mystique / Illumination",
   "x": 70,
   "y": 74.7,
-  "nature": "Station de recherche (type ρ)",
+  "nature": "",
   "tiers": [
    {
     "id": "draco-0",
@@ -459,7 +459,7 @@
   "specialty": "Arsenal",
   "x": 30,
   "y": 52.6,
-  "nature": "Monde-forteresse",
+  "nature": "",
   "tiers": [
    {
     "id": "leo-0",

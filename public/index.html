@@ -1741,7 +1741,7 @@ function buildEditor() {
   };
   const fold = (key, d) => { d.open = openEd.has(key); d.ontoggle = () => (d.open ? openEd.add(key) : openEd.delete(key)); return d; };
   const details = planets.map((t) => fold(t.id, h('details', { class: 'ed' }, h('summary', {}, `${t.name} (${t.tiers.length} palier${t.tiers.length > 1 ? 's' : ''})`),
-    h('div', { class: 'row' }, text(t, 'nature', { placeholder: 'Nature affichée au départ', style: 'flex:1' }), text(t, 'specialty', { placeholder: 'Mot clé (caché aux joueurs, sert aux bonus de faction)', style: 'flex:1' }), h('span', { class: 'dim' }, '×'), num(t, 'multiplier', { style: 'width:60px' })),
+    h('div', { class: 'row' }, text(t, 'specialty', { placeholder: 'Mot clé (caché aux joueurs, sert aux bonus de faction)', style: 'flex:1' }), h('span', { class: 'dim' }, '×'), num(t, 'multiplier', { style: 'width:60px' })),
     [...t.tiers].sort((a, b) => a.threshold - b.threshold).map((pa) => fold(`${t.id}/${pa.id}`, h('details', { class: 'tier' },
       h('summary', {}, `${pa.threshold} pts : ${pa.label}${live(t.id, pa.id)?.unlocked ? ' ✓ remporté' : ''}`),
       h('div', { class: 'row' }, text(pa, 'label', { placeholder: 'Nom du palier', style: 'width:140px' }), text(pa, 'title', { placeholder: 'Titre du document pour les contributeurs', style: 'flex:1' })),

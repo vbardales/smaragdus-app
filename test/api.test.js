@@ -373,6 +373,15 @@ test('importing points below what was invested drops the assignment instead of r
   assert.deepEqual(me.alloc, {}, 'the assignment is gone');
 });
 
+test('admin corrections and grants accept an hour (pasted register lines)', async () => {
+  const p = byFaction('neutral')[1], at = Date.now() - 2 * 3600_000;
+  assert.equal((await admin('POST', '/api/admin/set-points', { playerId: p.id, points: 9, at })).status, 200);
+  assert.equal((await admin('POST', '/api/admin/grant', { playerId: p.id, amount: 2, at: at + 1000 })).status, 200);
+  const log = (await admin('GET', '/api/state')).json.log;
+  assert.equal(log.find((l) => /^Correction : points de .* fixés à 9/.test(l.text) && l.t === at)?.t, at);
+  assert.ok(log.some((l) => /^\+2 points pour/.test(l.text) && l.t === at + 1000));
+});
+
 // ---------- unknown errors ----------
 test('a malformed request answers 400 in French, a server bug answers 500 without internals', async () => {
   const bad = await fetch(base + '/api/admin/config', { method: 'PUT', headers: { 'x-token': ADMIN, 'Content-Type': 'application/json' }, body: '{pas du json' });

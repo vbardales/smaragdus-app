@@ -936,7 +936,7 @@ function fillInject() {
   const isAdmin = state.role === 'admin';
   if (!isAdmin) { injectUi?.classList.add('hide'); return; }
   if (!injectUi) {
-    const box = h('textarea', { rows: 2, placeholder: 'Coller une ou plusieurs lignes du registre : #12 · 08:41:43 Nom → Monde · Camp : +6   (− pour détruire)', style: 'flex:1;min-width:260px;font:12px monospace' });
+    const box = h('textarea', { rows: 2, placeholder: 'Coller une ou plusieurs lignes du registre : #12 · 08:41:43 Nom → Monde · Camp : +6 (− pour détruire), Correction : points de Nom fixés à 12, +5 points pour Nom', style: 'flex:1;min-width:260px;font:12px monospace' });
     const note = h('span', { class: 'dim' });
     const norm = (x) => x.trim().toLowerCase();
     const parse = (raw) => {
@@ -944,20 +944,40 @@ function fillInject() {
       const hn = /^#(\d+)\s*[·.]?\s*/.exec(text); if (hn) { n = +hn[1]; text = text.slice(hn[0].length); }
       const tm = /^(\d{1,2}):(\d{2})(?::(\d{2}))?\s+/.exec(text);
       if (tm) { const d = new Date(); d.setHours(+tm[1], +tm[2], +(tm[3] || 0), 0); if (d.getTime() > Date.now() + 60_000) d.setDate(d.getDate() - 1); at = d.getTime(); text = text.slice(tm[0].length); }
-      const m = /^(.+?)\s*(?:→|->)\s*(.+?)\s*:\s*([+\-−–])\s*(\d+)/.exec(text);
-      return m ? { n, at, who: m[1], tgt: m[2], neg: m[3] !== '+', amount: +m[4], raw } : null;
+      let m;
+      if ((m = /^(.+?)\s*(?:→|->)\s*(.+?)\s*:\s*([+\-−–])\s*(\d+)/.exec(text))) return { kind: 'invest', n, at, who: m[1], tgt: m[2], neg: m[3] !== '+', amount: +m[4], raw };
+      if ((m = /^Correction\s*:\s*points de (.+?) fixés à (\d+)/.exec(text))) return { kind: 'points', n, at, who: m[1], value: +m[2], raw };
+      if ((m = /^Correction\s*:\s*score (Loyalistes|Renégats) sur (.+?) fixé à ([\d.,]+)/.exec(text))) return { kind: 'gauge', n, at, side: m[1] === 'Loyalistes' ? 'loyalist' : 'renegade', planet: m[2], value: Number(m[3].replace(',', '.')), raw };
+      if ((m = /^([+\-−–]\d+) points? pour (.+)$/.exec(text))) return { kind: 'grant', n, at, who: m[2], amount: Number(m[1].replace(/[−–]/, '-')), raw };
+      return null;
     };
     const go = h('button', { type: 'button', onclick: async () => {
       const lines = box.value.split('\n').map((l) => l.trim()).filter(Boolean), ops = lines.map(parse).filter(Boolean);
-      if (!ops.length) { note.textContent = 'Aucune ligne d’investissement reconnue (format : Nom → Monde · Camp : +6).'; return; }
+      if (!ops.length) { note.textContent = 'Aucune ligne reconnue (Nom → Monde · Camp : +6, Correction : points de Nom fixés à 12, +5 points pour Nom).'; return; }
       if (ops.every((o) => o.n !== null)) ops.sort((a, b) => a.n - b.n);
       if (!confirm('Appliquer ' + ops.length + ' ligne' + (ops.length > 1 ? 's' : '') + ' (' + (lines.length - ops.length) + ' ignorée' + (lines.length - ops.length > 1 ? 's' : '') + ') ?')) return;
       go.disabled = true; let done = 0, notice = ''; const errors = [];
       for (const o of ops) {
-        const who = state.players.filter((p) => norm(p.name) === norm(o.who) || norm(p.fluffName || '') === norm(o.who)), tgt = state.targets.filter((t) => t.kind === 'gauge' && norm(t.name) === norm(o.tgt));
-        if (who.length !== 1 || tgt.length !== 1) { errors.push((who.length !== 1 ? 'joueur ' + o.who : 'cible ' + o.tgt) + ' ?'); continue; }
-        try { const r = await api('POST', '/api/admin/inject', { playerId: who[0].id, targetId: tgt[0].id, amount: o.amount, against: o.neg, ...(o.at ? { at: o.at } : {}) }); done++; if (r?.notice) notice = r.notice; }
-        catch (e) { errors.push(o.who + ' : ' + e.message); }
+        const find = (name) => state.players.filter((p) => norm(p.name) === norm(name) || norm(p.fluffName || '') === norm(name));
+        try {
+          let r;
+          if (o.kind === 'invest') {
+            const who = find(o.who), tgt = state.targets.filter((t) => t.kind === 'gauge' && norm(t.name) === norm(o.tgt));
+            if (who.length !== 1 || tgt.length !== 1) { errors.push((who.length !== 1 ? 'joueur ' + o.who : 'cible ' + o.tgt) + ' ?'); continue; }
+            r = await api('POST', '/api/admin/inject', { playerId: who[0].id, targetId: tgt[0].id, amount: o.amount, against: o.neg, ...(o.at ? { at: o.at } : {}) });
+          } else if (o.kind === 'gauge') {
+            const pl = state.targets.filter((t) => t.kind === 'planet' && norm(t.name) === norm(o.planet)), g = pl.length === 1 && state.targets.find((t) => t.kind === 'gauge' && t.planetId === pl[0].id && t.side === o.side);
+            if (!g) { errors.push('monde ' + o.planet + ' ?'); continue; }
+            r = await api('POST', '/api/admin/set-gauge', { targetId: g.id, value: o.value, ...(o.at ? { at: o.at } : {}) });
+          } else {
+            const who = find(o.who);
+            if (who.length !== 1) { errors.push('joueur ' + o.who + ' ?'); continue; }
+            r = o.kind === 'points'
+              ? await api('POST', '/api/admin/set-points', { playerId: who[0].id, points: o.value, ...(o.at ? { at: o.at } : {}) })
+              : await api('POST', '/api/admin/grant', { playerId: who[0].id, amount: o.amount, ...(o.at ? { at: o.at } : {}) });
+          }
+          done++; if (r?.notice) notice = r.notice;
+        } catch (e) { errors.push(o.who + ' : ' + e.message); }
       }
       note.textContent = done + ' ligne(s) appliquée(s)' + (errors.length ? ', ' + errors.length + ' en échec : ' + errors.slice(0, 3).join(' ; ') + (errors.length > 3 ? '…' : '') : ' ✓');
       if (!errors.length) box.value = '';

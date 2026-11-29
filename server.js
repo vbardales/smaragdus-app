@@ -111,7 +111,9 @@ function save() {
 // scope: 'public' = every player, 'camp:<side>' = that camp's players (and the players without a fixed camp), a player id = that player (and admin), undefined = admin only
 const LOCK_NOTICE = 'Erreur : signal perdu. Pas de retour des équipes d’exploration. Réparation par communion avec l’Omnimessie en cours.'; // shown at each entry while the tiers are frozen
 let logClock = null; // set while the admin injects a line: the register then shows the hour he gave, as if it had passed
-const logEvt = (text, scope) => { S.log.unshift({ n: S.logSeq = (S.logSeq || 0) + 1, t: logClock ?? Date.now(), text, scope }); S.log.length = Math.min(S.log.length, 200); };
+// an admin line may carry the hour it is injected at (7 days back at most, never in the future)
+const atOf = (b) => (Number.isInteger(b?.at) && b.at <= Date.now() + 60_000 && b.at >= Date.now() - 7 * 864e5 ? b.at : null);
+const logEvt = (text, scope, at) => { S.log.unshift({ n: S.logSeq = (S.logSeq || 0) + 1, t: at ?? logClock ?? Date.now(), text, scope }); if (at) S.log.sort((x, y) => y.t - x.t); S.log.length = Math.min(S.log.length, 200); };
 
 // ---------- logic ----------
 // Players invest on a planet's loyalist or renegade gauge (their camp). Neutral players and the Alpha Legion pick the camp
@@ -894,7 +896,7 @@ http.createServer(async (req, res) => {
         const n = int(b.amount);
         if (p.points + n < spent(p)) throw new Error('Retrait supérieur aux points disponibles');
         p.points += n;
-        logEvt(`${n >= 0 ? '+' : ''}${n} points pour ${p.name}`, p.id);
+        logEvt(`${n >= 0 ? '+' : ''}${n} points pour ${p.name}`, p.id, atOf(b));
         if (n > 0) stimulate('grant');
       } else if (route === 'POST /api/admin/campaign-end') { // the end of the campaign: investments close, the lots page opens
         if (!S.ended) {
@@ -955,7 +957,7 @@ http.createServer(async (req, res) => {
         const n = int(b.points);
         if (n < 0) throw new Error('Valeur négative impossible');
         if (n < spent(p)) throw new Error(`Impossible : ${p.name} a déjà investi ${spent(p)} points`);
-        logEvt(`Correction : points de ${p.name} fixés à ${n} (avant : ${p.points})`);
+        logEvt(`Correction : points de ${p.name} fixés à ${n} (avant : ${p.points})`, undefined, atOf(b));
         p.points = n;
       } else if (route === 'POST /api/admin/set-gauge') {
         // correction of a camp's score on a planet: the gap to the points really invested is kept as an adjustment
@@ -965,7 +967,7 @@ http.createServer(async (req, res) => {
         if (!Number.isFinite(value) || value < 0) throw new Error('Valeur invalide');
         const planet = planetOfGauge(g);
         g.adjust = Math.round((value - rawSide(planet, g.side)) * 1e4) / 1e4;
-        logEvt(`Correction : score ${SIDE_NAME[g.side]} sur ${planet.name} fixé à ${value}`);
+        logEvt(`Correction : score ${SIDE_NAME[g.side]} sur ${planet.name} fixé à ${value}`, undefined, atOf(b));
         settle(planet); // a higher score can win tiers; a lower one never takes a won tier back
       } else if (route === 'POST /api/admin/faction') {
         const p = S.players[b.playerId];

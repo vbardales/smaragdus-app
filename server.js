@@ -272,9 +272,9 @@ const natureOf = (planet, viewer) => revealedNature(planet, viewer) || planet.na
 
 // ---------- the wheel of lots ----------
 // A lot is a physical item for one player: every player who invested on the planet (either camp) is on the wheel, weighed by the points
-// invested; the players of the camp that did not win the tier weigh LOSER_WEIGHT as much. The admin launches the wheel; the server draws once
+// invested; the players of the camp that did not win the tier weigh the same, when that camp reached the tier too (LOSER_WEIGHT = 1). The admin launches the wheel; the server draws once
 // and the result never changes (even if the wheel is shown again) until the admin unlocks the lot.
-const LOSER_WEIGHT = 0.8;
+const LOSER_WEIGHT = 1; // no discount: the players of the other camp weigh as much, when that camp reached the tier too
 const shortName = (p) => String(p.fluffName || p.name).split(',')[0].trim();
 function wheelEntries(planet, pa) {
   const loseSide = pa.winnerSide === 'loyalist' ? 'renegade' : 'loyalist';

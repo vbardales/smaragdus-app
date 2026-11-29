@@ -151,7 +151,7 @@ function showParticipants(p, t, lot) {
   document.querySelector('dialog.partdlg')?.remove();
   const sum = (lot.entries || []).reduce((n, e) => n + e.w, 0) || 1;
   const rows = [...(lot.entries || [])].sort((x, y) => y.w - x.w).map((e) => h('tr', {}, h('td', {}, e.real), h('td', { class: 'dim' }, e.label), h('td', { class: 'num' }, String(Math.round(e.w * 10) / 10)), h('td', { class: 'num' }, (Math.round((e.w / sum) * 1000) / 10) + ' %')));
-  const dlg = h('dialog', { class: 'partdlg' }, h('h2', {}, 'Participants : ' + t.title), h('p', { class: 'dim' }, (lot.entries || []).length + ' joueur' + ((lot.entries || []).length > 1 ? 's' : '') + ' sur la roue. Le poids est le nombre de points investis sur ce monde (0,8 par point du camp qui n’a pas gagné la course, quand il a aussi atteint le palier).'),
+  const dlg = h('dialog', { class: 'partdlg' }, h('h2', {}, 'Participants : ' + t.title), h('p', { class: 'dim' }, (lot.entries || []).length + ' joueur' + ((lot.entries || []).length > 1 ? 's' : '') + ' sur la roue. Le poids est le nombre de points investis sur ce monde. L’autre camp est sur la roue, sans décote, seulement s’il a aussi atteint le palier.'),
     h('div', { class: 'partscroll' }, h('table', {}, h('thead', {}, h('tr', {}, h('th', {}, 'Joueur'), h('th', {}, 'Nom fluff'), h('th', { class: 'num' }, 'Poids'), h('th', { class: 'num' }, 'Chance'))), h('tbody', {}, rows))),
     h('div', { class: 'row' }, !lot.drawn ? h('button', { type: 'button', class: 'go', onclick: () => { dlg.close(); spinLot(p, t).catch((x) => alert(x.message)); } }, '🎡 Lancer la roue') : null, h('button', { type: 'button', onclick: () => dlg.close() }, 'Fermer')));
   dlg.onclose = () => dlg.remove();

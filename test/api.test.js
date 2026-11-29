@@ -755,6 +755,9 @@ test('wheel: no automatic draw; both camps are on the wheel; the result never ch
   assert.equal(lot.drawn, false, 'nothing is drawn by itself');
   assert.ok(lot.participants >= 2, 'both camps are on the wheel');
   assert.equal(lot.entries.length, lot.participants, 'the admin sees who is on the wheel before it turns');
+  const weight = (p) => lot.entries.find((e) => e.real === p.name)?.w;
+  assert.equal(weight(lo), leoNeed, 'no discount for the camp that did not open the tier');
+  assert.equal(weight(re), leoNeed, 'both camps weigh their points as they are');
   assert.ok(lot.entries.every((e) => e.real && e.label && e.w > 0));
   assert.equal((await api(lo.code, 'POST', '/api/admin/lot-spin', { planetId: 'leo', tierId: lot.tierId })).status, 403, 'players cannot launch');
   assert.equal((await admin('POST', '/api/admin/lot-spin', { planetId: 'leo', tierId: lot.tierId })).status, 200);

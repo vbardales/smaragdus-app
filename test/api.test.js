@@ -132,8 +132,10 @@ test('the camp that reaches a threshold first wins the tier, the other camp lear
   assert.ok(loy.inbox.length > 0, 'the winners get their reports');
   assert.ok(!tiers(ren).some((t) => t.winnerSide === 'loyalist'), 'the other camp does not see the tier');
   assert.ok(!ren.log.some((l) => /PALIER/.test(l.text)), 'the other camp does not see the log line');
+  assert.ok(!JSON.stringify(ren.front).includes('Une étape est franchie sur Leo'), 'the other camp does not get a public hint in the map history');
   const pub = (await api('', 'GET', '/api/public')).json;
   assert.ok(pub.planets.find((p) => p.id === 'leo').share > 0.6, 'the spectator sees the loyalist lead on Leo');
+  assert.ok(!JSON.stringify(pub.planets.find((p) => p.id === 'leo').history).includes('Une étape est franchie'), 'visitors do not get the private tier event through the public history');
   assert.ok(!JSON.stringify(pub).includes('totals'), 'no totals');
 });
 
@@ -238,6 +240,17 @@ test('importing players refuses duplicate codes before changing anything', async
   const r = await admin('POST', '/api/admin/import-players', { players: [{ name: 'A', code: 'dupcode1' }, { name: 'B', code: 'dupcode1' }] });
   assert.match(r.json.error, /deux joueurs/);
   assert.equal((await api('dupcode1', 'GET', '/api/state')).status, 401);
+});
+
+test('importing players sets their points (new and existing), refuses negatives', async () => {
+  const ok = await admin('POST', '/api/admin/import-players', { players: [{ name: 'Pointeur Test', code: 'ptstest1', points: 42 }] });
+  assert.equal(ok.status, 200);
+  const s1 = await admin('GET', '/api/state');
+  const pl = () => Object.values(s1.json.players || {}).find((p) => p.code === 'ptstest1');
+  assert.equal(pl().points, 42);
+  assert.equal((await admin('POST', '/api/admin/import-players', { players: [{ name: 'Pointeur Test', code: 'ptstest1', points: 50 }] })).status, 200);
+  assert.equal(Object.values((await admin('GET', '/api/state')).json.players).find((p) => p.code === 'ptstest1').points, 50);
+  assert.equal((await admin('POST', '/api/admin/import-players', { players: [{ name: 'Pointeur Test', code: 'ptstest1', points: -1 }] })).status, 400);
 });
 
 // ---------- unknown errors ----------

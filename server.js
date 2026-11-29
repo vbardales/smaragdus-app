@@ -443,7 +443,8 @@ function publicEvents() {
   const out = [];
   for (const l of S.log) {
     let m, e = null;
-    if ((m = /^PALIER (.+?) « .* » \(\d+\) franchi par les (Loyalistes|Renégats)/.exec(l.text))) e = { planet: m[1], side: m[2] === 'Loyalistes' ? 'loyalist' : 'renegade', text: `Une étape est franchie sur ${m[1]} par les ${m[2].toLowerCase()}` };
+    // A raced tier is scoped to its winning camp. Never turn that private registry line into a public hint.
+    if (l.scope === 'public' && (m = /^PALIER (.+?) « .* » \(\d+\) franchi par les (Loyalistes|Renégats)/.exec(l.text))) e = { planet: m[1], side: m[2] === 'Loyalistes' ? 'loyalist' : 'renegade', text: `Une étape est franchie sur ${m[1]} par les ${m[2].toLowerCase()}` };
     else if ((m = /^Premier contact établi sur (.+)$/.exec(l.text))) e = { planet: m[1], text: `Premier contact établi sur ${m[1]}` };
     else if ((m = /^(.+?) → (.+?) · (Loyaliste|Renégat|Traître) : \+/.exec(l.text))) {
       const army = armyLabel(armyOf.get(m[1])), side = m[3] === 'Loyaliste' ? 'loyalist' : 'renegade';
@@ -702,6 +703,12 @@ function importPlayers(list) {
     if (x.email !== undefined) fields.email = String(x.email).trim();
     if (x.discord !== undefined) fields.discord = String(x.discord).trim().slice(0, 60);
     if (x.army !== undefined) fields.army = String(x.army);
+    if (x.points !== undefined) {
+      const n = int(x.points);
+      if (n < 0) throw new Error(`${name} : points négatifs impossibles`);
+      if (existing && n < spent(existing)) throw new Error(`${name} : ${spent(existing)} points déjà investis, impossible de descendre à ${n}`);
+      fields.points = n;
+    }
     return { x, code, existing, fields };
   });
   const finalCodes = new Map(Object.values(S.players).map((p) => [p.id, p.code.toLowerCase()])); // every code must stay unique once the import is applied
@@ -712,7 +719,7 @@ function importPlayers(list) {
   for (const { x, existing, fields } of prepared) {
     if (existing) { Object.assign(existing, fields); updated++; continue; }
     const id = x.id && !S.players[x.id] ? String(x.id) : crypto.randomUUID();
-    S.players[id] = { id, factionId: 'neutral', fluffName: '', email: '', army: '', ...fields, points: 0, alloc: {}, abilityUsed: false, inbox: [] };
+    S.players[id] = { id, factionId: 'neutral', fluffName: '', email: '', army: '', points: 0, ...fields, alloc: {}, abilityUsed: false, inbox: [] };
     added++;
   }
   logEvt(`Import de joueurs : ${added} ajouté${added > 1 ? 's' : ''}, ${updated} mis à jour`);

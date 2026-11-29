@@ -1726,16 +1726,16 @@ function buildEditor() {
     pa.docs ??= [];
     const world = (d) => text(d, 'cssClass', { placeholder: 'Classe CSS de monde', style: 'width:160px' });
     const fieldsOf = (d) => ({
-      fluff: () => [area(d, 'text', { placeholder: 'Texte du document (lignes [hh:mm:ss] ou ++ : affichées comme une vox)' }), h('div', { class: 'row' }, pick(d, 'audience', [['contrib', 'Contributeurs du camp'], ['camp', 'Tout le camp'], ['all', 'Tout le monde']]), pick(d, 'template', [['standard', 'Gabarit automatique (selon la pièce jointe)'], ['vox', 'Transcription vox'], ['survey', 'Rapport de reconnaissance'], ['tech', 'Plans et fiches techniques'], ['memo', 'Mémorandum confidentiel'], ['alert', 'Alerte'], ['parch', 'Parchemin, poème'], ['audio', 'Enregistrement audio']]), world(d))],
+      fluff: () => [area(d, 'text', { placeholder: 'Texte du document (lignes [hh:mm:ss] ou ++ : affichées comme une vox)' }), h('div', { class: 'row' }, pick(d, 'template', [['standard', 'Gabarit automatique (selon la pièce jointe)'], ['vox', 'Transcription vox'], ['survey', 'Rapport de reconnaissance'], ['tech', 'Plans et fiches techniques'], ['memo', 'Mémorandum confidentiel'], ['alert', 'Alerte'], ['parch', 'Parchemin, poème'], ['audio', 'Enregistrement audio']]), world(d))],
       image: () => [h('div', { class: 'row' }, text(d, 'url', { placeholder: 'Lien de l\'image (ex. /img/mk6.webp)', style: 'flex:1' }), text(d, 'caption', { placeholder: 'Légende', style: 'flex:1' }), world(d))],
       prize: () => [area(d, 'text', { placeholder: 'Texte de présentation du lot. Tirage au sort pondéré par les points investis.' }), world(d)],
       reclass: () => [area(d, 'text', { placeholder: 'Nouvelle nature de la planète, pour toute la faction' }), world(d)],
       rule: () => [text(d, 'title', { placeholder: 'Titre', style: 'width:100%' }), area(d, 'text', { placeholder: 'Texte' }), h('div', { class: 'row' }, text(d, 'rule', { placeholder: 'Règle spéciale', style: 'flex:1' }), world(d))],
     })[d.type]();
     const add = h('select', {}, Object.entries(DOC_LABEL).map(([v, l]) => h('option', { value: v }, l)));
-    return h('div', { class: 'docs' }, h('p', { class: 'dim', style: 'margin:6px 0 2px' }, `Documents déverrouillés pour les contributeurs (${pa.docs.length})`),
+    return h('div', { class: 'docs' }, h('p', { class: 'dim', style: 'margin:6px 0 2px' }, `Documents du palier (${pa.docs.length}) : chacun a son public (contributeurs du camp, tout le camp ou tout le monde)`),
       pa.docs.map((d) => h('div', { class: 'doc' },
-        h('div', { class: 'row', style: 'justify-content:space-between' }, h('b', {}, DOC_LABEL[d.type]), h('button', { onclick: async () => { await inflight.catch(() => {}); const cur = draft.targets.flatMap((t) => t.tiers || []).find((x) => x.id === pa.id); if (cur) cur.docs = (cur.docs || []).filter((x) => x.id !== d.id); commit(true); }, title: 'Supprimer ce document' }, '✕')),
+        h('div', { class: 'row', style: 'justify-content:space-between' }, h('b', {}, DOC_LABEL[d.type]), pick(d, 'audience', [['contrib', 'Contributeurs du camp'], ['camp', 'Tout le camp'], ['all', 'Tout le monde']]), h('button', { onclick: async () => { await inflight.catch(() => {}); const cur = draft.targets.flatMap((t) => t.tiers || []).find((x) => x.id === pa.id); if (cur) cur.docs = (cur.docs || []).filter((x) => x.id !== d.id); commit(true); }, title: 'Supprimer ce document' }, '✕')),
         ...fieldsOf(d))),
       h('div', { class: 'row' }, add, h('button', { onclick: async () => { await inflight.catch(() => {}); const cur = draft.targets.flatMap((t) => t.tiers || []).find((x) => x.id === pa.id); if (cur) (cur.docs ??= []).push({ id: `${pa.id}-d${Date.now().toString(36)}`, type: add.value, title: '', text: '', url: '', caption: '', template: 'standard', cssClass: '', rule: '' }); commit(true); } }, 'Ajouter')));
   };

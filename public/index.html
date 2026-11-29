@@ -802,7 +802,7 @@ function fillSpecPlanet() {
   box.classList.remove('hide'); setTheme(box, p.id);
   box.replaceChildren(planetBg(p.id, p.flags, p.fleets, p.ships), h('div', { class: 'pfx' }), h('div', { class: 'row', style: 'justify-content:space-between' }, h('h2', { style: 'margin:0' }, p.name), close),
     h('p', {}, h('b', {}, 'Nature du monde : '), p.nature || 'inconnue'),
-    ...(p.excerpts.length ? p.excerpts.map((x) => h('blockquote', {}, h('b', {}, x.label + ' : '), x.text)) : [h('p', { class: 'dim' }, 'Aucun secret de ce monde n’a encore été percé.')]),
+    ...(p.excerpts.length ? [h('div', { class: 'excerpts', style: 'max-height:280px;overflow-y:auto;padding-right:6px' }, ...p.excerpts.map((x) => h('blockquote', {}, h('b', {}, x.label + ' : '), x.text)))] : [h('p', { class: 'dim' }, 'Aucun secret de ce monde n’a encore été percé.')]),
     h('h3', { style: 'margin:10px 0 4px' }, 'Avis des chroniqueurs'), ...opinionNodes(p.opinions, 'planet:' + p.id), ...askButton('planet:' + p.id), ...historyNodes(p.history));
 }
 // strip of the seven worlds for the visitor: a portrait each, ringed in the colour of the camp that leads there; a click zooms on it

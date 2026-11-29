@@ -397,7 +397,7 @@ function excerptsOf(t) {
     const raw = docsOf(pa).find((d) => d.type === 'fluff')?.text || '';
     const clean = raw.split('\n').filter((l) => l.trim() && !/^CLASSIFICATION|^PIÈCE JOINTE|^\[\d\d:\d\d:\d\d\]|^\+\+/.test(l.trim())).join(' ').replace(/\s+/g, ' ').trim();
     if (!clean) return null;
-    const cut = clean.length > 240 ? clean.slice(0, 240).replace(/\s+\S*$/, '') + '…' : clean;
+    const cut = clean.length > 4000 ? clean.slice(0, 4000).replace(/\s+\S*$/, '') + '…' : clean; // the whole text: the page scrolls
     return { label: pa.label, text: cut };
   }).filter(Boolean);
 }

@@ -169,7 +169,7 @@
    },
    {
     "id": "scorpius-1",
-    "threshold": 35,
+    "threshold": 70,
     "label": "Palier 1",
     "title": "Reconnaissance de surface",
     "fluff": "La reconnaissance de surface est éprouvante. Il est recommandé aux équipes d’opérer une rotation tous les six cycles afin de maintenir le niveau de radiation à de seuils acceptables. La région semble avoir été la cible d’une bataille de grande envergure. Nombre de carcasses de véhicules sont présentes, dans un agencement curieux.",
@@ -180,7 +180,7 @@
    },
    {
     "id": "scorpius-2",
-    "threshold": 70,
+    "threshold": 155,
     "label": "Palier 2",
     "title": "Cache d'armes prohibées par décret impérial (Grenade Vortex)",
     "fluff": "Progressant dans le quadrant Nord-Nord-Est, l’équipe Gamma est tombée sur un bunker enfoui dans le basalte vitrifié. Le sas d’entrée porte le sceau de l’Ordonnance impériale. A l’intérieur, on a découvert un vaste entrepôt de stockage d’ogives. Un inventaire est en cours. L’ouverture des articles stockés ici reste soumise au contrôle du commandement.",
@@ -192,7 +192,7 @@
    },
    {
     "id": "scorpius-3",
-    "threshold": 155,
+    "threshold": 280,
     "label": "Palier 3",
     "title": "Espionnage",
     "fluff": "Les découvertes se tarissent. Je ne crois pas que nous ne découvrions plus de choses sur ce monde stérile. Je recommande donc de relocaliser nos équipes d’exploration et de se servir de Scorpius comme camp de base pour espionner le reste du système",
@@ -204,7 +204,7 @@
    },
    {
     "id": "scorpius-4",
-    "threshold": 280,
+    "threshold": 330,
     "label": "Palier 4",
     "title": "Un champ de tir",
     "fluff": "J’en suis persuadé désormais : les bombardements ne visaient aucune cible de quelconque valeur. Cela ressemble plus à un champ de tir qu’à une bataille rangée. Il n’y a jamais eu et il n’y aura jamais de quelconque objectif stratégique sur ce caillou",

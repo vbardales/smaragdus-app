@@ -553,6 +553,14 @@ test('a camp that did not pass the tier cannot take the lead of a "lead" bonus w
   assert.equal((await admin('PUT', '/api/admin/config', cfg)).status, 200);
 });
 
+test('the players ranking page: a static shell, no data in it', async () => {
+  const res = await fetch(base + '/scores.html');
+  assert.equal(res.status, 200);
+  const html = await res.text();
+  assert.match(html, /Classement des joueurs/);
+  assert.ok(!/posteterra|ADMIN_PASSWORD|Karazantor/.test(html), 'no data and no secret in the page itself');
+});
+
 // ---------- unknown errors ----------
 test('a malformed request answers 400 in French, a server bug answers 500 without internals', async () => {
   const bad = await fetch(base + '/api/admin/config', { method: 'PUT', headers: { 'x-token': ADMIN, 'Content-Type': 'application/json' }, body: '{pas du json' });

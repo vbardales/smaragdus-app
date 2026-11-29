@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Classement des joueurs</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Cinzel";font-weight:600;font-display:swap;src:url(/fonts/cinzel-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Cinzel";font-weight:700;font-display:swap;src:url(/fonts/cinzel-latin-700-normal.woff2) format("woff2")}
+:root{--display:"Cinzel",Georgia,serif;--bg:#0b0a0d;--panel:#16131a;--line:#4a3d2a;--gold:#c9a96a;--text:#e7dcc4;--dim:#a99c83;--ly:#e6c36a;--rn:#e0605f;--ok:#7fd08a}
+:root[data-theme="light"]{--bg:#f4ecd8;--panel:#fffaf0;--line:#b9a37a;--gold:#7a5a1a;--text:#2a2218;--dim:#6b5d44;--ly:#8a6a12;--rn:#a8322f;--ok:#2f7a3b}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f4ecd8;--panel:#fffaf0;--line:#b9a37a;--gold:#7a5a1a;--text:#2a2218;--dim:#6b5d44;--ly:#8a6a12;--rn:#a8322f;--ok:#2f7a3b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 Georgia,"Times New Roman",serif}
+a{color:var(--gold)}
+header{padding:16px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between}
+header h1{margin:0;font:700 clamp(20px,4vw,28px) var(--display);letter-spacing:.06em;color:var(--gold)}
+header nav{display:flex;gap:14px;font-size:14px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);align-items:center;position:sticky;top:0;background:var(--bg);z-index:5}
+button,select,input{font:600 13px var(--display);letter-spacing:.06em;color:var(--text);background:var(--panel);border:1px solid var(--line);padding:6px 12px}
+button{cursor:pointer}button:hover,button:focus-visible{border-color:var(--gold);color:var(--gold)}
+.sum{color:var(--dim);font-size:14px;margin-left:auto}
+main{max-width:1200px;margin:0 auto;padding:14px 16px 60px}
+#msg{padding:40px 16px;text-align:center;color:var(--dim)}
+.wrap{overflow-x:auto;border:1px solid var(--line);background:var(--panel)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:6px 10px;border-top:1px solid var(--line);text-align:left;white-space:nowrap}
+thead th{font:600 11px var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--gold);cursor:pointer;user-select:none;position:sticky;top:0;background:var(--panel);border-top:0}
+thead th.sorted::after{content:" ▾";color:var(--text)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+td.rank{font:700 16px var(--display);color:var(--gold);width:3em}
+tr.top1 td{background:rgba(201,169,106,.14)}tr.top2 td{background:rgba(201,169,106,.08)}tr.top3 td{background:rgba(201,169,106,.04)}
+.fluff{color:var(--dim);font-size:12px;max-width:34ch;overflow:hidden;text-overflow:ellipsis}
+.ly{color:var(--ly)}.rn{color:var(--rn)}.dim{color:var(--dim)}
+.lots{color:var(--gold);font-size:12px}
+.zero{color:var(--dim);opacity:.55}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Classement des joueurs</h1>
+  <nav><a href="/bilan.html">📋 Bilan des paliers</a><a href="/">← Retour à la console</a></nav>
+</header>
+<div class="tools" id="tools" hidden>
+  <select id="camp" aria-label="Filtrer par camp">
+    <option value="">Tous les camps</option>
+    <option value="loyalist">Loyalistes</option>
+    <option value="renegade">Renégats</option>
+    <option value="free">Sans camp fixe</option>
+  </select>
+  <input id="q" type="search" placeholder="Rechercher un joueur ou une légion" aria-label="Rechercher">
+  <button id="csv" type="button" title="Copie le classement affiché, séparé par des points-virgules, pour un tableur">Copier en CSV</button>
+  <span class="sum" id="sum"></span>
+</div>
+<main>
+  <div id="msg">Chargement…</div>
+  <div class="wrap" id="wrap" hidden><table><thead id="head"></thead><tbody id="body"></tbody></table></div>
+</main>
+<script>
+// The ranking of the players at the end of the game, from the admin state (anybody else is refused by the server and sees nothing here):
+// their points, what they invested (in total and per world), what is left, and the lots they won.
+const $ = (s) => document.querySelector(s);
+const h = (tag, attrs = {}, ...kids) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) if (v !== undefined && v !== null && v !== false) { if (k === 'class') e.className = v; else if (typeof v === 'function') e[k] = v; else e.setAttribute(k, v === true ? '' : v); }
+  for (const k of kids.flat()) if (k !== null && k !== undefined && k !== false) e.append(k.nodeType ? k : document.createTextNode(String(k)));
+  return e;
+};
+let token = ''; try { token = localStorage.getItem('smg-token') || ''; } catch {}
+const say = (t) => { $('#msg').hidden = false; $('#msg').textContent = t; };
+let rows = [], planets = [], sortKey = 'points', shown = [];
+
+async function load() {
+  if (!token) return say('Connecte-toi d’abord à la console en tant que Maître de Campagne, puis rouvre cette page.');
+  let s;
+  try {
+    const r = await fetch('/api/state', { headers: { 'X-Token': token } });
+    if (!r.ok) return say('Accès refusé : cette page est réservée au Maître de Campagne connecté.');
+    s = await r.json();
+  } catch { return say('Liaison impossible avec le cogitateur : réessaie dans un instant.'); }
+  if (s.role !== 'admin') return say('Cette page est réservée au Maître de Campagne.');
+  build(s);
+}
+
+function build(s) {
+  planets = s.targets.filter((t) => t.kind === 'planet');
+  const gaugeId = (p, side) => p.id + '-' + side;
+  const wins = {};
+  for (const l of s.lots || []) if (l.drawn && l.winnerReal) (wins[l.winnerReal] ||= []).push(l.planetName + ' ' + (l.prize || '').split('\n')[0].replace(/\s*\(\s*lot pour un seul joueur[^)]*\)\s*$/i, '').trim());
+  rows = s.players.map((p) => {
+    const gauge = (s.factions.find((f) => f.id === p.factionId) || {}).gauge;
+    const camp = gauge === 'loyalist' || gauge === 'renegade' ? gauge : 'free';
+    const per = Object.fromEntries(planets.map((pl) => [pl.id, (p.alloc[gaugeId(pl, 'loyalist')] || 0) + (p.alloc[gaugeId(pl, 'renegade')] || 0)]));
+    const against = Object.values(p.against || {}).reduce((n, v) => n + v, 0);
+    const invested = Object.values(per).reduce((n, v) => n + v, 0);
+    return { id: p.id, name: p.name, fluff: p.fluffName || '', army: p.army || '', camp, points: p.points, invested, against, left: p.left ?? (p.points - invested - against), per, lots: wins[p.name] || [] };
+  });
+  $('#msg').hidden = true; $('#tools').hidden = false; $('#wrap').hidden = false;
+  const cols = [['points', 'Points'], ['invested', 'Investis'], ['against', 'Contre'], ['left', 'Restants'], ...planets.map((pl) => [pl.id, pl.name])];
+  $('#head').replaceChildren(h('tr', {}, h('th', {}, '#'), h('th', { 'data-key': 'name' }, 'Joueur'), h('th', { 'data-key': 'camp' }, 'Camp'), h('th', { 'data-key': 'army' }, 'Légion'),
+    ...cols.map(([k, l]) => h('th', { class: 'num', 'data-key': k, title: 'Classer par ' + l }, l)), h('th', {}, 'Lots gagnés')));
+  for (const th of document.querySelectorAll('thead th[data-key]')) th.onclick = () => { sortKey = th.dataset.key; render(); };
+  render();
+}
+
+const CAMP = { loyalist: ['Loyaliste', 'ly'], renegade: ['Renégat', 'rn'], free: ['Sans camp fixe', 'dim'] };
+const val = (r, k) => (['name', 'camp', 'army'].includes(k) ? String(r[k]).toLowerCase() : k in r ? r[k] : r.per[k] || 0);
+
+function render() {
+  const camp = $('#camp').value, q = $('#q').value.trim().toLowerCase();
+  shown = rows.filter((r) => (!camp || r.camp === camp) && (!q || (r.name + ' ' + r.fluff + ' ' + r.army).toLowerCase().includes(q)));
+  const text = ['name', 'camp', 'army'].includes(sortKey);
+  shown.sort((a, b) => (text ? String(val(a, sortKey)).localeCompare(String(val(b, sortKey)), 'fr') : val(b, sortKey) - val(a, sortKey)) || a.name.localeCompare(b.name, 'fr'));
+  // ranks: the players with the same score share the rank (numeric columns only)
+  let rank = 0, prev = null;
+  const body = shown.map((r, i) => {
+    if (!text) { const v = val(r, sortKey); if (v !== prev) { rank = i + 1; prev = v; } } else rank = i + 1;
+    const [cl, cc] = CAMP[r.camp], n = (v) => h('td', { class: 'num' + (v ? '' : ' zero') }, String(v));
+    return h('tr', { class: rank <= 3 && !text ? 'top' + rank : '' }, h('td', { class: 'rank' }, String(rank)),
+      h('td', {}, h('b', {}, r.name), r.fluff ? h('div', { class: 'fluff', title: r.fluff }, r.fluff) : null),
+      h('td', { class: cc }, cl), h('td', {}, r.army || '-'),
+      n(r.points), n(r.invested), n(r.against), n(r.left), ...planets.map((pl) => n(r.per[pl.id])),
+      h('td', { class: 'lots' }, r.lots.join(' · ')));
+  });
+  $('#body').replaceChildren(...body);
+  for (const th of document.querySelectorAll('thead th')) th.classList.toggle('sorted', th.dataset.key === sortKey);
+  const tot = shown.reduce((o, r) => ({ p: o.p + r.points, i: o.i + r.invested }), { p: 0, i: 0 });
+  $('#sum').textContent = shown.length + ' joueur' + (shown.length > 1 ? 's' : '') + ' · ' + tot.p + ' points · ' + tot.i + ' investis';
+}
+
+$('#camp').onchange = render; $('#q').oninput = render;
+$('#csv').onclick = async () => {
+  const head = ['Rang', 'Joueur', 'Camp', 'Légion', 'Points', 'Investis', 'Contre', 'Restants', ...planets.map((p) => p.name), 'Lots gagnés'];
+  const lines = shown.map((r, i) => [i + 1, r.name, CAMP[r.camp][0], r.army, r.points, r.invested, r.against, r.left, ...planets.map((p) => r.per[p.id]), r.lots.join(' / ')].map((x) => '"' + String(x).replace(/"/g, '""') + '"').join(';'));
+  try { await navigator.clipboard.writeText([head.join(';'), ...lines].join('\n')); $('#csv').textContent = 'Copié ✓'; } catch { $('#csv').textContent = 'Copie impossible'; }
+  setTimeout(() => { $('#csv').textContent = 'Copier en CSV'; }, 2000);
+};
+load();
+</script>
+</body>
+</html>

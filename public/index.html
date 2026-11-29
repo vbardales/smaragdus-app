@@ -418,6 +418,8 @@ a.btnlink{display:inline-block;padding:6px 8px;border:1px solid var(--line);colo
 .surf{position:absolute;width:calc(8px*var(--u,1));height:calc(8px*var(--u,1));margin:calc(-4px*var(--u,1)) 0 0 calc(-4px*var(--u,1));opacity:calc((var(--z,1) - 1.7) * 1.4);pointer-events:none}
 .surf .tint,.surf>img{width:100%;height:100%;display:block}.surf img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 1px #000)}
 .mytiers{margin-top:10px}.mytiers h3{margin:0 0 4px}.mytier{display:flex;align-items:center;gap:8px;width:100%;text-align:left;margin:2px 0;padding:4px 8px}.mytier .mtflags{margin-left:auto;display:flex;gap:2px}.mytier .mtflags .ico{width:14px;height:14px}.mytier .mtflags .unit{width:16px;height:16px}
+/* the tiers won by each camp, readable: a chip with the camp icon and the count */
+.mtchip{display:inline-flex;align-items:center;gap:4px;border:1px solid currentColor;padding:1px 8px;font:700 13px var(--mono);background:rgba(0,0,0,.3)}.mtchip.ly{color:#f0cf7a}.mtchip.rn{color:#ff7a70}.mytier .mtflags{gap:6px}.mytier .mtflags .mtchip .ico{width:16px;height:16px}
 .pflags{position:absolute;left:46%;top:80%;display:flex;gap:4px;align-items:flex-end}.pflags .ico{width:18px;height:18px;filter:drop-shadow(0 0 2px #000)}.pflags .unit{width:22px;height:22px;object-fit:contain;filter:drop-shadow(0 0 2px #000)}
 .reader .head{border-bottom:1px solid var(--rule);padding-bottom:8px;margin-bottom:10px}.reader .meta{font-size:13px;color:var(--dim)}.reader h2{margin:6px 0 2px}
 .reader .fluff{white-space:pre-wrap;margin:10px 0;padding-left:10px;border-left:2px solid var(--line);font-size:14.5px;line-height:1.55}
@@ -1611,7 +1613,7 @@ function unlockedTiers() {
   if (!rows.length) return null;
   return h('div', { class: 'mytiers' }, h('h3', {}, 'Paliers déverrouillés'), ...rows.map(({ t, won, contact }) => h('button', { type: 'button', class: 'mytier', onclick: () => openPlanet(t.id) },
     h('b', {}, t.name), ' ', h('span', { class: 'dim' }, [contact ? 'premier contact' : null, won.length ? plural(won.length, 'palier') : null].filter(Boolean).join(' · ')),
-    h('span', { class: 'mtflags' }, ...flagNodes({ loyalist: won.filter((x) => x.winnerSide === 'loyalist').length, renegade: won.filter((x) => x.winnerSide === 'renegade').length }, null)))));
+    h('span', { class: 'mtflags' }, ...['loyalist', 'renegade'].map((side) => [side, won.filter((x) => x.winnerSide === side).length]).filter(([, n]) => n > 0).map(([side, n]) => h('span', { class: 'mtchip ' + (side === 'loyalist' ? 'ly' : 'rn'), title: plural(n, 'palier') + ' franchi' + (n > 1 ? 's' : '') + ' par les ' + (side === 'loyalist' ? 'Loyalistes' : 'Renégats') }, ico(side === 'loyalist' ? 'loyalist' : 'renegade', true), ' ×' + n))))));
 }
 function renderMe() {
   const box = $('#me'), m = state.me;

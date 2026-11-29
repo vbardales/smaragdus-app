@@ -1324,7 +1324,15 @@ function investRow(t, sel) {
   const syncCamp = () => {
     if (!isAdmin || !camp) return;
     const p = state.players.find((q) => q.id === sel?.value), g = state.factions.find((f) => f.id === p?.factionId)?.gauge;
-    if (g === 'loyalist' || g === 'renegade') { camp.value = g; camp.disabled = true; } else camp.disabled = false;
+    // legion power of the chosen player: the admin may also put his points against the other camp ("Détruire les X (−)")
+    const pw = state.config?.armies?.find((x) => x.name === p?.army)?.wipe;
+    const w = pw === 'opponent' ? (g === 'loyalist' ? 'renegade' : g === 'renegade' ? 'loyalist' : null) : pw || null;
+    const keepNeg = camp.value.startsWith('neg:') && w;
+    camp.querySelector('option[value^="neg:"]')?.remove();
+    if (w) camp.append(h('option', { value: 'neg:' + w }, 'Détruire les ' + SIDE[w] + ' (−)'));
+    if (keepNeg) camp.value = 'neg:' + w;
+    else if (g === 'loyalist' || g === 'renegade') camp.value = g;
+    camp.disabled = !w && (g === 'loyalist' || g === 'renegade');
   };
   sel?.addEventListener('change', syncCamp); syncCamp();
   const amt = h('input', { type: 'number', min: 1, step: 1, value: lastAmount });

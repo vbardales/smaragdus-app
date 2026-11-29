@@ -281,11 +281,11 @@
     "threshold": 280,
     "label": "Palier 4",
     "title": "Stormraven",
-    "fluff": "PIÈCE JOINTE : rapport de récupération de la cale sèche 9 ; journal de bord fragmentaire.\n\nUn Stormraven est encore suspendu dans ses berceaux. Le sas est soudé et la coque tordue, mais l'appareil paraît récupérable. Son journal s'arrête sur un ordre de décollage qui ne figure pas dans les chronologies de flotte consultées.",
+    "fluff": "Toujours à la recherche de flexibilité, les Techmarines de Légion ne rechigneraient pas devant le prototype que nous avons découvert ici. Il s’agit d’une version compacte du transporteur Thunderhawk, tout aussi capable de trajets espace-sol et pouvant être déployé autant dans le vide spatial qu’en atmosphère terrestre. Plus agile et maniable que son prédécesseur, ses réacteurs (à poussée vectorielle) lui permettent de déployer des troupes sur tous types de terrains. Les notes techniques sont très détaillées et je pense pouvoir répliquer ce SCS.",
     "images": [
      "/img/evidence/cancer-stormraven-report-01.jpg"
     ],
-    "rules": "Dotation : le gagnant du lot pourra jouer le Stormraven dans la suite de la campagne. Les plans et détails lui sont remis en main propre par les organisateurs.",
+    "rules": "Plans du Stormraven. Le Stormraven est jouable pendant les Chroniques de l’Hérésie.\n\nDotation : le gagnant du lot pourra jouer le Stormraven dans la suite de la campagne. Les plans et détails lui sont remis en main propre par les organisateurs.",
     "nature": "",
     "teaser": "CANCER : CALE SÈCHE 9\nUne coque a été repérée sous les décombres, toujours retenue par ses berceaux. Le rapport d’état est en cours de vérification.",
     "prize": "Un Stormraven (lot pour un seul joueur, tiré au sort)"

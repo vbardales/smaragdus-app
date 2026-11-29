@@ -362,6 +362,17 @@ test('planet lock and planet reset: only that planet, points kept', async () => 
   assert.equal((await admin('POST', '/api/admin/planet-lock', { planetId: 'nope', locked: true })).status, 400);
 });
 
+test('importing points below what was invested drops the assignment instead of refusing (the file wins)', async () => {
+  const p = byFaction('loyalist')[8];
+  await give(p, 10); await invest(p, 'grus-loyalist', 7);
+  const r = await admin('POST', '/api/admin/import-players', { players: [{ name: p.name, code: p.code, points: 0 }] });
+  assert.equal(r.status, 200);
+  const me = (await admin('GET', '/api/state')).json.players.find((q) => q.id === p.id);
+  assert.equal(me.points, 0);
+  assert.equal(me.left, 0);
+  assert.deepEqual(me.alloc, {}, 'the assignment is gone');
+});
+
 // ---------- unknown errors ----------
 test('a malformed request answers 400 in French, a server bug answers 500 without internals', async () => {
   const bad = await fetch(base + '/api/admin/config', { method: 'PUT', headers: { 'x-token': ADMIN, 'Content-Type': 'application/json' }, body: '{pas du json' });

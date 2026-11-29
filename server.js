@@ -680,10 +680,13 @@ function importPlayers(list) {
     if (x.discord !== undefined) fields.discord = String(x.discord).trim().slice(0, 60);
     if (x.army !== undefined) fields.army = String(x.army);
     if (x.abilityUsed !== undefined) fields.abilityUsed = !!x.abilityUsed;
+    let dropAssign = false;
     if (x.points !== undefined) {
       const n = int(x.points);
       if (n < 0) throw new Error(`${name} : points négatifs impossibles`);
-      if (existing && n < spent(existing)) throw new Error(`${name} : ${spent(existing)} points déjà investis, impossible de descendre à ${n}`);
+      // the file wins: points below what was invested and no assignment given means the assignment is dropped (otherwise the import would be refused and nothing would change)
+      if (existing && n < spent(existing) && x.alloc === undefined && x.against === undefined) dropAssign = true;
+      else if (existing && n < spent(existing) && x.alloc === undefined) throw new Error(`${name} : ${spent(existing)} points déjà investis, impossible de descendre à ${n}`);
       fields.points = n;
     }
     // "alloc": { "<gauge id>": points } replaces the player's whole assignment on the planets (checked against the camp and the points)
@@ -715,7 +718,7 @@ function importPlayers(list) {
       const total = Object.values(alloc).reduce((a, n) => a + n, 0) + Object.values(against || existing?.against || {}).reduce((a, n) => a + n, 0), pts = fields.points ?? existing?.points ?? 0;
       if (total > pts) throw new Error(`${name} : ${total} points assignés pour ${pts} disponibles`);
     }
-    return { x, code, existing, fields, alloc, against };
+    return { x, code, existing, fields, alloc, against, dropAssign };
   });
   const finalCodes = new Map(Object.values(S.players).map((p) => [p.id, p.code.toLowerCase()])); // every code must stay unique once the import is applied
   prepared.forEach((p, i) => finalCodes.set(p.existing?.id ?? `new-${i}`, p.code));
@@ -723,7 +726,7 @@ function importPlayers(list) {
   for (const code of finalCodes.values()) { if (seen.has(code)) throw new Error(`Le code « ${code} » serait utilisé par deux joueurs`); seen.add(code); }
   let added = 0, updated = 0;
   const planets = new Set();
-  for (const { x, existing, fields, alloc, against } of prepared) {
+  for (const { x, existing, fields, alloc, against, dropAssign } of prepared) {
     let p = existing;
     if (p) { Object.assign(p, fields); updated++; }
     else {
@@ -731,6 +734,7 @@ function importPlayers(list) {
       p = S.players[id] = { id, factionId: 'neutral', fluffName: '', email: '', army: '', points: 0, abilityUsed: false, ...fields, alloc: {}, inbox: [] };
       added++;
     }
+    if (dropAssign) { for (const t of S.targets) if (p.alloc[t.id] || p.against?.[t.id]) planets.add(t.planetId); p.alloc = {}; p.against = {}; }
     if (against) { for (const t of S.targets) if (p.against?.[t.id]) planets.add(t.planetId); p.against = against; for (const tid of Object.keys(against)) planets.add(S.targets.find((g) => g.id === tid).planetId); }
     if (alloc) { // restored as such: no passive strike, no log line per investment; the tiers are settled once at the end
       for (const t of S.targets) if (p.alloc[t.id]) planets.add(t.planetId);

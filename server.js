@@ -175,7 +175,7 @@ function allocate(p, target, amount, against = false) {
 // contributor of that camp also gets the earlier ones). Idempotent, so it also runs after a config edit: changing a
 // threshold or adding a prize on the day takes effect at once.
 function settle(planet) {
-  if (S.tiersLocked) return; // the admin froze the tiers: points are still given, nothing is won or delivered until he unlocks
+  if (S.tiersLocked || planet.tiersLocked) return; // the admin froze the tiers (all of them, or this planet's): points are still given, nothing is won or delivered until he unlocks
   const camps = ['loyalist', 'renegade'].map((side) => ({ side, total: sideTotal(planet, side) }));
   for (const pa of planet.tiers) {
     if (pa.shared) { // first contact: unlocked by the planet's total, delivered to the contributors of both camps
@@ -271,7 +271,7 @@ function view(role, me) {
     return sum ? Math.round((side === 'loyalist' ? loyal : renegade) / sum * 100) : 0;
   };
   const targets = S.targets.map((t) => ({
-    id: t.id, kind: t.kind, name: t.name, specialty: isAdmin ? t.specialty : undefined, nature: t.kind === 'planet' ? (isAdmin ? natureOf(t, null) : revealedNature(t, me)) : '' /* players never get the starting nature: only what a tier revealed */, natureKnown: t.kind === 'planet' && !!revealedNature(t, isAdmin ? null : me), multiplier: t.multiplier, x: t.x, y: t.y, lbl: t.lbl, planetId: t.planetId, side: t.side,
+    ...(isAdmin && t.tiersLocked ? { tiersLocked: true } : {}), id: t.id, kind: t.kind, name: t.name, specialty: isAdmin ? t.specialty : undefined, nature: t.kind === 'planet' ? (isAdmin ? natureOf(t, null) : revealedNature(t, me)) : '' /* players never get the starting nature: only what a tier revealed */, natureKnown: t.kind === 'planet' && !!revealedNature(t, isAdmin ? null : me), multiplier: t.multiplier, x: t.x, y: t.y, lbl: t.lbl, planetId: t.planetId, side: t.side,
     // Players need only the relative split for the map bar. Never send raw camp scores or their sum.
     total: isAdmin ? (t.kind === 'planet' ? sideTotal(t, 'loyalist') + sideTotal(t, 'renegade') : sideTotal(planetOfGauge(t), t.side)) : (t.kind === 'gauge' ? playerGaugeTotal(planetOfGauge(t), t.side) : undefined),
     mine: me ? (t.kind === 'planet' ? ['loyalist', 'renegade'].reduce((n, side) => n + (me.alloc[gaugeOf(t, side)?.id] || 0), 0) : me.alloc[t.id] || 0) : 0,
@@ -634,7 +634,7 @@ function applyConfig(b) {
   S.factions = b.factions;
   if (b.armies) S.armies = b.armies.map((a) => ({ name: String(a.name), bonus: a.bonus?.planetId ? { planetId: a.bonus.planetId, pct: Number(a.bonus.pct) } : null, wipe: ['loyalist', 'renegade', 'opponent'].includes(a.wipe) ? a.wipe : null }));
   const oldT = new Map(S.targets.map((x) => [x.id, x]));
-  S.targets = b.targets.map((t) => ({ ...t, ...(t.kind === 'gauge' ? { adjust: oldT.get(t.id)?.adjust ?? 0 } : {}), tiers: t.kind === 'gauge' ? [] : t.tiers.map((pa) => { // unlock state and prize winner are kept by tier id
+  S.targets = b.targets.map((t) => ({ ...t, ...(t.kind === 'gauge' ? { adjust: oldT.get(t.id)?.adjust ?? 0 } : oldT.get(t.id)?.tiersLocked ? { tiersLocked: true } : {}), tiers: t.kind === 'gauge' ? [] : t.tiers.map((pa) => { // unlock state and prize winner are kept by tier id
     const o = old.get(pa.id), docs = docsOf(pa);
     return { id: pa.id, threshold: Number(pa.threshold), label: str(pa.label), title: str(pa.title), docs, fluff: firstDoc(docs, 'fluff')?.text ?? '', images: docs.filter((d) => d.type === 'image').map((d) => d.url).filter(Boolean), rules: firstDoc(docs, 'rule')?.text ?? '', prize: firstDoc(docs, 'prize')?.text ?? '', nature: firstDoc(docs, 'reclass')?.text ?? '', teaser: str(pa.teaser), shared: !!pa.shared, unlocked: o?.unlocked ?? false, camps: o?.camps ?? [], winnerSide: o?.winnerSide ?? null, winnerId: o?.winnerId ?? null, winnerName: o?.winnerName ?? null };
   }) }));
@@ -771,6 +771,7 @@ function importGame(g) {
     if (st.drawn) pa.drawn = structuredClone(st.drawn); else delete pa.drawn;
   }
   if (g.tiersLocked !== undefined) S.tiersLocked = !!g.tiersLocked;
+  if (g.planetLocks !== undefined) for (const t of S.targets) if (t.kind === 'planet') { if (g.planetLocks?.[t.id]) t.tiersLocked = true; else delete t.tiersLocked; }
   if (g.ended !== undefined) S.ended = g.ended ? { at: Number(g.ended.at) || Date.now() } : null;
   if (g.wheel !== undefined) S.wheel = g.wheel ? { ...structuredClone(g.wheel), startedAt: Date.now() } : null; // shown again to everyone who is connected
   if (log) { S.log = log; S.logSeq = Math.max(int(g.logSeq ?? 0), ...log.map((l) => l.n), 0); }
@@ -784,7 +785,7 @@ function exportGame() {
   const planets = S.targets.filter((t) => t.kind === 'planet');
   const tiers = Object.fromEntries(planets.flatMap((t) => t.tiers.map((pa) => [pa.id, { unlocked: pa.unlocked, winnerSide: pa.winnerSide, camps: pa.camps, winnerId: pa.winnerId, winnerName: pa.winnerName, ...(pa.drawn ? { drawn: pa.drawn } : {}) }])));
   const gauges = Object.fromEntries(S.targets.filter((t) => t.kind === 'gauge' && t.adjust).map((t) => [t.id, t.adjust]));
-  return { players, game: { ended: S.ended, tiersLocked: !!S.tiersLocked, wheel: S.wheel, log: S.log, logSeq: S.logSeq || 0, comments: S.comments || [], notes: S.notes || [], gauges, tiers } };
+  return { players, game: { ended: S.ended, tiersLocked: !!S.tiersLocked, planetLocks: Object.fromEntries(S.targets.filter((t) => t.kind === 'planet' && t.tiersLocked).map((t) => [t.id, true])), wheel: S.wheel, log: S.log, logSeq: S.logSeq || 0, comments: S.comments || [], notes: S.notes || [], gauges, tiers } };
 }
 
 // ---------- lost code ----------
@@ -869,7 +870,7 @@ http.createServer(async (req, res) => {
         const t = S.targets.find((x) => x.id === b.targetId);
         if (!t) throw new Error('Cible inconnue');
         allocate(p, t, int(b.amount), !!b.against);
-        if (S.tiersLocked) reply.notice = LOCK_NOTICE;
+        if (S.tiersLocked || planetOfGauge(t)?.tiersLocked) reply.notice = LOCK_NOTICE;
         stimulate('invest', { planet: S.targets.find((x) => x.id === t.planetId) || t, side: t.side });
       } else if (a.role !== 'admin') {
         return send(res, 403, { error: 'Admin requis' });
@@ -905,8 +906,25 @@ http.createServer(async (req, res) => {
         if (at !== null && (at > Date.now() + 60_000 || at < Date.now() - 7 * 864e5)) throw new Error('Heure hors limites (7 jours dans le passé au plus)');
         logClock = at;
         try { allocate(p, t, int(b.amount), !!b.against); } finally { logClock = null; }
-        if (S.tiersLocked) reply.notice = LOCK_NOTICE;
+        if (S.tiersLocked || planetOfGauge(t)?.tiersLocked) reply.notice = LOCK_NOTICE;
         S.log.sort((x, y) => y.t - x.t); // the injected line takes its place in time
+      } else if (route === 'POST /api/admin/planet-lock') { // freeze or release the tiers of one planet
+        const pl = S.targets.find((x) => x.id === b.planetId && x.kind === 'planet');
+        if (!pl) throw new Error('Planète inconnue');
+        const lock = !!b.locked;
+        if (lock !== !!pl.tiersLocked) {
+          if (lock) pl.tiersLocked = true; else delete pl.tiersLocked;
+          logEvt(lock ? `Paliers de ${pl.name} bloqués` : `Paliers de ${pl.name} débloqués`);
+          if (!lock) settle(pl);
+        }
+      } else if (route === 'POST /api/admin/planet-reset-tiers') { // the tiers of one planet go back to zero: nothing won, nothing delivered, lots and wheel of that planet forgotten
+        const pl = S.targets.find((x) => x.id === b.planetId && x.kind === 'planet');
+        if (!pl) throw new Error('Planète inconnue');
+        const ids = new Set(pl.tiers.map((pa) => pa.id));
+        for (const pa of pl.tiers) { pa.unlocked = false; pa.winnerSide = pa.winnerId = pa.winnerName = null; pa.camps = []; delete pa.drawn; }
+        for (const q of Object.values(S.players)) q.inbox = q.inbox.filter((m) => !ids.has(m.tierId));
+        if (S.wheel?.planetId === pl.id) S.wheel = null;
+        logEvt(`Paliers de ${pl.name} remis à zéro`);
       } else if (route === 'POST /api/admin/tiers-lock') { // freeze or release the tier system; on release, everything reached meanwhile is settled at once
         const lock = !!b.locked;
         if (lock !== !!S.tiersLocked) {

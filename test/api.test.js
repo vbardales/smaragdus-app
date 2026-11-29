@@ -337,6 +337,31 @@ test('inject: an investment applied as if it had been made at a given hour; refu
   assert.equal((await api(p.code, 'POST', '/api/admin/inject', { playerId: p.id, targetId: 'grus-loyalist', amount: 1 })).status, 403);
 });
 
+test('planet lock and planet reset: only that planet, points kept', async () => {
+  const p = byFaction('renegade')[7];
+  const planet = async (id) => (await admin('GET', '/api/state')).json.targets.find((x) => x.id === id);
+  const won = async (id) => (await planet(id)).tiers.filter((x) => x.unlocked).length;
+  assert.equal((await admin('POST', '/api/admin/planet-lock', { planetId: 'draco', locked: true })).status, 200);
+  assert.equal((await planet('draco')).tiersLocked, true);
+  const d0 = await won('draco');
+  await give(p, 2000);
+  const r = await invest(p, 'draco-renegade', 1000);
+  assert.equal(r.json.notice?.slice(0, 14), 'Erreur : signa', 'the error line on a locked planet');
+  assert.equal(await won('draco'), d0, 'nothing won on the locked planet');
+  await invest(p, 'unicornis-renegade', 1000);
+  assert.ok(await won('unicornis') > 0, 'the other planets still work');
+  assert.equal((await api(p.code, 'POST', '/api/allocate', { targetId: 'unicornis-renegade', amount: 1 })).json.notice, undefined);
+  assert.equal((await admin('POST', '/api/admin/planet-lock', { planetId: 'draco', locked: false })).status, 200);
+  assert.ok(await won('draco') > d0, 'released: settled at once');
+  const before = (await admin('GET', '/api/state')).json.players.find((q) => q.id === p.id).alloc['draco-renegade'];
+  assert.equal((await admin('POST', '/api/admin/planet-reset-tiers', { planetId: 'draco' })).status, 200);
+  assert.equal(await won('draco'), 0, 'tiers of the planet back to zero');
+  assert.ok(await won('unicornis') > 0, 'the other planet untouched');
+  assert.equal((await admin('GET', '/api/state')).json.players.find((q) => q.id === p.id).alloc['draco-renegade'], before, 'points kept');
+  assert.ok(!(await api(p.code, 'GET', '/api/state')).json.inbox.some((m) => m.targetId === 'draco'), 'transmissions of the planet erased');
+  assert.equal((await admin('POST', '/api/admin/planet-lock', { planetId: 'nope', locked: true })).status, 400);
+});
+
 // ---------- unknown errors ----------
 test('a malformed request answers 400 in French, a server bug answers 500 without internals', async () => {
   const bad = await fetch(base + '/api/admin/config', { method: 'PUT', headers: { 'x-token': ADMIN, 'Content-Type': 'application/json' }, body: '{pas du json' });

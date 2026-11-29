@@ -1193,6 +1193,9 @@ function planetNodes(t, sel) {
       : h('p', {}, campName('loyalist', true), ` : ${gaugeOf(t, 'loyalist')?.total ?? 0}`, '   ', campName('renegade', true), ` : ${gaugeOf(t, 'renegade')?.total ?? 0}`),
     sel, isAdmin ? null : tierBlocks(t), investRow(t, sel));
   if (isAdmin) {
+    out.push(h('div', { class: 'row', style: 'margin-top:8px' },
+      h('button', { title: 'Bloqué : les points sont attribués mais aucun palier de ce monde n’est franchi ni distribué', onclick: () => act('POST', '/api/admin/planet-lock', { planetId: t.id, locked: !t.tiersLocked }) }, t.tiersLocked ? '🔒 Paliers de ce monde bloqués (débloquer)' : '🔓 Bloquer les paliers de ce monde'),
+      h('button', { title: 'Efface les paliers remportés, les transmissions et les tirages de ce monde. Les points investis restent.', onclick: () => confirm('Remettre à zéro les paliers de ' + t.name + ' ? Paliers remportés, transmissions reçues et tirages de ce monde seront effacés (les points investis restent).') && act('POST', '/api/admin/planet-reset-tiers', { planetId: t.id }) }, '↺ Remettre les paliers à zéro')));
     const gl = gaugeOf(t, 'loyalist'), gr = gaugeOf(t, 'renegade');
     const lIn = h('input', { type: 'number', min: 0, step: 'any', value: gl?.total ?? 0, style: 'width:90px' }), rIn = h('input', { type: 'number', min: 0, step: 'any', value: gr?.total ?? 0, style: 'width:90px' });
     out.push(h('details', { class: 'ed', style: 'margin-top:10px' }, h('summary', { style: 'color:var(--red)' }, 'Zone dangereuse : scores'),

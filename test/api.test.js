@@ -754,6 +754,8 @@ test('wheel: no automatic draw; both camps are on the wheel; the result never ch
   assert.ok(lot, 'the unlocked lot is listed for the admin');
   assert.equal(lot.drawn, false, 'nothing is drawn by itself');
   assert.ok(lot.participants >= 2, 'both camps are on the wheel');
+  assert.equal(lot.entries.length, lot.participants, 'the admin sees who is on the wheel before it turns');
+  assert.ok(lot.entries.every((e) => e.real && e.label && e.w > 0));
   assert.equal((await api(lo.code, 'POST', '/api/admin/lot-spin', { planetId: 'leo', tierId: lot.tierId })).status, 403, 'players cannot launch');
   assert.equal((await admin('POST', '/api/admin/lot-spin', { planetId: 'leo', tierId: lot.tierId })).status, 200);
   const first = (await admin('GET', '/api/state')).json.wheel;

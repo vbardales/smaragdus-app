@@ -35,7 +35,8 @@ details.tier>summary{font-size:15px}
 .thr{font:700 13px var(--display);color:var(--dim);min-width:3.2em}
 .badge{font:600 11px var(--display);letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line);padding:1px 8px}
 .badge.ly{color:var(--ly);border-color:var(--ly)}.badge.rn{color:var(--rn);border-color:var(--rn)}.badge.open{color:var(--ok);border-color:var(--ok)}.badge.no{color:var(--dim)}
-.lot{color:var(--gold);font-size:13px}
+.partdlg{width:min(640px,96vw)}.partscroll{max-height:55vh;overflow:auto;margin:8px 0}.partdlg table{width:100%;border-collapse:collapse;font-size:14px}.partdlg td,.partdlg th{border-top:1px solid var(--line);padding:4px 6px;text-align:left}.partdlg th{font:600 11px var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}.partdlg .num{text-align:right;white-space:nowrap}.partdlg .row{display:flex;gap:8px;justify-content:flex-end}
+.lot{color:var(--gold);font-size:13px}.wheellink{color:var(--gold);font-weight:700;text-decoration:underline}
 .body{padding:4px 14px 12px 28px}
 .doc{border-left:2px solid var(--line);padding:2px 0 2px 10px;margin:8px 0}
 .doc h4{margin:0 0 2px;font:600 12px var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
@@ -146,17 +147,37 @@ async function api(path, body) {
   if (!r.ok) throw new Error(j.error || 'Erreur ' + r.status);
   return j;
 }
+function showParticipants(p, t, lot) {
+  document.querySelector('dialog.partdlg')?.remove();
+  const sum = (lot.entries || []).reduce((n, e) => n + e.w, 0) || 1;
+  const rows = [...(lot.entries || [])].sort((x, y) => y.w - x.w).map((e) => h('tr', {}, h('td', {}, e.real), h('td', { class: 'dim' }, e.label), h('td', { class: 'num' }, String(Math.round(e.w * 10) / 10)), h('td', { class: 'num' }, (Math.round((e.w / sum) * 1000) / 10) + ' %')));
+  const dlg = h('dialog', { class: 'partdlg' }, h('h2', {}, 'Participants : ' + t.title), h('p', { class: 'dim' }, (lot.entries || []).length + ' joueur' + ((lot.entries || []).length > 1 ? 's' : '') + ' sur la roue. Le poids est le nombre de points investis sur ce monde (0,8 par point du camp qui n’a pas gagné la course, quand il a aussi atteint le palier).'),
+    h('div', { class: 'partscroll' }, h('table', {}, h('thead', {}, h('tr', {}, h('th', {}, 'Joueur'), h('th', {}, 'Nom fluff'), h('th', { class: 'num' }, 'Poids'), h('th', { class: 'num' }, 'Chance'))), h('tbody', {}, rows))),
+    h('div', { class: 'row' }, !lot.drawn ? h('button', { type: 'button', class: 'go', onclick: () => { dlg.close(); spinLot(p, t).catch((x) => alert(x.message)); } }, '🎡 Lancer la roue') : null, h('button', { type: 'button', onclick: () => dlg.close() }, 'Fermer')));
+  dlg.onclose = () => dlg.remove();
+  document.body.append(dlg); dlg.showModal();
+}
+async function spinLot(p, t) {
+  await api('/api/admin/lot-spin', { planetId: p.id, tierId: t.id });
+  const s = await api('/api/state');
+  await refresh(s);
+  if (s.wheel) showWheel(s.wheel);
+}
+// on the tier line: the state of the lot, and a link to the wheel when it can be launched or shown
+function lotLink(p, t, lot) {
+  if (!lot) return null;
+  if (!lot.unlocked) return h('span', { class: 'lot' }, '❖ lot non débloqué');
+  const go = (e) => { e.preventDefault(); e.stopPropagation(); spinLot(p, t).catch((x) => alert(x.message)); };
+  if (lot.drawn) return h('span', { class: 'lot' }, '❖ lot tiré : ' + (lot.winnerReal || lot.winnerName) + ' ', h('a', { href: '#', class: 'wheellink', onclick: go, title: 'Rejouer la roue (même résultat)' }, '🎡 voir la roue'));
+  const who = (e) => { e.preventDefault(); e.stopPropagation(); showParticipants(p, t, lot); };
+  return h('span', { class: 'lot' }, '❖ lot à tirer (' + lot.participants + ' participant' + (lot.participants > 1 ? 's' : '') + ') ', h('a', { href: '#', class: 'wheellink', onclick: who, title: 'Voir qui est sur la roue' }, '👥 voir les participants'), ' ', lot.participants > 0 ? h('a', { href: '#', class: 'wheellink', onclick: go, title: 'Lancer la roue' }, '🎡 lancer la roue') : null);
+}
 function lotActions(p, t, lot) {
   const note = h('span', { class: 'dim' });
   if (!lot) return null;
   if (!lot.unlocked) return h('div', { class: 'lotbar' }, h('span', { class: 'dim' }, '❖ Lot : le palier n’est pas encore débloqué, pas de tirage possible.'));
   const run = async (fn) => { try { await fn(); } catch (e) { note.textContent = e.message; } };
-  const spin = () => run(async () => {
-    await api('/api/admin/lot-spin', { planetId: p.id, tierId: t.id });
-    const s = await api('/api/state');
-    await refresh(s);
-    if (s.wheel) showWheel(s.wheel);
-  });
+  const spin = () => run(() => spinLot(p, t));
   const reset = () => run(async () => {
     if (!confirm('Déverrouiller ce lot ? Le gagnant actuel (' + (lot.winnerReal || lot.winnerName) + ') est annulé et la roue pourra être relancée.')) return;
     await api('/api/admin/lot-reset', { planetId: p.id, tierId: t.id });
@@ -165,7 +186,7 @@ function lotActions(p, t, lot) {
   return h('div', { class: 'lotbar' },
     lot.drawn
       ? [h('span', {}, '❖ Lot tiré : ', h('b', {}, (lot.winnerReal || lot.winnerName)), ' (' + lot.winnerName + ')'), h('button', { type: 'button', onclick: spin }, 'Montrer la roue'), h('button', { type: 'button', onclick: reset, title: 'Annule le tirage : le prochain lancement tirera de nouveau' }, 'Déverrouiller')]
-      : [h('span', {}, '❖ ' + lot.participants + ' participant' + (lot.participants > 1 ? 's' : '') + ' sur la roue'), h('button', { type: 'button', class: 'go', onclick: spin, disabled: lot.participants < 1 }, '🎡 Lancer la roue')],
+      : [h('span', {}, '❖ ' + lot.participants + ' participant' + (lot.participants > 1 ? 's' : '') + ' sur la roue'), h('button', { type: 'button', onclick: () => showParticipants(p, t, lot) }, '👥 Participants'), h('button', { type: 'button', class: 'go', onclick: spin, disabled: lot.participants < 1 }, '🎡 Lancer la roue')],
     note);
 }
 let wheelAnim = 0;
@@ -318,7 +339,7 @@ function render(s) {
       const st = live[t.id], lot = lots[t.id];
       if (st?.winnerSide === 'loyalist') byLy++; else if (st?.winnerSide === 'renegade') byRn++;
       const tag = !st?.unlocked ? 'lost' : st.winnerSide ? 'won ' + SIDEC[st.winnerSide] : 'won open';
-      const lotNode = lot ? h('span', { class: 'lot' }, !lot.unlocked ? '❖ lot non débloqué' : lot.drawn ? '❖ lot tiré : ' + (lot.winnerReal || lot.winnerName) : '❖ lot à tirer (' + lot.participants + ' participant' + (lot.participants > 1 ? 's' : '') + ')') : null;
+      const lotNode = lotLink(p, t, lot);
       el.append(h('details', { class: 'tier', 'data-key': 't:' + t.id, 'data-tag': tag + (lot ? ' lot' : '') },
         h('summary', {}, h('span', { class: 'thr' }, t.threshold), h('b', {}, t.label), ' ' + (t.title || ''), ...campBadges(t, st, total[p.id + '-loyalist'] ?? 0, total[p.id + '-renegade'] ?? 0), lotNode),
         h('div', { class: 'body' }, lotActions(p, t, lot), readerOf(p, t, lot))));

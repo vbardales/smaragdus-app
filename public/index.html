@@ -929,34 +929,46 @@ updateDaylight(); setInterval(updateDaylight, 60_000);
 
 // campaign log: the admin can filter it by text (also on player names) and by kind
 let logQuery = '', logScope = '', logUi = null, injectUi = null, injectSig = '';
-// admin: a line under the register to apply an investment as if it had been made at a given hour
+// admin: lines of text under the register, written like the generated ones ("#12 · 08:41:43 Nom → Monde · Camp : +6", "−6" for points against).
+// Several lines can be pasted: the investments are applied in the order of their numbers, each as if it had just happened at its hour; the other lines
+// (transmissions received, configuration, first contact...) are consequences and are ignored.
 function fillInject() {
   const isAdmin = state.role === 'admin';
   if (!isAdmin) { injectUi?.classList.add('hide'); return; }
-  const gauges = state.targets.filter((t) => t.kind === 'gauge'), sig = state.players.map((p) => p.id).join() + gauges.length;
   if (!injectUi) {
-    injectUi = h('div', { class: 'row tools', style: 'margin-top:8px' });
+    const box = h('textarea', { rows: 2, placeholder: 'Coller une ou plusieurs lignes du registre : #12 · 08:41:43 Nom → Monde · Camp : +6   (− pour détruire)', style: 'flex:1;min-width:260px;font:12px monospace' });
+    const note = h('span', { class: 'dim' });
+    const norm = (x) => x.trim().toLowerCase();
+    const parse = (raw) => {
+      let text = raw.trim(), n = null, at = null;
+      const hn = /^#(\d+)\s*[·.]?\s*/.exec(text); if (hn) { n = +hn[1]; text = text.slice(hn[0].length); }
+      const tm = /^(\d{1,2}):(\d{2})(?::(\d{2}))?\s+/.exec(text);
+      if (tm) { const d = new Date(); d.setHours(+tm[1], +tm[2], +(tm[3] || 0), 0); if (d.getTime() > Date.now() + 60_000) d.setDate(d.getDate() - 1); at = d.getTime(); text = text.slice(tm[0].length); }
+      const m = /^(.+?)\s*(?:→|->)\s*(.+?)\s*:\s*([+\-−–])\s*(\d+)/.exec(text);
+      return m ? { n, at, who: m[1], tgt: m[2], neg: m[3] !== '+', amount: +m[4], raw } : null;
+    };
+    const go = h('button', { type: 'button', onclick: async () => {
+      const lines = box.value.split('\n').map((l) => l.trim()).filter(Boolean), ops = lines.map(parse).filter(Boolean);
+      if (!ops.length) { note.textContent = 'Aucune ligne d’investissement reconnue (format : Nom → Monde · Camp : +6).'; return; }
+      if (ops.every((o) => o.n !== null)) ops.sort((a, b) => a.n - b.n);
+      if (!confirm('Appliquer ' + ops.length + ' ligne' + (ops.length > 1 ? 's' : '') + ' (' + (lines.length - ops.length) + ' ignorée' + (lines.length - ops.length > 1 ? 's' : '') + ') ?')) return;
+      go.disabled = true; let done = 0; const errors = [];
+      for (const o of ops) {
+        const who = state.players.filter((p) => norm(p.name) === norm(o.who) || norm(p.fluffName || '') === norm(o.who)), tgt = state.targets.filter((t) => t.kind === 'gauge' && norm(t.name) === norm(o.tgt));
+        if (who.length !== 1 || tgt.length !== 1) { errors.push((who.length !== 1 ? 'joueur ' + o.who : 'cible ' + o.tgt) + ' ?'); continue; }
+        try { await api('POST', '/api/admin/inject', { playerId: who[0].id, targetId: tgt[0].id, amount: o.amount, against: o.neg, ...(o.at ? { at: o.at } : {}) }); done++; }
+        catch (e) { errors.push(o.who + ' : ' + e.message); }
+      }
+      note.textContent = done + ' ligne(s) appliquée(s)' + (errors.length ? ', ' + errors.length + ' en échec : ' + errors.slice(0, 3).join(' ; ') + (errors.length > 3 ? '…' : '') : ' ✓');
+      if (!errors.length) box.value = '';
+      go.disabled = false; await refresh();
+    } }, 'Appliquer');
+    injectUi = h('div', { class: 'row tools', style: 'margin-top:8px;align-items:flex-start' }, box, go, note);
     $('#log').after(injectUi);
   }
   injectUi.classList.remove('hide');
-  if (sig === injectSig) return;
-  injectSig = sig;
-  const who = h('select', {}, state.players.map((p) => h('option', { value: p.id }, p.name)));
-  const tgt = h('select', {}, gauges.map((t) => h('option', { value: t.id }, t.name)));
-  const amt = h('input', { type: 'number', min: 1, step: 1, value: '1', style: 'width:70px', title: 'Points' });
-  const neg = h('input', { type: 'checkbox' });
-  const hour = h('input', { type: 'time', title: 'Heure du jour (vide : maintenant)' });
-  const note = h('span', { class: 'dim' });
-  const go = h('button', { type: 'button', onclick: async () => {
-    let at; if (hour.value) { const [hh, mm] = hour.value.split(':').map(Number), d = new Date(); d.setHours(hh, mm, 0, 0); at = d.getTime(); }
-    if (!confirm('Appliquer cette ligne' + (hour.value ? ' à ' + hour.value : '') + ' ?')) return;
-    go.disabled = true;
-    try { await api('POST', '/api/admin/inject', { playerId: who.value, targetId: tgt.value, amount: Number(amt.value), against: neg.checked, ...(at ? { at } : {}) }); note.textContent = 'Ligne appliquée ✓'; await refresh(); }
-    catch (e) { note.textContent = e.message; }
-    go.disabled = false;
-  } }, 'Injecter');
-  injectUi.replaceChildren(who, tgt, amt, h('label', { class: 'dim', title: 'Points contre l’autre camp (pouvoir de légion)' }, neg, ' contre'), hour, go, note);
 }
+
 function fillLog() {
   const isAdmin = state.role === 'admin';
   fillInject();

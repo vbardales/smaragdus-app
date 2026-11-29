@@ -1333,6 +1333,7 @@ function investRow(t, sel) {
     if (keepNeg) camp.value = 'neg:' + w;
     else if (g === 'loyalist' || g === 'renegade') camp.value = g;
     camp.disabled = !w && (g === 'loyalist' || g === 'renegade');
+    for (const o of camp.querySelectorAll('option')) { const own = !o.value.startsWith('neg:') && (g === 'loyalist' || g === 'renegade') && o.value !== g; o.disabled = own; o.hidden = own; } // a player tied to one camp cannot put points on the other one
   };
   sel?.addEventListener('change', syncCamp); syncCamp();
   const amt = h('input', { type: 'number', min: 1, step: 1, value: lastAmount });

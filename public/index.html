@@ -1369,6 +1369,8 @@ function checkWheel(st) {
   if (fresh && key !== lastWheelKey && !document.querySelector('dialog.wheelshow[open]')) { lastWheelKey = key; showWheel(w, true); }
 }
 // the lots, for the admin: launch the wheel, show it again, unlock a lot
+// the name of a lot, for the admin: the first line of its text, without "(lot pour un seul joueur, tiré au sort)" nor the dotation
+const lotName = (text) => String(text || '').split('\n')[0].replace(/\s*\(\s*lot pour un seul joueur[^)]*\)\s*$/i, '').trim();
 function lotsDialog() {
   const dlg = h('dialog', { class: 'wheeldlg' }, h('h2', {}, 'Lots à attribuer'));
   const list = state.lots || [];
@@ -1376,7 +1378,7 @@ function lotsDialog() {
   for (const l of list) {
     const name = `${l.planetName}, palier ${l.threshold}`;
     dlg.append(h('div', { class: 'lotrow' + (l.unlocked ? '' : ' off') },
-      h('span', {}, h('b', {}, name), ' : ', l.prize.replace(/\s*\(.*$/, ''), h('br'), h('span', { class: 'dim' }, !l.unlocked ? 'pas encore débloqué' : l.drawn ? `tiré : ${l.winnerName}` : `${l.participants} participant${l.participants > 1 ? 's' : ''}`)),
+      h('span', {}, h('b', {}, name), ' : ', lotName(l.prize), h('br'), h('span', { class: 'dim' }, !l.unlocked ? 'pas encore débloqué' : l.drawn ? `tiré : ${l.winnerName}` : `${l.participants} participant${l.participants > 1 ? 's' : ''}`)),
       h('span', {}, l.unlocked ? h('button', { onclick: async () => { dlg.close(); await act('POST', '/api/admin/lot-spin', { planetId: l.planetId, tierId: l.tierId }); } }, l.drawn ? 'Montrer la roue' : '🎡 Lancer la roue') : null, ' ',
         l.drawn ? h('button', { title: 'Annule le tirage : le prochain lancement tirera de nouveau', onclick: () => confirm(`Déverrouiller ce lot (${name}) ? Le gagnant actuel (${l.winnerName}) est annulé et la roue pourra être relancée.`) && act('POST', '/api/admin/lot-reset', { planetId: l.planetId, tierId: l.tierId }).then(() => dlg.close()) }, 'Déverrouiller') : null)));
   }
@@ -1443,7 +1445,7 @@ function tierBlocks(t) {
     h('b', {}, isAdmin ? `${p.threshold} : ${p.label}` : p.label), p.unlocked ? h('span', { class: 'dim' }, p.winnerSide ? [' · franchi par les ', campName(p.winnerSide)] : ' · ✦ jalon franchi') : null,
     isAdmin && p.title ? h('div', { class: 'dim' }, p.title) : null,
     isAdmin && !p.unlocked ? h('div', { class: 'dim' }, campName('loyalist'), ` ${L}/${p.threshold} · `, campName('renegade'), ` ${R}/${p.threshold}`) : null,
-    isAdmin && p.prize ? h('div', { class: 'dim' }, `Lot : ${p.prize}${p.winnerName ? ` → ${p.winnerName}` : ' (tirage à venir)'}`) : null,
+    isAdmin && p.prize ? h('div', { class: 'dim' }, `Lot : ${lotName(p.prize)}${p.winnerName ? ` → ${p.winnerName}` : ''}`) : null,
     !isAdmin && p.hasPrize ? h('div', { class: 'dim' }, p.winnerName ? `Dotation tirée au sort : ${p.winnerName}` : 'Une dotation est en jeu') : null,
     mail >= 0 ? h('div', { class: 'dim' }, 'Ouvrir les documents reçus ›') : null); }),
   ];

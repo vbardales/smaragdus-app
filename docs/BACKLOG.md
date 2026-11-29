@@ -71,7 +71,7 @@ Last update: 2026-11-29.
 
 ## Fleet on the map (owner feedback)
 
-- [x] Ships smaller (arrow 5.5 px, sprite 15 px instead of 7 / 26 px).
+- [x] Ships use 15 px sprites; remove triangle-shaped ship markers and fallbacks. Idle ships use blue-tinted sprites; missing assets stay invisible until loaded. Implemented locally in `public/index.html`; verify on the live map.
 - [x] Ships in the colours of the legions present on the planet (livery table in the page; the camp colour if no legion is known). Sprites, when supplied, keep the camp colours.
 - [x] Ships follow the full elliptical orbital lane around Smaragdus for their planet; they stay outside the sun and orient to their actual direction of travel.
 - [x] Planet discs occlude far-side ships and near-side ships pass in front; orbit tracks no longer use straight patrol routes that can cut across the sun.
@@ -80,6 +80,7 @@ Last update: 2026-11-29.
 - [x] Much slower: one orbit takes 50 to 140 s (was 5 to 10 s); idle ships take 70 s and more to cross the map.
 - [x] The lonely oversized banner: flags are now planted on the planet (9 px, sprites 13 px) instead of floating 38 px above it.
 - [x] Ambient orbital speed remains slow (210 to 510 s per turn); idle ships use the same safe orbital lanes. Pods fall in 9 to 14 s and leave every 7 to 16 s.
+- [x] Keep ship orbit phase stable when live data redraws the fleet; move orbit sprites with compositor translations instead of resetting their CSS position each frame. Implemented locally; verify perceived smoothness on the live map.
 - [ ] Check the speed and size by eye on the live site, tune `--t` and sizes if needed.
 - [x] Drop pods much smaller (2.4 px plain shape, 5 px sprite, short fall, small flash) to match the ship scale.
 - [x] Drop pods now leave an orbiting ship (script-driven, every 2.5-7 s, at most 4 at once) and fall on the planet with a flash; none under reduced motion or when animations are hidden.
@@ -87,7 +88,12 @@ Last update: 2026-11-29.
 - [x] Sprites of `public/img/units/` (10 files) and faction symbols of `public/img/armies/` (21 files) committed so they ship on deploy.
 - [x] Tier markers (banner / tank / flyer / titan) shown on the planet portrait of the cards; the veil behind the texts now hugs the text (fit-content).
 - [x] Eight micro-map unit sprites generated at `public/img/units/micro-map/` (squad, tank, gunship, artillery, bunker, drop pod, titan, relay).
+- [ ] Printed chart telemetry: animated augur waveform now stays in the chart strip below the Adeptus Astra Telepathica headings; binary readouts, lower-right radar sweep and station beacons remain subtle overlays. Check alignment on live desktop/mobile.
+- [ ] Zoomed planet view: show only the agreed large forms (buildings, tanks, Titans and large aircraft); the Titan silhouette cross-fades to its detailed sprite between zoom 3.5 and 4.5. Implemented locally in `public/index.html`; check scale, overlap and tint on the live map.
+- [ ] Heraldic legion marks: existing symbols in `public/img/armies/` fade onto orbital ships and large ground sprites as the map zooms. Implemented locally in `public/index.html`; check insignia size and readability on the live map.
 - [ ] Place micro-map sprites at 8–12 px in stable, sparse positions; review clutter and legibility on the live map.
+- [ ] Calibrate miniature-derived unit sizing for each map zoom; start by checking an approximately 1/50 reduction from tabletop presentation, then tune for silhouette readability.
+- [ ] Before adding terrain art to the system map, classify each feature as orbital-visible, planet-zoom-only or ground-scene-only, based on scale, world, atmosphere, lighting and view.
 - [x] Planet bodies orbit around Smaragdus (orbital motion, not axial spin), with the agreed 1–3 h periods and one shared direction. Draco is outermost and slowest (3 h), not retrograde by default. A clean map background and separate globe layers keep the moving planets, hit targets, labels, gauges and ground markers aligned. Labels avoid collisions, stay over planet discs and inside the map; disabling motion restores configured home coordinates. See `docs/PLANET-ORBITS.md`.
 - [x] Orbit reflow: resizing the observer map rescales globe layers in place instead of rebuilding them at their home coordinates; returning to a visible tab re-synchronizes positions.
 

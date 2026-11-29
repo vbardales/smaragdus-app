@@ -100,6 +100,8 @@ Negative: text, markings, shadow, 3D render, multiple colours, background, star 
 
 Variants: "a small renegade frigate with a ram prow", "a small renegade cruiser with a long dorsal spine", "a small renegade battleship with a broad armoured prow".
 
+The user-supplied fleet references include both clean Imperial/Mechanicum hulls and visibly corrupted Chaos ships. Keep the existing generic renegade sprite brief clean as written; for any future Chaos-specific set, use the supplied jagged, spined and asymmetrical profiles instead of applying only a red recolour. At the current tiny map size, keep these differences in the outer silhouette.
+
 ### Ships in transit (neutral, for the players who still hold points to invest)
 
 ```
@@ -217,3 +219,22 @@ Eight small transparent map sprites live in `public/img/units/micro-map/`. They 
 | `relay.webp` | fortified command and communications relay |
 
 Generation brief: eight separate objects in a 4×2 transparent grid; consistent grimdark Horus Heresy miniature style, muted ivory steel and aged brass, bold silhouettes, no scenery, labels, grid lines or borders. They are assets only; stable placement and map rendering remain to be wired and reviewed.
+
+## Visual references supplied by Virginie
+
+Use the supplied *Epic*, *Adeptus Titanicus* and *Aeronautica Imperialis* model images as silhouette and proportion references when creating or revising map units.
+
+- **Orbital fleets:** the ship references cover Imperial Navy gothic hulls (Apocalypse, Retribution, Emperor, Mars, Lunar, Falchion and Sword classes, among others), Space Marine vessels (Battle Barge, Strike Cruiser, Gladius and Nova frigates), Mechanicum ships, Chaos warships and support craft such as transports, carriers and a star fort. Preserve the different hull profiles and faction character; do not reduce every fleet to one hull with a recolour.
+- **Mechanicum and engines of war:** Skitarii Battle-Pilgrym and Marshal, Vultarax, Myrmidon Destructors and Secutors, Ursarax, Thallax Cohort, Servo-Automata, Scyllax Guardian, Triaros, Karacnos, Krios and Krios Venator, Macrocarid Explorer, plus Tennebrax Archer, Errax Butcher, Scintillax Cyclops, Serperos Overlord, Harpax, Castellax, Thanatar, Domitar and Vorax robots, Warhound and Dire Wolf Titans, and the Styrix, Magaera, Asterius and Atropos Knights. The *Epic* catalogue adds the Imperator and Warmonger, Warlord/Reaver/Warhound Titan designs, Ordinatus Armageddon, Golgotha and Mars, and Knight Paladins; it also shows Knight Crusaders, Errants, Lancers and Wardens. The newer references add Ordinatus Ulator, Sagittar and Aktaeus. Use the Epic miniatures to compare silhouettes and variants; their tabletop size is a separate scale reference and should not be treated as the approximate 1/50 estimate for the larger miniatures.
+- **Titan scale:** the references distinguish Warhound, Reaver, Warlord, Psi-Titan, Warmaster, Iconoclast, Warbringer Nemesis and Dire Wolf Heavy Scout silhouettes. Keep Knights (Lancer, Crusader, Errant, Warden, Questoris, Cerastus, Acheron, Castigator, Porphyrion, Magaera, Styrix, Asterius, Moirax, Helverin and Warglaive) visibly smaller than battle Titans; Armigers are smaller than full Knights.
+- **Imperial and Solar Auxilia forces:** Leman Russ variants, Basilisk, Malcador and Baneblade family vehicles, Arvus Lighter, Hydra batteries, sentries, missile silos, bunkers and infantry.
+- **Legiones Astartes:** Xiphon, Storm Eagle, Fire Raptor, Thunderhawk, Ares Gunship, dreadnoughts, legionaries, Terminators, drop pods, Land Raider, Rhino, Kratos, Spartan and Sicaran vehicles.
+- **Horus Heresy Astartes:** the supplied miniatures show standard Legion Marines and equipment, including Mk II–VII armour, Cataphractii/Saturnine Terminators, Breachers, Assault and Despoiler squads, Praetors, Apothecaries, Contemptor/Leviathan/Deredeo Dreadnoughts and Legion armour. Treat these as 30K Legion references, not as Chaos-corrupted Marine designs. If a Chaos-specific Marine is requested, use a separate explicit reference and keep its corruption level appropriate to the chosen era and Legion.
+- The green aircraft examples are useful for Sons of Horus livery: dark green armour with restrained red panels.
+- **Battlefield terrain:** use the *Civitas Warzone* boards, *Manufactorum* / Forge World pieces, Imperial battlefield features and *Civitas Imperialis* Administratum buildings as references for dense industrial plates, modular machinery, gothic city blocks and varied building heights. Other supplied sets include Kill Team environments (Bheta-Decima, Volkus, Gallowdark, Shadowvaults, Gallowfall, Soulschackle, Octarius), bunkers, stockades, landing pads, auspex/vox installations, barricades, ruins, woods, Tyranid terrain and Chaos battlefields. Keep terrain separate from unit sprites and omit display-board edges unless the scene specifically calls for a board.
+
+**Visibility by view:** decide separately for each terrain piece or feature whether it belongs on the system map, the planet zoom, or only a ground-level scene. Record that scope with the asset. Do not assume a tabletop-sized building is visible from orbit; consider its real-world scale, the planet's atmosphere, lighting and the map's zoom before showing it.
+
+**Miniature-to-map scale:** use tabletop photographs to learn silhouettes, weapons and faction livery, not as literal pixel sizes. Virginie's initial estimate applies to Mechanicum and other miniature-derived units alike: begin by checking an object at roughly 1/50 of its tabletop presentation, then calibrate separately at system-map, planet-zoom and ground-scene views so key silhouettes remain legible.
+
+Translate each miniature's recognizable outline and equipment into the requested map view (top-down for orbital ships and small ground markers, readable three-quarter/front view for planet-card rewards). Leave out flight stands, display bases, catalog labels and photo backgrounds. At micro-map scale (about 8–12 px), prioritize the aircraft or vehicle silhouette over fine surface detail; use larger zoomed views when the unit's distinguishing weapons or limbs need to read.

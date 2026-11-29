@@ -1308,16 +1308,16 @@
   "nature": "",
   "tiers": [
    {
-    "id": "leo-0",
+    "id": "leo-0b",
     "threshold": 1,
-    "label": "Rapport de la Flotte de Reconnaissance",
-    "title": "Dossier de Reconnaissance",
+    "label": "Premier contact",
+    "title": "Fragment Vox Récupéré (Canal 44-Thêta)",
     "docs": [
      {
-      "id": "leo-0-d0",
+      "id": "leo-0b-d0",
       "type": "fluff",
       "title": "",
-      "text": "PIÈCE JOINTE : relevé auspex de l'Avant-Garde, secteur des crêtes orientales.\n\nLes vents solaires saturent nos instruments et rendent toute progression à découvert dangereuse. Sous la poussière brûlante, nous avons repéré plusieurs pylônes anciens, tous orientés vers la même vallée. Ils semblent hors service, mais un signal régulier pulse sous la roche. Demande autorisation de descendre à la prochaine accalmie coronale.",
+      "text": "PIÈCE JOINTE : enregistrement récupéré sur une balise de secours, bande endommagée.\n\nÉCLAIREUR-SEPT : Les pylônes ne sont pas de simples ruines. L'auspex capte un cycle sous la vallée… un transpondeur, peut-être. Il pulse toutes les dix secondes.\n\nORBITE : Identifiez la signature et décrochez avant la prochaine éruption.\n\n[Parasite solaire : liaison rompue]",
       "url": "",
       "caption": "",
       "template": "standard",
@@ -1326,7 +1326,7 @@
       "rule": ""
      },
      {
-      "id": "leo-0-d1",
+      "id": "leo-0b-dimg",
       "type": "image",
       "title": "",
       "text": "",
@@ -1338,32 +1338,10 @@
       "rule": ""
      },
      {
-      "id": "leo-0-d2",
+      "id": "leo-0b-dcl",
       "type": "reclass",
       "title": "",
       "text": "Monde hostile (type δτ)",
-      "url": "",
-      "caption": "",
-      "template": "standard",
-      "audience": "camp",
-      "cssClass": "",
-      "rule": ""
-     }
-    ],
-    "teaser": "",
-    "shared": true
-   },
-   {
-    "id": "leo-0b",
-    "threshold": 1,
-    "label": "Premier contact",
-    "title": "Fragment Vox Récupéré (Canal 44-Thêta)",
-    "docs": [
-     {
-      "id": "leo-0b-d0",
-      "type": "fluff",
-      "title": "",
-      "text": "PIÈCE JOINTE : enregistrement récupéré sur une balise de secours, bande endommagée.\n\nÉCLAIREUR-SEPT : Les pylônes ne sont pas de simples ruines. L'auspex capte un cycle sous la vallée… un transpondeur, peut-être. Il pulse toutes les dix secondes.\n\nORBITE : Identifiez la signature et décrochez avant la prochaine éruption.\n\n[Parasite solaire : liaison rompue]",
       "url": "",
       "caption": "",
       "template": "standard",

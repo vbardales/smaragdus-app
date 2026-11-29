@@ -661,7 +661,7 @@ function docsOf(pa) {
   const out = [];
   if (str(pa.fluff).trim()) out.push({ ...blank, type: 'fluff', text: str(pa.fluff), template: templateOf(pa.template) });
   for (const u of pa.images || []) if (str(u).trim()) out.push({ ...blank, type: 'image', url: str(u) });
-  if (str(pa.rules).trim()) out.push({ ...blank, type: 'rule', title: 'Doctrine acquise', text: str(pa.rules) });
+  if (str(pa.rules).trim()) out.push({ ...blank, type: 'rule', title: 'Bonus', text: str(pa.rules) });
   if (str(pa.prize).trim()) out.push({ ...blank, type: 'prize', text: str(pa.prize) });
   if (str(pa.nature).trim()) out.push({ ...blank, type: 'reclass', text: str(pa.nature) });
   return out.map((d, i) => ({ ...d, audience: audienceOf(d.audience, d.type, hasPrize), id: `${pa.id}-d${i}` }));

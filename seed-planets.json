@@ -166,7 +166,7 @@
      {
       "id": "grus-3-d1",
       "type": "rule",
-      "title": "Doctrine acquise",
+      "title": "Bonus",
       "text": "Les tests d’aptitude effectués sur les indigènes se sont révélés très prometteur. Une fois correctement canalisée, leur agressivité est un atout en combat.",
       "url": "",
       "caption": "",
@@ -327,7 +327,7 @@
      {
       "id": "phoenix-1-d3",
       "type": "rule",
-      "title": "Doctrine acquise",
+      "title": "Bonus",
       "text": "Je demande l'autorisation de mobiliser un Apothicaire pour rechercher un laboratoire génétique sur Phoenix. Un environnement aussi peu pollué permettrait d'étudier les implants transhumains sans les variables propres aux mondes industriels. Les coordonnées du site restent à établir ; je requiers l'appui de confrères spécialisés.",
       "url": "",
       "caption": "",
@@ -431,7 +431,7 @@
      {
       "id": "phoenix-3-d1",
       "type": "rule",
-      "title": "Doctrine acquise",
+      "title": "Bonus",
       "text": "Les essais sur le lobe ont échoué. Les sujets n'ont pas supporté la maturation accélérée. Pourtant, les données sur les implants de phase III restent prometteuses. Je demande l'assistance de mes pairs avant de reprendre les expériences. Aucun nouvel essai ne devra être lancé sans autorisation.",
       "url": "",
       "caption": "",
@@ -575,22 +575,10 @@
       "rule": ""
      },
      {
-      "id": "scorpius-2-d1",
-      "type": "rule",
-      "title": "Doctrine acquise",
-      "text": "Une caisse contient une grenade vortex, matériel dont la détention est proscrite par décret impérial. Les scellés ont été rompus de l'intérieur. Le Magos demande que l'arme soit isolée et que l'inventaire reste classifié.",
-      "url": "",
-      "caption": "",
-      "template": "standard",
-      "audience": "contrib",
-      "cssClass": "",
-      "rule": "Dotation : le gagnant du lot disposera de Grenades Vortex dans la suite de la campagne. Les détails lui sont remis en main propre par les organisateurs."
-     },
-     {
       "id": "scorpius-2-d2",
       "type": "prize",
       "title": "",
-      "text": "Des Grenades Vortex (lot pour un seul joueur, tiré au sort)",
+      "text": "Des Grenades Vortex (lot pour un seul joueur, tiré au sort)\n\nUne caisse contient une grenade vortex, matériel dont la détention est proscrite par décret impérial. Les scellés ont été rompus de l'intérieur. Le Magos demande que l'arme soit isolée et que l'inventaire reste classifié.\n\nDotation : le gagnant du lot disposera de Grenades Vortex dans la suite de la campagne. Les détails lui sont remis en main propre par les organisateurs.",
       "url": "",
       "caption": "",
       "template": "standard",
@@ -771,7 +759,7 @@
      {
       "id": "cancer-1-d1",
       "type": "rule",
-      "title": "Doctrine acquise",
+      "title": "Bonus",
       "text": "Bonus Legions Imperialis (Baie de Chargement de véhicules super-lourds). Bonus aéronefs (pas de malus au jet de Réserves dus aux Affectations de Combat successives)",
       "url": "",
       "caption": "",
@@ -829,20 +817,20 @@
      {
       "id": "cancer-2-d2",
       "type": "rule",
-      "title": "Doctrine acquise",
+      "title": "Bonus",
       "text": "Le Land Speeder Tempest est jouable (dans un hangar).",
       "url": "",
       "caption": "",
       "template": "standard",
       "audience": "contrib",
       "cssClass": "",
-      "rule": "Dotation : le gagnant du lot pourra jouer le Land Speeder Tempest dans la suite de la campagne. Les plans et détails lui sont remis en main propre par les organisateurs."
+      "rule": ""
      },
      {
       "id": "cancer-2-d3",
       "type": "prize",
       "title": "",
-      "text": "Blueprint du Land Speeder Tempest, puis Land Speeder Tempest (lot pour un seul joueur, tiré au sort)",
+      "text": "Blueprint du Land Speeder Tempest, puis Land Speeder Tempest (lot pour un seul joueur, tiré au sort)\n\nDotation : le gagnant du lot pourra jouer le Land Speeder Tempest dans la suite de la campagne. Les plans et détails lui sont remis en main propre par les organisateurs.",
       "url": "",
       "caption": "",
       "template": "standard",
@@ -907,22 +895,10 @@
       "rule": ""
      },
      {
-      "id": "cancer-4-d2",
-      "type": "rule",
-      "title": "Doctrine acquise",
-      "text": "Un Stormraven est encore suspendu dans ses berceaux. Le sas est soudé et la coque tordue, mais l'appareil paraît récupérable. Son journal s'arrête sur un ordre de décollage qui ne figure pas dans les chronologies de flotte consultées.",
-      "url": "",
-      "caption": "",
-      "template": "standard",
-      "audience": "contrib",
-      "cssClass": "",
-      "rule": "Dotation : le gagnant du lot pourra jouer le Stormraven dans la suite de la campagne. Les plans et détails lui sont remis en main propre par les organisateurs."
-     },
-     {
       "id": "cancer-4-d3",
       "type": "prize",
       "title": "",
-      "text": "Un Stormraven (lot pour un seul joueur, tiré au sort)",
+      "text": "Un Stormraven (lot pour un seul joueur, tiré au sort)\n\nDotation : le gagnant du lot pourra jouer le Stormraven dans la suite de la campagne. Les plans et détails lui sont remis en main propre par les organisateurs.",
       "url": "",
       "caption": "",
       "template": "standard",
@@ -998,22 +974,10 @@
       "rule": ""
      },
      {
-      "id": "unicornis-1-d2",
-      "type": "rule",
-      "title": "Doctrine acquise",
-      "text": "Les plans d'un prototype lourd sont complets, mais les notes d'atelier signalent des problèmes de rendement et de maintenance. Un annotateur a ajouté : « L'idée est viable ; la machine, pas encore. »",
-      "url": "",
-      "caption": "",
-      "template": "standard",
-      "audience": "contrib",
-      "cssClass": "",
-      "rule": "Dotation : le gagnant du lot pourra jouer le Repulsor dans la suite de la campagne. Les plans et détails lui sont remis en main propre par les organisateurs."
-     },
-     {
       "id": "unicornis-1-d3",
       "type": "prize",
       "title": "",
-      "text": "Un Repulsor (lot pour un seul joueur, tiré au sort)",
+      "text": "Un Repulsor (lot pour un seul joueur, tiré au sort)\n\nDotation : le gagnant du lot pourra jouer le Repulsor dans la suite de la campagne. Les plans et détails lui sont remis en main propre par les organisateurs.",
       "url": "",
       "caption": "",
       "template": "standard",
@@ -1056,22 +1020,10 @@
       "rule": ""
      },
      {
-      "id": "unicornis-2-d2",
-      "type": "rule",
-      "title": "Doctrine acquise",
-      "text": "Les archives décrivent une variante du Predator destinée au transport et à l'appui-feu. Les avis des ingénieurs sont partagés : compromis utile pour les uns, véhicule inférieur aux modèles spécialisés pour les autres. Plusieurs exemplaires ont été construits, signe que le projet avait dépassé le stade des plans. Des clans humains féodaux occupent les vallées entre les complexes, vivant d'élevage et de cultures rudimentaires. Leurs anciens racontent que des chars dorment sous les steppes et se réveilleront si l'on ouvre les portes interdites.",
-      "url": "",
-      "caption": "",
-      "template": "standard",
-      "audience": "contrib",
-      "cssClass": "",
-      "rule": "Dotation : le gagnant du lot pourra jouer le Razorback dans la suite de la campagne. Les plans et détails lui sont remis en main propre par les organisateurs."
-     },
-     {
       "id": "unicornis-2-d3",
       "type": "prize",
       "title": "",
-      "text": "Un Razorback (lot pour un seul joueur, tiré au sort)",
+      "text": "Un Razorback (lot pour un seul joueur, tiré au sort)\n\nDotation : le gagnant du lot pourra jouer le Razorback dans la suite de la campagne. Les plans et détails lui sont remis en main propre par les organisateurs.",
       "url": "",
       "caption": "",
       "template": "standard",
@@ -1136,22 +1088,10 @@
       "rule": ""
      },
      {
-      "id": "unicornis-4-d1",
-      "type": "rule",
-      "title": "Doctrine acquise",
-      "text": "Le dossier décrit une variante d'assaut du Land Raider. Les concepteurs ont augmenté la capacité de transport en réduisant une partie de l'armement lourd ; des charges à fragmentation couvrent le débarquement par la trappe frontale. La fiche porte un sceau de validation, sans date de mise en service.",
-      "url": "",
-      "caption": "",
-      "template": "standard",
-      "audience": "contrib",
-      "cssClass": "",
-      "rule": "Dotation : le gagnant du lot pourra jouer le Land Raider Redeemer dans la suite de la campagne. Les plans et détails lui sont remis en main propre par les organisateurs."
-     },
-     {
       "id": "unicornis-4-d2",
       "type": "prize",
       "title": "",
-      "text": "Un Land Raider Redeemer (lot pour un seul joueur, tiré au sort)",
+      "text": "Un Land Raider Redeemer (lot pour un seul joueur, tiré au sort)\n\nDotation : le gagnant du lot pourra jouer le Land Raider Redeemer dans la suite de la campagne. Les plans et détails lui sont remis en main propre par les organisateurs.",
       "url": "",
       "caption": "",
       "template": "standard",
@@ -1371,80 +1311,252 @@
     "threshold": 1,
     "label": "Rapport de la Flotte de Reconnaissance",
     "title": "Dossier de Reconnaissance",
-    "shared": true,
-    "fluff": "PIÈCE JOINTE : relevé auspex de l'Avant-Garde, secteur des crêtes orientales.\n\nLes vents solaires saturent nos instruments et rendent toute progression à découvert dangereuse. Sous la poussière brûlante, nous avons repéré plusieurs pylônes anciens, tous orientés vers la même vallée. Ils semblent hors service, mais un signal régulier pulse sous la roche. Demande autorisation de descendre à la prochaine accalmie coronale.",
-    "images": [
-     "/img/leo-recon.jpg"
+    "docs": [
+     {
+      "id": "leo-0-d0",
+      "type": "fluff",
+      "title": "",
+      "text": "PIÈCE JOINTE : relevé auspex de l'Avant-Garde, secteur des crêtes orientales.\n\nLes vents solaires saturent nos instruments et rendent toute progression à découvert dangereuse. Sous la poussière brûlante, nous avons repéré plusieurs pylônes anciens, tous orientés vers la même vallée. Ils semblent hors service, mais un signal régulier pulse sous la roche. Demande autorisation de descendre à la prochaine accalmie coronale.",
+      "url": "",
+      "caption": "",
+      "template": "standard",
+      "audience": "camp",
+      "cssClass": "",
+      "rule": ""
+     },
+     {
+      "id": "leo-0-d1",
+      "type": "image",
+      "title": "",
+      "text": "",
+      "url": "/img/leo-recon.jpg",
+      "caption": "",
+      "template": "standard",
+      "audience": "camp",
+      "cssClass": "",
+      "rule": ""
+     },
+     {
+      "id": "leo-0-d2",
+      "type": "reclass",
+      "title": "",
+      "text": "Monde hostile (type δτ)",
+      "url": "",
+      "caption": "",
+      "template": "standard",
+      "audience": "camp",
+      "cssClass": "",
+      "rule": ""
+     }
     ],
-    "rules": "",
-    "nature": "Monde hostile (type δτ)",
-    "teaser": ""
+    "teaser": "",
+    "shared": true
    },
    {
     "id": "leo-0b",
     "threshold": 1,
     "label": "Premier contact",
     "title": "Fragment Vox Récupéré (Canal 44-Thêta)",
-    "shared": true,
-    "fluff": "PIÈCE JOINTE : enregistrement récupéré sur une balise de secours, bande endommagée.\n\nÉCLAIREUR-SEPT : Les pylônes ne sont pas de simples ruines. L'auspex capte un cycle sous la vallée… un transpondeur, peut-être. Il pulse toutes les dix secondes.\n\nORBITE : Identifiez la signature et décrochez avant la prochaine éruption.\n\n[Parasite solaire : liaison rompue]",
-    "images": [],
-    "rules": "",
-    "nature": "",
-    "teaser": ""
+    "docs": [
+     {
+      "id": "leo-0b-d0",
+      "type": "fluff",
+      "title": "",
+      "text": "PIÈCE JOINTE : enregistrement récupéré sur une balise de secours, bande endommagée.\n\nÉCLAIREUR-SEPT : Les pylônes ne sont pas de simples ruines. L'auspex capte un cycle sous la vallée… un transpondeur, peut-être. Il pulse toutes les dix secondes.\n\nORBITE : Identifiez la signature et décrochez avant la prochaine éruption.\n\n[Parasite solaire : liaison rompue]",
+      "url": "",
+      "caption": "",
+      "template": "standard",
+      "audience": "camp",
+      "cssClass": "",
+      "rule": ""
+     }
+    ],
+    "teaser": "",
+    "shared": true
    },
    {
     "id": "leo-1",
     "threshold": 45,
     "label": "Palier 1",
     "title": "Baraquement-Chapelle + Blue print armure Mk6",
-    "fluff": "PIÈCE JOINTE : rapport de fouille, secteur des pylônes ; plaques de données mises sous scellés.\n\nLe baraquement-chapelle était taillé dans le basalte. Les bannières ont brûlé et les insignes ont été martelés. Un coffre sous l'autel tactique a résisté aux vents : il contient les plans d'une armure Mk VI, ainsi que des annotations sur la discrétion des capteurs et les tempêtes ioniques.",
-    "images": [
-     "/img/leo-mk6.webp"
+    "docs": [
+     {
+      "id": "leo-1-d0",
+      "type": "fluff",
+      "title": "",
+      "text": "PIÈCE JOINTE : rapport de fouille, secteur des pylônes ; plaques de données mises sous scellés.\n\nLe baraquement-chapelle était taillé dans le basalte. Les bannières ont brûlé et les insignes ont été martelés. Un coffre sous l'autel tactique a résisté aux vents : il contient les plans d'une armure Mk VI, ainsi que des annotations sur la discrétion des capteurs et les tempêtes ioniques.",
+      "url": "",
+      "caption": "",
+      "template": "standard",
+      "audience": "camp",
+      "cssClass": "",
+      "rule": ""
+     },
+     {
+      "id": "leo-1-d1",
+      "type": "image",
+      "title": "",
+      "text": "",
+      "url": "/img/leo-mk6.webp",
+      "caption": "",
+      "template": "standard",
+      "audience": "camp",
+      "cssClass": "",
+      "rule": ""
+     },
+     {
+      "id": "leo-1-d3",
+      "type": "prize",
+      "title": "",
+      "text": "Le plan de l'armure Mk VI (lot pour un seul joueur, tiré au sort)\n\nDotation : le gagnant du lot pourra jouer l'armure Mk VI dans la suite de la campagne. Les plans et détails lui sont remis en main propre par les organisateurs.",
+      "url": "",
+      "caption": "",
+      "template": "standard",
+      "audience": "contrib",
+      "cssClass": "",
+      "rule": ""
+     }
     ],
-    "rules": "Dotation : le gagnant du lot pourra jouer l'armure Mk VI dans la suite de la campagne. Les plans et détails lui sont remis en main propre par les organisateurs.",
-    "nature": "",
     "teaser": "",
-    "prize": "Le plan de l'armure Mk VI (lot pour un seul joueur, tiré au sort)"
+    "shared": false
    },
    {
     "id": "leo-2",
     "threshold": 105,
     "label": "Palier 2",
     "title": "Armurerie + Blue print armure Mk7",
-    "fluff": "PIÈCE JOINTE : extraction des archives de l'armurerie souterraine ; authentification en cours.\n\nLes râteliers sont vides, mais les ateliers n'ont pas été pillés. Les schémas retrouvés décrivent une armure Mk VII, avec plastron renforcé et entretien simplifié en campagne. Aucun ordre de production correspondant n'apparaît dans les registres consultés.",
-    "images": [
-     "/img/leo-mk7.webp",
-     "/img/leo-components.webp"
+    "docs": [
+     {
+      "id": "leo-2-d0",
+      "type": "fluff",
+      "title": "",
+      "text": "PIÈCE JOINTE : extraction des archives de l'armurerie souterraine ; authentification en cours.\n\nLes râteliers sont vides, mais les ateliers n'ont pas été pillés. Les schémas retrouvés décrivent une armure Mk VII, avec plastron renforcé et entretien simplifié en campagne. Aucun ordre de production correspondant n'apparaît dans les registres consultés.",
+      "url": "",
+      "caption": "",
+      "template": "standard",
+      "audience": "camp",
+      "cssClass": "",
+      "rule": ""
+     },
+     {
+      "id": "leo-2-d1",
+      "type": "image",
+      "title": "",
+      "text": "",
+      "url": "/img/leo-mk7.webp",
+      "caption": "",
+      "template": "standard",
+      "audience": "camp",
+      "cssClass": "",
+      "rule": ""
+     },
+     {
+      "id": "leo-2-d2",
+      "type": "image",
+      "title": "",
+      "text": "",
+      "url": "/img/leo-components.webp",
+      "caption": "",
+      "template": "standard",
+      "audience": "camp",
+      "cssClass": "",
+      "rule": ""
+     },
+     {
+      "id": "leo-2-d4",
+      "type": "prize",
+      "title": "",
+      "text": "Le plan de l'armure Mk VII (lot pour un seul joueur, tiré au sort)\n\nDotation : le gagnant du lot pourra jouer l'armure Mk VII dans la suite de la campagne. Les plans et détails lui sont remis en main propre par les organisateurs.",
+      "url": "",
+      "caption": "",
+      "template": "standard",
+      "audience": "contrib",
+      "cssClass": "",
+      "rule": ""
+     }
     ],
-    "rules": "Dotation : le gagnant du lot pourra jouer l'armure Mk VII dans la suite de la campagne. Les plans et détails lui sont remis en main propre par les organisateurs.",
-    "nature": "",
     "teaser": "",
-    "prize": "Le plan de l'armure Mk VII (lot pour un seul joueur, tiré au sort)"
+    "shared": false
    },
    {
     "id": "leo-3",
     "threshold": 235,
     "label": "Palier 3",
     "title": "Artefact Sacré",
-    "fluff": "PIÈCE JOINTE : relevé d'anomalie du Magos-Observateur, chambre sous l'armurerie.\n\nLe socle central est brisé et la relique absente. À proximité, nos chronomètres ont reculé de douze secondes ; les parois portent des traces de vitrification depuis l'intérieur. Le Magos conclut que l'objet conservé ici précédait l'Imperium et demande que personne ne touche aux débris.",
-    "images": [],
-    "rules": "",
-    "nature": "",
-    "teaser": ""
+    "docs": [
+     {
+      "id": "leo-3-d0",
+      "type": "fluff",
+      "title": "",
+      "text": "PIÈCE JOINTE : relevé d'anomalie du Magos-Observateur, chambre sous l'armurerie.\n\nLe socle central est brisé et la relique absente. À proximité, nos chronomètres ont reculé de douze secondes ; les parois portent des traces de vitrification depuis l'intérieur. Le Magos conclut que l'objet conservé ici précédait l'Imperium et demande que personne ne touche aux débris.",
+      "url": "",
+      "caption": "",
+      "template": "standard",
+      "audience": "camp",
+      "cssClass": "",
+      "rule": ""
+     }
+    ],
+    "teaser": "",
+    "shared": false
    },
    {
     "id": "leo-4",
     "threshold": 430,
     "label": "Palier 4",
     "title": "Localisation de la Forteresse-Monastère",
-    "fluff": "PIÈCE JOINTE : rapport de l'escadrille de reconnaissance, canyon nord.\n\nVisuel confirmé : forteresse-monastère Astartes taillée dans la falaise. Les batteries automatisées sont actives. Nous avons dû rompre l'approche sous le feu des tourelles ; aucune identification de l'occupant n'a été possible. Coordonnées transmises au commandement.",
-    "images": [
-     "/img/leo-fortress.jpg",
-     "/img/evidence/leo-fortress-report-01.jpg"
+    "docs": [
+     {
+      "id": "leo-4-d0",
+      "type": "fluff",
+      "title": "",
+      "text": "PIÈCE JOINTE : rapport de l'escadrille de reconnaissance, canyon nord.\n\nVisuel confirmé : forteresse-monastère Astartes taillée dans la falaise. Les batteries automatisées sont actives. Nous avons dû rompre l'approche sous le feu des tourelles ; aucune identification de l'occupant n'a été possible. Coordonnées transmises au commandement.",
+      "url": "",
+      "caption": "",
+      "template": "standard",
+      "audience": "camp",
+      "cssClass": "",
+      "rule": ""
+     },
+     {
+      "id": "leo-4-d1",
+      "type": "image",
+      "title": "",
+      "text": "",
+      "url": "/img/leo-fortress.jpg",
+      "caption": "",
+      "template": "standard",
+      "audience": "camp",
+      "cssClass": "",
+      "rule": ""
+     },
+     {
+      "id": "leo-4-d2",
+      "type": "image",
+      "title": "",
+      "text": "",
+      "url": "/img/evidence/leo-fortress-report-01.jpg",
+      "caption": "",
+      "template": "standard",
+      "audience": "camp",
+      "cssClass": "",
+      "rule": ""
+     },
+     {
+      "id": "leo-4-d3",
+      "type": "reclass",
+      "title": "",
+      "text": "Monde-forteresse Astartes",
+      "url": "",
+      "caption": "",
+      "template": "standard",
+      "audience": "camp",
+      "cssClass": "",
+      "rule": ""
+     }
     ],
-    "rules": "",
-    "nature": "Monde-forteresse Astartes",
-    "teaser": ""
+    "teaser": "",
+    "shared": false
    }
   ],
   "fx": "solar",

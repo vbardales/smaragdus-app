@@ -1680,9 +1680,9 @@ function docNode(d, m) {
   const c = cls(d);
   if (d.type === 'fluff') return h('div', { class: 'fluff' + c }, fluffNodes(d.text, d.template === 'vox'));
   if (d.type === 'image') return h('figure', { class: 'docimg' + c }, h('a', { href: /^(\/|https?:\/\/)/.test(d.url) ? d.url : '#', target: '_blank' }, h('img', { src: d.url, alt: d.caption || '' })), d.caption ? h('figcaption', {}, d.caption) : null);
-  if (d.type === 'prize') return h('div', { class: 'box' + c }, h('b', {}, '❖ Dotation'), d.text ? h('div', {}, d.text) : null, h('div', { class: 'dim' }, m.won ? 'Attribuée à vous' : m.winnerName ? `Tirée au sort : ${m.winnerName}` : 'Tirage à venir'));
+  if (d.type === 'prize') return h('div', { class: 'box' + c }, h('b', {}, '❖ Dotation acquise'), d.text ? h('div', {}, d.text) : null, h('div', { class: 'dim' }, m.won ? 'Attribuée à vous' : m.winnerName ? `Tirée au sort : ${m.winnerName}` : 'Tirage à venir'));
   if (d.type === 'reclass') return h('div', { class: 'box' + c }, h('b', {}, 'Reclassement de la planète'), h('div', {}, d.text));
-  return h('div', { class: 'box' + c }, h('b', {}, d.title || 'Doctrine acquise'), d.rule ? h('div', {}, h('i', {}, d.rule)) : null, d.text ? h('div', {}, d.text) : null);
+  return h('div', { class: 'box' + c }, h('b', {}, d.title || 'Bonus'), d.rule ? h('div', {}, h('i', {}, d.rule)) : null, d.text ? h('div', {}, d.text) : null);
 }
 function openMail(i) {
   const list = state.inbox, m = list[i];

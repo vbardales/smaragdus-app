@@ -1015,6 +1015,12 @@ http.createServer(async (req, res) => {
       } else if (route === 'POST /api/admin/import-game') {
         const snap = structuredClone(S);
         try { importGame(b.game); } catch (e) { S = snap; throw e; }
+      } else if (route === 'GET /api/admin/help') { // the help of the Maître de Campagne: never part of the public page
+        return send(res, 200, { html: fs.readFileSync(path.join(DIR, 'help-admin', 'maitre.html'), 'utf8') });
+      } else if (req.method === 'GET' && /^\/api\/admin\/help-img\/[a-z0-9-]+\.jpg$/.test(url.pathname)) {
+        const f = path.join(DIR, 'help-admin', path.basename(url.pathname));
+        if (!fs.existsSync(f)) return send(res, 404, { error: 'Introuvable' });
+        res.writeHead(200, { 'Content-Type': 'image/jpeg', 'Cache-Control': 'private, max-age=3600' }); return res.end(fs.readFileSync(f));
       } else if (route === 'GET /api/admin/export') {
         return send(res, 200, exportGame());
       } else return send(res, 404, { error: 'Route inconnue' });

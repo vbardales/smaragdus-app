@@ -44,7 +44,7 @@ footer{text-align:center;color:var(--dim);font-size:13px;padding:20px 16px 40px;
   <a href="#principes">Principes</a>
   <a href="#observateur">Observateur</a>
   <a href="#joueur">Joueur</a>
-  <a href="#maitre">Maître de Campagne</a>
+  <a href="#maitre" id="tab-maitre" hidden>Maître de Campagne</a>
   <a href="#questions">Questions</a>
 </nav>
 <main>
@@ -110,44 +110,7 @@ footer{text-align:center;color:var(--dim);font-size:13px;padding:20px 16px 40px;
   <p>À la clôture, les investissements sont fermés. Un bouton « Lots » peut s’ouvrir : s’il y a une attribution, tous les joueurs concernés voient la roue tourner en direct sur leur écran.</p>
 </section>
 
-<section id="maitre">
-  <h2>Maître de Campagne</h2>
-  <p>On se connecte avec le mot de passe d’administration sur la page d’accueil.</p>
-  <figure><img src="/img/help/admin-accueil.jpg" alt="Vue du Maître de Campagne : carte et panneau Chroniques" loading="lazy"><figcaption>La vue du Maître de Campagne : la carte avec les scores, le panneau des chroniqueurs à droite, les actions dans l’en-tête.</figcaption></figure>
-  <h3>L’en-tête</h3>
-  <ul>
-    <li><b>Lots :</b> la liste des lots à attribuer. Chaque lot débloqué peut être tiré à la roue ; « Montrer la roue » rejoue le même résultat ; « Déverrouiller » annule un tirage (par exemple si le gagnant est exclu).</li>
-    <li><b>Fin de campagne :</b> ferme les investissements, affiche le bandeau, arrête les mouvements et ouvre la page des lots aux joueurs. « Rouvrir la campagne » annule tout.</li>
-    <li><b>Configuration :</b> le panneau d’édition, replié par défaut.</li>
-  </ul>
-  <h3>Les joueurs</h3>
-  <figure><img src="/img/help/admin-joueurs.jpg" alt="Tableau des joueurs avec leurs points et leurs actions" loading="lazy"><figcaption>Le tableau des joueurs (ici des joueurs fictifs) : points disponibles / total et actions par joueur.</figcaption></figure>
-  <ul>
-    <li><b>Filtre :</b> par nom, légion, faction, code ou adresse.</li>
-    <li><b>+pts :</b> ajoute des points au joueur (montant dans la case à gauche).</li>
-    <li><b>lien :</b> copie le lien personnel du joueur. <b>✉ mail</b> : l’envoie par mail (le bouton n’apparaît que si le joueur a une adresse).</li>
-    <li><b>⚠ pts :</b> corrige le total d’un joueur (jamais en dessous de ce qu’il a déjà investi).</li>
-    <li><b>Créer un joueur</b> et <b>×</b> : ajouter ou retirer un joueur.</li>
-  </ul>
-  <h3>Allouer pour un joueur</h3>
-  <p>Dans la fenêtre d’un monde, choisissez le joueur : son camp se verrouille s’il est lié à un camp, et reste libre pour un joueur non aligné.</p>
-  <h3>Chroniques</h3>
-  <ul>
-    <li><b>Notes :</b> écrivez ce que vous voyez sur le terrain. Les chroniqueurs l’ajoutent à leur contexte (les six dernières heures). Rien n’est affiché tel quel aux observateurs. Tapez <kbd>@</kbd> pour citer un joueur, une légion, une faction, un camp ou un monde.</li>
-    <li><b>Focus sur un sujet :</b> les chroniqueurs donnent leur avis sur un sujet précis.</li>
-    <li><b>Derniers commentaires :</b> chaque commentaire indique sa fiche et le numéro du registre auquel il répond ; ✕ le retire de la carte.</li>
-  </ul>
-  <h3>Configuration (panneau replié)</h3>
-  <ul>
-    <li><b>Factions et légions :</b> bonus (+25 % sur un monde) ou pouvoir de destruction passif.</li>
-    <li><b>Mondes et paliers :</b> seuils, titres, rapports et lots. Les modifications se sauvegardent automatiquement ; baisser un seuil sous un score déjà atteint le débloque aussitôt.</li>
-    <li><b>Import / export :</b> importer un fichier de mondes, de joueurs ou une configuration complète. L’import conserve les points, les investissements et les paliers déjà gagnés.</li>
-    <li><b>Services :</b> test d’envoi de mail et test des chroniqueurs.</li>
-  </ul>
-  <h3>Registre de campagne</h3>
-  <p>Toutes les entrées, numérotées (#n), du plus récent au plus ancien. Les investissements d’un même joueur sur un même monde, à moins d’une minute d’écart, sont regroupés.</p>
-  <div class="note">Avant tout changement important, faites un export de la configuration : c’est votre sauvegarde.</div>
-</section>
+<section id="maitre" hidden></section>
 
 <section id="questions">
   <h2>Questions fréquentes</h2>
@@ -164,6 +127,21 @@ footer{text-align:center;color:var(--dim);font-size:13px;padding:20px 16px 40px;
 </section>
 
 </main>
+<script>
+// the Maître de Campagne part is only sent to a signed-in admin (the server refuses anybody else)
+(async () => {
+  let token = ''; try { token = localStorage.getItem('smg-token') || ''; } catch {}
+  if (!token) return;
+  try {
+    const r = await fetch('/api/admin/help', { headers: { 'X-Token': token } });
+    if (!r.ok) return;
+    const sec = document.getElementById('maitre');
+    sec.innerHTML = (await r.json()).html; sec.hidden = false; document.getElementById('tab-maitre').hidden = false;
+    for (const img of sec.querySelectorAll('img[data-src]')) fetch(img.dataset.src, { headers: { 'X-Token': token } }).then((x) => x.blob()).then((b) => { img.src = URL.createObjectURL(b); }).catch(() => {});
+    if (location.hash === '#maitre') sec.scrollIntoView();
+  } catch {}
+})();
+</script>
 <footer>Ordo Astronomica ◆ Archives du Segmentum Pacificus ◆ M31</footer>
 </body>
 </html>

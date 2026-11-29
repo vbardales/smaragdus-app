@@ -585,9 +585,22 @@ test('the online help is served and spoils nothing of the campaign', async () =>
   const html = await res.text();
   assert.match(html, /Observateur/);
   assert.ok(!/Razorback|Redeemer|Stormraven|Repulsor|Tempest|Malcador|Tzeentch|Mk ?VI|Vortex|Fabius|Karazantor|Sintarius|Magnificat/i.test(html), 'a secret of the campaign is in the help');
-  assert.ok(!/ADMIN_PASSWORD|api[_-]?key|token/i.test(html), 'a credential word is in the help');
+  assert.ok(!/ADMIN_PASSWORD|api[_-]?key|token/i.test(html.replace(/<script>[\s\S]*<\/script>/, '')), 'a credential word is in the help');
+  assert.ok(!/Zone dangereuse|Import \/ export|Paliers bloqués|mot de passe d’administration|Montrer la roue/.test(html), 'the Maître de Campagne part is not in the public page');
   const img = await fetch(base + '/img/help/obs-accueil.jpg');
   assert.equal(img.status, 200);
+});
+
+test('the help of the Maître de Campagne is for a signed-in admin only', async () => {
+  assert.equal((await api('', 'GET', '/api/admin/help')).status, 401);
+  assert.equal((await api(roster[0].code, 'GET', '/api/admin/help')).status, 403, 'a player is refused');
+  const ok = await admin('GET', '/api/admin/help');
+  assert.equal(ok.status, 200);
+  assert.match(ok.json.html, /Maître de Campagne/);
+  assert.equal((await fetch(base + '/img/help/admin-accueil.jpg')).status, 404, 'the admin screenshots are not public');
+  assert.equal((await fetch(base + '/api/admin/help-img/admin-accueil.jpg')).status, 401);
+  const im = await fetch(base + '/api/admin/help-img/admin-accueil.jpg', { headers: { 'x-token': ADMIN } });
+  assert.equal(im.status, 200);
 });
 
 test('the visitor history of a subject: plain sentences, no player, no figure', async () => {

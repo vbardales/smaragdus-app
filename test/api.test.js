@@ -382,6 +382,21 @@ test('admin corrections and grants accept an hour (pasted register lines)', asyn
   assert.ok(log.some((l) => /^\+2 points pour/.test(l.text) && l.t === at + 1000));
 });
 
+test('scribe prompts: admin only, saved, empty means the default; reset with points zeroes the scores', async () => {
+  assert.equal((await api(roster[0].code, 'POST', '/api/admin/scribe-prompts', { loyalist: 'x' })).status, 403);
+  assert.equal((await admin('POST', '/api/admin/scribe-prompts', { loyalist: 'Tu es {auteur}. Sois bref.', renegade: '' })).status, 200);
+  const sc = (await admin('GET', '/api/state')).json.scribe;
+  assert.equal(sc.prompts.loyalist, 'Tu es {auteur}. Sois bref.');
+  assert.ok(sc.defaults.renegade.includes('{ton}'), 'the default is given to the box');
+  assert.equal((await admin('POST', '/api/admin/scribe-prompts', { loyalist: '', renegade: '' })).status, 200);
+  const p = byFaction('loyalist')[9];
+  await give(p, 5);
+  assert.equal((await admin('POST', '/api/admin/reset', { points: true })).status, 200);
+  const players = (await admin('GET', '/api/state')).json.players;
+  assert.ok(players.every((q) => q.points === 0 && q.left === 0), 'every score is back to zero');
+  for (const q of roster) await give(q, 0);
+});
+
 // ---------- unknown errors ----------
 test('a malformed request answers 400 in French, a server bug answers 500 without internals', async () => {
   const bad = await fetch(base + '/api/admin/config', { method: 'PUT', headers: { 'x-token': ADMIN, 'Content-Type': 'application/json' }, body: '{pas du json' });

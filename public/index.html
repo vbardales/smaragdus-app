@@ -1834,8 +1834,31 @@ function buildPlayersUi() {
     } catch (err) { comNote.textContent = 'Échec : ' + err.message; }
     e.target.disabled = false;
   } }, 'Tester un commentaire');
+  // the prompts of the scribes: the system prompt of each one (empty or identical to the default = the default), and what the model got last time
+  let scribeDirty = false;
+  const scribeTa = Object.fromEntries(['loyalist', 'renegade'].map((camp) => [camp, h('textarea', { style: 'height:170px;font:12px monospace;width:100%', oninput: () => { scribeDirty = true; } })]));
+  const scribeNote = h('p', { class: 'dim' }), scribeLast = h('pre', { class: 'dim', style: 'white-space:pre-wrap;max-height:220px;overflow:auto;font-size:11px' });
+  let scribeDefaults = {};
+  const fillScribe = (sc) => {
+    if (!sc) return;
+    scribeDefaults = sc.defaults || {};
+    if (!scribeDirty) for (const camp of ['loyalist', 'renegade']) scribeTa[camp].value = sc.prompts?.[camp] || scribeDefaults[camp] || '';
+    const last = sc.last || {};
+    scribeLast.textContent = ['loyalist', 'renegade'].filter((camp) => last[camp]).map((camp) => ['=== ' + (camp === 'loyalist' ? 'Loyaliste' : 'Renégat') + ' (' + new Date(last[camp].at).toLocaleTimeString() + ') ===', '[SYSTÈME]', last[camp].system, '', '[MESSAGE]', last[camp].user].join('\n')).join('\n\n') || 'Rien d’envoyé depuis le démarrage du serveur.';
+  };
+  const scribeSave = h('button', { type: 'button', onclick: async () => {
+    const same = (camp) => scribeTa[camp].value.trim() === (scribeDefaults[camp] || '').trim() ? '' : scribeTa[camp].value;
+    await act('POST', '/api/admin/scribe-prompts', { loyalist: same('loyalist'), renegade: same('renegade') });
+    scribeNote.textContent = $('#err').textContent || 'Prompts enregistrés ✓ (appliqués au prochain commentaire)'; if (!$('#err').textContent) scribeDirty = false;
+  } }, 'Enregistrer les prompts');
+  const scribeReset = h('button', { type: 'button', onclick: () => { for (const camp of ['loyalist', 'renegade']) scribeTa[camp].value = scribeDefaults[camp] || ''; scribeDirty = true; scribeNote.textContent = 'Prompts par défaut chargés : « Enregistrer » pour les appliquer.'; } }, 'Recharger les prompts par défaut');
+  const scribeBox = h('details', { class: 'ed', style: 'margin-top:8px' }, h('summary', {}, 'Prompts des chroniqueurs'),
+    h('p', { class: 'dim' }, 'Le prompt système de chaque chroniqueur. {auteur} et {ton} sont remplacés par son nom et son ton ; le contexte du lore, l’état des mondes, les événements récents et tes notes sont ajoutés automatiquement après. Les chiffres et les tirets longs sont de toute façon filtrés.'),
+    h('b', {}, 'Frère Hesper (loyaliste)'), scribeTa.loyalist, h('b', { style: 'display:block;margin-top:6px' }, 'Le Scribe de la Fosse (renégat)'), scribeTa.renegade,
+    h('div', { class: 'row' }, scribeSave, scribeReset), scribeNote,
+    h('b', { style: 'display:block;margin-top:6px' }, 'Dernier envoi aux modèles'), scribeLast);
   const servicesBox = h('div', {}, h('b', {}, 'Mail'), mailState, h('div', { class: 'row' }, mailTo, mailTest), mailNote,
-    h('b', { style: 'display:block;margin-top:8px' }, 'Commentateurs'), comState, h('div', { class: 'row' }, comTest), comNote);
+    h('b', { style: 'display:block;margin-top:8px' }, 'Commentateurs'), comState, h('div', { class: 'row' }, comTest), comNote, scribeBox);
   let jsonDirty = false;
   const json = h('textarea', { style: 'height:240px;font:12px monospace;width:100%' }), jsonNote = h('p', { class: 'dim' });
   json.oninput = () => { jsonDirty = true; };
@@ -1876,11 +1899,12 @@ function buildPlayersUi() {
       h('label', { class: 'dim', style: 'display:block' }, keep, ' Conserver les scores (investissements et paliers remportés). Décoché : la partie est remise à zéro après l\'import.'),
       h('div', { class: 'row' }, h('button', { onclick: () => file.click() }, 'Importer un fichier JSON…'), file), ioNote,
       h('p', { class: 'dim' }, 'JSON brut (avancé), configuration et joueurs sans leurs points : "Sauvegarder" l\'applique immédiatement à tout le système.'), json, h('div', { class: 'row' }, jsonFull, jsonSave), jsonNote,
-      h('p', { class: 'dim' }, 'Reset : efface tous les investissements, gagnants de paliers, rapports reçus et le journal. Les joueurs, leurs points et la config sont conservés.'),
+      h('p', { class: 'dim' }, 'Reset : efface tous les investissements, gagnants de paliers, rapports reçus et le journal. Les joueurs, leurs points et la config sont conservés. « + points à zéro » remet aussi le total de points de chaque joueur à 0.'),
       h('div', { class: 'row' },
-        h('button', { onclick: () => confirm('Remettre la partie à zéro ?') && act('POST', '/api/admin/reset', {}) }, 'Reset partie'),
+        h('button', { onclick: () => confirm('Remettre la partie à zéro ? (les points des joueurs sont conservés)') && act('POST', '/api/admin/reset', {}) }, 'Reset partie'),
+        h('button', { title: 'Comme le reset, et le total de points de chaque joueur repasse à 0', onclick: () => confirm('Tout remettre à zéro, POINTS DES JOUEURS COMPRIS ? (un import JSON les redonnera)') && act('POST', '/api/admin/reset', { points: true }) }, 'Reset partie + points à zéro'),
         h('button', { onclick: () => confirm('Tout effacer, JOUEURS COMPRIS ?') && confirm('Confirmer : suppression définitive des joueurs et codes.') && act('POST', '/api/admin/reset', { deletePlayers: true }) }, 'Reset + supprimer joueurs'))));
-  return { count, rows, fs, ar, sendAll, json, isJsonDirty: () => jsonDirty, mailState, comState };
+  return { count, rows, fs, ar, sendAll, json, isJsonDirty: () => jsonDirty, mailState, comState, fillScribe };
 }
 function fillPlayers() {
   const s = state, q = playerFilter.trim().toLowerCase();
@@ -1907,6 +1931,7 @@ function renderPlayers() {
   playersUi.sendAll.classList.toggle('hide', !state.mailEnabled);
   playersUi.mailState.textContent = state.mailEnabled ? `Envoi configuré : compte « ${state.mailInfo?.user} » sur ${state.mailInfo?.host}:${state.mailInfo?.port}, mot de passe de ${state.mailInfo?.passLength} caractères (vérifie qu'il n'y a pas d'espace ni de guillemet en trop).` : 'Non configuré : définir SMTP_USER et SMTP_PASS dans les paramètres du serveur.';
   const cm = state.commentary;
+  playersUi.fillScribe(state.scribe);
   playersUi.comState.textContent = (cm?.provider ? `API ${cm.provider.name === 'anthropic' ? 'Claude' : 'OpenAI'} (modèle ${cm.provider.model})` :'Aucune clé API : phrases préécrites.')
     + (cm?.last ? ` Dernier commentaire : ${cm.last.source === 'api' ? 'API' : 'phrases préécrites' + (cm.last.error ? ' (' + cm.last.error + ')' : '')}.` : '');
   if (!playersUi.isJsonDirty()) playersUi.json.value = JSON.stringify({ ...state.config, players: state.players.map(({ id, name, fluffName, email, factionId, army, code }) => ({ id, name, fluffName, email, factionId, army, code })) }, null, 1);

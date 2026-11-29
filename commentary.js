@@ -72,15 +72,22 @@ async function apiError(name, r) {
   return `${name}: HTTP ${r.status}${why ? ': ' + why : ''}`;
 }
 
-async function askLlm(camp, facts, env) {
+// the system prompt of a scribe; {auteur} and {ton} are replaced by the scribe's name and tone. The admin can replace it (see the scribe box of the services).
+const DEFAULT_SYSTEM = "Tu es {auteur}, chroniqueur de la campagne de Smaragdus dans l'univers Warhammer 30 000 (Hérésie d'Horus). Ton : {ton}. Écris UN commentaire de 1 à 2 phrases courtes (240 caractères maximum, 18 mots par phrase au plus, sans subordonnées enchaînées), en français, comme une note dans ton journal. Ancre toujours ton commentaire dans Smaragdus : nomme un monde, une légion ou un détail précis tiré des informations fournies (jamais autre chose que ce qui t'est donné). Tu peux t'appuyer sur les événements récents pour réagir à ce qui vient de se passer. Varie tes tournures d'un commentaire à l'autre. Interdits : tout tiret cadratin ou demi-cadratin (utilise une virgule, deux-points ou un point), tout chiffre, nombre de points, nom de joueur (sauf ceux que l'organisateur nomme lui-même dans ses informations : tu peux alors les citer, comme les légions et les factions), révélation de contenu secret. Réponds uniquement par le texte du commentaire.";
+export const defaultSystem = () => DEFAULT_SYSTEM;
+export const lastSent = {}; // what the model got last time, per camp (for the admin to tune the prompts)
+async function askLlm(camp, facts, env, prompts) {
   const worlds = facts.worlds ? `\nÉtat des mondes (faits publics, ce que ton camp peut savoir) :\n${facts.worlds}` : '';
-  const system = `Tu es ${SCRIBES[camp].author}, chroniqueur de la campagne de Smaragdus dans l'univers Warhammer 30 000 (Hérésie d'Horus). Ton : ${SCRIBES[camp].tone}. Écris UN commentaire de 1 à 2 phrases courtes (240 caractères maximum, 18 mots par phrase au plus, sans subordonnées enchaînées), en français, comme une note dans ton journal. Ancre toujours ton commentaire dans Smaragdus : nomme un monde, une légion ou un détail précis tiré des informations fournies (jamais autre chose que ce qui t'est donné). Tu peux t'appuyer sur les événements récents pour réagir à ce qui vient de se passer. Varie tes tournures d'un commentaire à l'autre. Interdits : tout tiret cadratin ou demi-cadratin (utilise une virgule, deux-points ou un point), tout chiffre, nombre de points, nom de joueur (sauf ceux que l'organisateur nomme lui-même dans ses informations : tu peux alors les citer, comme les légions et les factions), révélation de contenu secret. Réponds uniquement par le texte du commentaire.${LORE ? `
+  const base = (prompts?.[camp]?.trim() || defaultSystem(camp)).replaceAll('{auteur}', SCRIBES[camp].author).replaceAll('{ton}', SCRIBES[camp].tone);
+  const system = base + (LORE ? `
 
 Contexte (ne pas citer tel quel) :
-${LORE}` : ''}`;
+${LORE}` : '');
   const recent = facts.events?.length ? `\nÉvénements récents (du plus récent au plus ancien) :\n- ${facts.events.join('\n- ')}` : '';
   const info = facts.notes?.length ? `\nInformations de l'organisateur de la campagne (exactes, à intégrer dans ton récit avec tes propres mots, sans les recopier ni citer de chiffre) :\n- ${facts.notes.join('\n- ')}` : '';
-  const user = `Événement : ${facts.event}\nSituation du front : ${facts.situation}${worlds}${recent}${info}`;
+  const user0 = `Événement : ${facts.event}\nSituation du front : ${facts.situation}${worlds}${recent}${info}`;
+  const user = user0;
+  lastSent[camp] = { at: Date.now(), system, user };
   const signal = AbortSignal.timeout(15000);
   if (env.ANTHROPIC_API_KEY) {
     const r = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', signal, headers: { 'x-api-key': env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json', ...(env.ANTHROPIC_WORKSPACE_ID ? { 'anthropic-workspace-id': env.ANTHROPIC_WORKSPACE_ID } : {}) }, body: JSON.stringify({ model: env.COMMENT_MODEL || 'claude-haiku-5-5', max_tokens: 200, system, messages: [{ role: 'user', content: user }] }) });
@@ -96,11 +103,11 @@ ${LORE}` : ''}`;
 }
 
 // returns { camp, author, text, planetId, source, error }; never throws (an API failure falls back on the phrase banks, and says why)
-export async function comment({ kind, camp, planet, situation, events = [], notes = [], focus = '', worlds = '' }, env = process.env) {
+export async function comment({ kind, camp, planet, situation, events = [], notes = [], focus = '', worlds = '', prompts = null }, env = process.env) {
   const side = camp === 'loyalist' ? 'loyaliste' : 'renégat';
   const event = { invest: `des renforts du camp ${side} arrivent sur ${planet?.name}`, grant: 'de nouveaux moyens parviennent aux combattants', focus: `l'organisateur te demande de donner ton avis sur ${focus || 'un sujet'}, en t'appuyant sur ce que tu sais du front et des informations de l'organisateur`, note: `des nouvelles du front viennent d'arriver à propos de ${planet?.name || 'la campagne'}`, tier: `le camp ${side} vient de franchir une étape de ses recherches sur ${planet?.name}, sans qu'on sache ce qu'il a trouvé`, power: `un pouvoir de légion a détruit des forces sur ${planet?.name}`, end: 'la campagne de Smaragdus vient de s\'achever : les investissements sont clos et les lots vont être attribués', idle: 'rien de notable, une pause dans les combats' }[kind] || 'rien de notable';
   let text = null, error = null;
-  try { text = await askLlm(camp, { event, situation, events, notes, worlds }, env); } catch (e) { error = e.name === 'TimeoutError' ? 'délai dépassé' : e.message; console.error('Commentary:', error); }
+  try { text = await askLlm(camp, { event, situation, events, notes, worlds }, env, prompts); } catch (e) { error = e.name === 'TimeoutError' ? 'délai dépassé' : e.message; console.error('Commentary:', error); }
   text = String(text || '').replace(/\s*[—–]\s*/g, ', ').replace(/\s+/g, ' ').trim().replace(/^["«]\s*|\s*["»]$/g, '');
   let source = 'api';
   if (!text || /\d/.test(text) || text.length > 300) {

@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { comment, provider } from './commentary.js';
+import { comment, provider, defaultSystem, lastSent } from './commentary.js';
 import { renderMail } from './mailTheme.js';
 
 const DIR = path.dirname(fileURLToPath(import.meta.url));
@@ -311,6 +311,7 @@ function view(role, me) {
     out.mailEnabled = mailEnabled;
     out.mailInfo = mailEnabled ? { user: MAIL.user, from: MAIL.from, host: MAIL.host, port: MAIL.port, passLength: MAIL.pass.length } : null; // to spot a wrong paste, never the password itself
     out.commentary = { provider: provider(), last: lastStatus };
+    if (isAdmin) out.scribe = { prompts: S.scribePrompts || {}, defaults: { loyalist: defaultSystem('loyalist'), renegade: defaultSystem('renegade') }, last: lastSent };
     out.notes = S.notes || [];
     out.lots = S.targets.filter((t) => t.kind === 'planet').flatMap((t) => t.tiers.filter((pa) => pa.prize).map((pa) => ({ planetId: t.id, planetName: t.name, tierId: pa.id, threshold: pa.threshold, label: pa.label, title: pa.title, prize: pa.prize, unlocked: !!pa.unlocked && !!pa.winnerSide, drawn: !!pa.winnerId, winnerName: pa.winnerName || null, participants: pa.unlocked && pa.winnerSide ? wheelEntries(t, pa).length : 0 })));
     out.comments = (S.comments || []).slice(-12).map(({ t, camp, author, text, planetId, subject, at }) => ({ t, camp, author, text, planetId, at, subject, label: subjectFor(subject)?.label || null }));
@@ -521,6 +522,7 @@ function stimulate(kind, { planet = null, side = null, force = false, focus = ''
   lastComment = now;
   const f = frontOf(), lead = (s) => names(f.planets.filter((p) => p.lead === s).map((p) => p.name));
   const args = {
+    prompts: S.scribePrompts || null,
     kind, camp: side || (Math.random() < 0.5 ? 'loyalist' : 'renegade'), planet: planet && { id: planet.id, name: planet.name }, events: recentEvents(), notes: recentNotes(), focus, worlds: worldsContext(f),
     situation: f.planets.every((p) => p.lead === 'none') ? 'aucun camp ne tient encore de monde'
       : `les loyalistes dominent ${lead('loyalist') || 'aucun monde'} ; les renégats dominent ${lead('renegade') || 'aucun monde'}`,
@@ -914,6 +916,10 @@ http.createServer(async (req, res) => {
         try { allocate(p, t, int(b.amount), !!b.against); } finally { logClock = null; }
         if (S.tiersLocked || planetOfGauge(t)?.tiersLocked) reply.notice = LOCK_NOTICE;
         S.log.sort((x, y) => y.t - x.t); // the injected line takes its place in time
+      } else if (route === 'POST /api/admin/scribe-prompts') { // the system prompt of each scribe; empty = the default one
+        const clean = (v) => String(v ?? '').slice(0, 6000).trim();
+        S.scribePrompts = { loyalist: clean(b.loyalist), renegade: clean(b.renegade) };
+        logEvt('Prompts des chroniqueurs mis à jour');
       } else if (route === 'POST /api/admin/planet-lock') { // freeze or release the tiers of one planet
         const pl = S.targets.find((x) => x.id === b.planetId && x.kind === 'planet');
         if (!pl) throw new Error('Planète inconnue');
@@ -1028,7 +1034,7 @@ http.createServer(async (req, res) => {
       } else if (route === 'POST /api/admin/commentary-test') {
         // one comment on demand, not shown on the map: tells whether the API answers or the phrase banks are used
         const f = frontOf();
-        const c = await comment({ kind: 'idle', camp: Math.random() < 0.5 ? 'loyalist' : 'renegade', planet: null, situation: f.planets.every((p) => p.lead === 'none') ? 'aucun camp ne tient encore de monde' : 'la bataille fait rage', events: recentEvents(), notes: recentNotes() });
+        const c = await comment({ prompts: S.scribePrompts || null, kind: 'idle', camp: Math.random() < 0.5 ? 'loyalist' : 'renegade', planet: null, situation: f.planets.every((p) => p.lead === 'none') ? 'aucun camp ne tient encore de monde' : 'la bataille fait rage', events: recentEvents(), notes: recentNotes() });
         lastStatus = { at: Date.now(), source: c.source, error: c.error };
         Object.assign(reply, { text: c.text, author: c.author, source: c.source, error: c.error });
       } else if (route === 'POST /api/admin/reset') {
@@ -1036,6 +1042,7 @@ http.createServer(async (req, res) => {
         for (const t of S.targets) for (const pa of t.tiers) { pa.winnerId = pa.winnerName = pa.winnerSide = null; pa.unlocked = false; pa.camps = []; }
         if (b.deletePlayers) S.players = {};
         else for (const p of Object.values(S.players)) { p.alloc = {}; p.against = {}; p.abilityUsed = false; p.inbox = []; }
+        if (b.points && !b.deletePlayers) for (const p of Object.values(S.players)) p.points = 0; // full reset: the scores of the players too (the next import gives them back)
         S.log = []; S.logSeq = 0; S.wheel = null; S.ended = null; S.fx = []; S.comments = []; S.notes = [];
         for (const t of S.targets) if (t.kind === 'gauge') t.adjust = 0; // score corrections of the admin go too
         logEvt(b.deletePlayers ? 'RESET complet (joueurs supprimés)' : 'RESET : investissements et gagnants effacés');

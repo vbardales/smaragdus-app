@@ -693,62 +693,183 @@
     "id": "draco-0",
     "threshold": 1,
     "label": "Premier contact",
-    "title": "Rapport de reconnaissance : Flèches du Crépuscule",
-    "shared": true,
-    "fluff": "PIÈCE JOINTE : rapport d'approche orbitale du système Draco.\n\nLa station de recherche est silencieuse, mais son alimentation auxiliaire fonctionne. Des lueurs ambrées filtrent par les fenêtres de l'observatoire. Les aurores de la haute atmosphère convergent vers la flèche centrale au lieu de suivre les pôles ; aucun appel n'a reçu de réponse.",
-    "images": [],
-    "rules": "",
-    "nature": "",
-    "teaser": ""
+    "title": "Rapport de reconnaissance : flèches du Crépuscule",
+    "docs": [
+     {
+      "id": "draco-0-d0",
+      "type": "fluff",
+      "title": "",
+      "text": "De hautes montagnes déchiquetées dominent l’horizon, leurs pics si abrupts qu’aucun sentier ne parvient à en franchir la ligne de crête. La neige règne ici, épaisse et immaculée, recouvrant les éboulis, les crevasses et les arêtes noires de basalte. Des à-pics vertigineux et des chemins tortueux, à peine visibles sous les tourbillons de neige, grimpent le long des parois, seuls passages vers les autres régions du globe.",
+      "url": "",
+      "caption": "",
+      "template": "survey",
+      "audience": "camp",
+      "cssClass": "",
+      "rule": ""
+     },
+     {
+      "id": "draco-0-dmx1teoc2",
+      "type": "reclass",
+      "title": "",
+      "text": "Station de recherche type ρ",
+      "url": "",
+      "caption": "",
+      "template": "standard",
+      "audience": "camp",
+      "cssClass": "",
+      "rule": ""
+     }
+    ],
+    "teaser": "",
+    "shared": true
    },
    {
     "id": "draco-1",
     "threshold": 25,
     "label": "Palier 1",
     "title": "Stations d'écoute",
-    "fluff": "PIÈCE JOINTE : relevé des antennes sur les crêtes périphériques.\n\nLes paraboles ne sont orientées ni vers Terra ni vers les routes Warp majeures. Chacune est verrouillée sur une planète du système Smaragdus : Leo, Grus, Phoenix, Scorpius, Unicornis ou Cancer. Les stations formaient un réseau d'écoute couvrant tout le secteur.",
-    "images": [],
-    "rules": "",
-    "nature": "",
-    "teaser": ""
+    "docs": [
+     {
+      "id": "draco-1-d0",
+      "type": "fluff",
+      "title": "",
+      "text": "Le vent siffle entre les roches et glace l’air jusqu’à la moelle ; la lumière, dure et blafarde, fait scintiller la neige comme de l’argent. Parfois, un nuage bas balaie les sommets, et la chaîne entière semble alors se muer en un dragon d’argent géant, volant parmi les brumes, avant de se redresser dans un ciel d’un bleu profond, presque noir. Toujours pas âme qui vive, toujours aucune trace de civilsation hormis la singulière tour de communication.",
+      "url": "",
+      "caption": "",
+      "template": "survey",
+      "audience": "camp",
+      "cssClass": "",
+      "rule": ""
+     },
+     {
+      "id": "draco-1-dmx1tfn4y",
+      "type": "rule",
+      "title": "Stations d'écoute réactivées",
+      "text": "Les paraboles ne sont orientées ni vers Terra ni vers les routes Warp majeures. Chacune est verrouillée sur une planète du système Smaragdus : Leo, Grus, Phoenix, Scorpius, Unicornis ou Cancer. Les stations formaient un réseau d'écoute couvrant tout le secteur.",
+      "url": "",
+      "caption": "",
+      "template": "standard",
+      "audience": "camp",
+      "cssClass": "",
+      "rule": "+5% pour explorer les autres planètes"
+     }
+    ],
+    "teaser": "",
+    "shared": false
    },
    {
     "id": "draco-2",
     "threshold": 60,
     "label": "Palier 2",
     "title": "Chœur Astropathique",
-    "fluff": "PIÈCE JOINTE : transcription partielle des chambres souterraines, déchiffrée par l'astropathe de bord.\n\nLes sièges du chœur sont occupés ; aucun survivant n'a été retrouvé. Les journaux parlent d'expériences à la frontière du Materium et de l'Empyrean, menées pour discerner un événement à venir. Les cristaux vibrent toujours. L'astropathe demande que l'équipe quitte la salle avant la prochaine résonance.",
-    "images": [],
-    "rules": "",
-    "nature": "",
-    "teaser": ""
+    "docs": [
+     {
+      "id": "draco-2-d0",
+      "type": "fluff",
+      "title": "",
+      "text": "Aujourd’hui, on m’a rapporté la découverte d'un bâtiment isolé et engoncée dans la glace des hauts plateaux du pôle nord de Draco. L’exploration du lieu a révélée quasi immédiatement sa fonction. Il s’agit vraisemblablement d’un Chœur Astropathique. Mon propre psyker assermenté a détecté que l’installation a été récemment utilisé, mais est désormais désaffecté.",
+      "url": "",
+      "caption": "",
+      "template": "survey",
+      "audience": "camp",
+      "cssClass": "",
+      "rule": ""
+     }
+    ],
+    "teaser": "",
+    "shared": false
    },
    {
     "id": "draco-3",
     "threshold": 135,
     "label": "Palier 3",
     "title": "Le chœur captif",
-    "fluff": "PIÈCE JOINTE : transcription astropathique et relevé de route.\n\nLes relevés des stations d'écoute rapprochent la route d'exploration de Draco de l'anomalie de Cancer. Le chœur astropathique ne cherchait pas à joindre les relais du système : ses sièges et ses cristaux étaient orientés vers la faille. À la première mise en phase, une réponse est revenue de Cancer, bien que les lignes de transmission fussent coupées. L'astropathe décrit une brèche dans la réalité, maintenue ouverte par une cadence que le chœur répète encore. Sur une copie des calculs de route, une correction menant vers Cancer paraît avoir été tracée avant la fin des relevés.",
-    "images": [
-     "/img/cancer-rift.jpg",
-     "/img/evidence/cancer-warp-breach-report-01.jpg"
+    "docs": [
+     {
+      "id": "draco-3-d0",
+      "type": "fluff",
+      "title": "",
+      "text": "La course de Draco l'a amenée à proximité directe de Cancer et de son anomalie Warp. Ce voisinage a semble-t-il activté quelque chose dans les sarcophages des psykers dormants ici. Le chœur astropathique s'est avéré être piégé ! Une brèche a été créée dans la réalité. Fuyez si vous le pouvez, car il est désormais trop tard pour nous.",
+      "url": "",
+      "caption": "",
+      "template": "vox",
+      "audience": "camp",
+      "cssClass": "",
+      "rule": ""
+     },
+     {
+      "id": "draco-3-d1",
+      "type": "image",
+      "title": "",
+      "text": "",
+      "url": "/img/cancer-rift.jpg",
+      "caption": "",
+      "template": "standard",
+      "audience": "camp",
+      "cssClass": "",
+      "rule": ""
+     },
+     {
+      "id": "draco-3-d2",
+      "type": "image",
+      "title": "",
+      "text": "",
+      "url": "/img/evidence/cancer-warp-breach-report-01.jpg",
+      "caption": "",
+      "template": "standard",
+      "audience": "camp",
+      "cssClass": "",
+      "rule": ""
+     },
+     {
+      "id": "draco-3-d3",
+      "type": "rule",
+      "title": "Malus pour tout le système",
+      "text": "Les relevés des stations d'écoute rapprochent la route d'exploration de Draco de l'anomalie de Cancer. Une brèche dans la réalité a été ouverte.",
+      "url": "",
+      "caption": "",
+      "template": "standard",
+      "audience": "all",
+      "cssClass": "",
+      "rule": "Le nombre de Blessures causées par un résultat de 1-6 (Rupture Warp) sur le Tableau de Péril Warp est de 15 (au lieu de 13)."
+     }
     ],
-    "rules": "Les Démons de la Tempête de la Ruine deviennent jouables. La brèche leur est favorable et aggrave les Périls du Warp. Effets chiffrés : à appliquer selon les règles de la MC.",
-    "nature": "",
-    "teaser": ""
+    "teaser": "",
+    "shared": false
    },
    {
     "id": "draco-4",
     "threshold": 250,
     "label": "Palier 4",
     "title": "Émission d'un signal-code inconnu. Code impérial",
-    "fluff": "PIÈCE JOINTE : transcription vox-astropathique, émission spontanée de la flèche centrale.\n\nASTROPATHE : Le phare vient de s'allumer. Le code nous est inconnu, mais l'en-tête d'authentification est impérial, Première Fondation.\n\nOPÉRATEUR : Réception confirmée. Écho longue portée détecté au-delà du système.\n\n[Fin de la transmission. Origine de l'écho non identifiée.]",
-    "images": [
-     "/img/evidence/draco-signal-report-01.jpg"
+    "docs": [
+     {
+      "id": "draco-4-d0",
+      "type": "fluff",
+      "title": "",
+      "text": "Puisque je suis bloqué ici, avec des entités du Warp qui tambourinent à ma porte (ou bien serait-ce directement dans mon esprit ?) autant en profiter pour vous livrer mes dernières conclusions. Le chœur astropathique émet depuis l’incident une sorte signal-code inconnu. Il s’agit sans nul doute un Code impérial. Impossible de tracer sa destination plus loin que le système Solar.",
+      "url": "",
+      "caption": "",
+      "template": "vox",
+      "audience": "camp",
+      "cssClass": "",
+      "rule": ""
+     },
+     {
+      "id": "draco-4-d1",
+      "type": "image",
+      "title": "",
+      "text": "",
+      "url": "/img/evidence/draco-signal-report-01.jpg",
+      "caption": "",
+      "template": "standard",
+      "audience": "camp",
+      "cssClass": "",
+      "rule": ""
+     }
     ],
-    "rules": "",
-    "nature": "",
-    "teaser": ""
+    "teaser": "",
+    "shared": false
    }
   ]
  },

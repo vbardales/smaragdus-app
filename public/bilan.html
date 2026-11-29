@@ -76,6 +76,13 @@ details.tier>summary{font-size:15px}
 .reader .head{margin-bottom:6px}.reader h2{font:700 18px var(--display);letter-spacing:.05em}
 .aud{font:600 11px var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin:10px 0 2px}
 .aud i{font-style:normal;text-transform:none;letter-spacing:0;font-family:Georgia,serif}
+dialog.wheeldlg{width:min(720px,96vw);text-align:center}
+dialog.wheeldlg canvas{display:block;margin:6px auto;width:min(52vh,500px);height:auto;max-width:100%;filter:drop-shadow(0 0 14px rgba(224,159,62,.35))}
+.wheel-result{min-height:92px;margin:6px 0}.wheel-result .big{font:700 clamp(18px,3.4vw,28px) var(--display);color:var(--gold);text-shadow:0 0 14px rgba(224,159,62,.5)}.wheel-result .small{font-size:12px;opacity:.7}
+.wheel-result.pop .big{animation:popin .6s ease-out}@keyframes popin{from{transform:scale(.5);opacity:0}to{transform:scale(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){.wheel-result.pop .big{animation:none}}
+dialog{background:var(--panel);color:var(--text);border:1px solid var(--gold);padding:14px 18px}dialog::backdrop{background:rgba(0,0,0,.8)}dialog h2{font:700 20px var(--display);letter-spacing:.06em;color:var(--gold);margin:0 0 6px}
+.lotbar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;border:1px solid var(--gold);background:rgba(201,169,106,.08);padding:8px 12px;margin:6px 0 10px}.lotbar .go{border-color:var(--gold);color:var(--gold)}.lotbar button:disabled{opacity:.45;cursor:not-allowed}.dim{color:var(--dim)}
 </style>
 </head>
 <body>
@@ -90,8 +97,8 @@ details.tier>summary{font-size:15px}
     <option value="">Tous les paliers</option>
     <option value="won">Débloqués</option>
     <option value="lost">Non débloqués</option>
-    <option value="ly">Débloqués par les Loyalistes</option>
-    <option value="rn">Débloqués par les Renégats</option>
+    <option value="ly">Débloqués en premier par les Loyalistes</option>
+    <option value="rn">Débloqués en premier par les Renégats</option>
     <option value="lot">Avec un lot</option>
   </select>
   <span class="sum" id="sum"></span>
@@ -106,7 +113,7 @@ details.tier>summary{font-size:15px}
 const $ = (s) => document.querySelector(s);
 const h = (tag, attrs = {}, ...kids) => {
   const e = document.createElement(tag);
-  for (const [k, v] of Object.entries(attrs)) if (v !== undefined && v !== null && v !== false) { if (k === 'class') e.className = v; else e.setAttribute(k, v === true ? '' : v); }
+  for (const [k, v] of Object.entries(attrs)) if (v !== undefined && v !== null && v !== false) { if (k === 'class') e.className = v; else if (typeof v === 'function') e[k] = v; else e.setAttribute(k, v === true ? '' : v); }
   for (const k of kids.flat()) if (k !== null && k !== undefined && k !== false) e.append(k.nodeType ? k : document.createTextNode(String(k)));
   return e;
 };
@@ -130,6 +137,100 @@ async function load() {
   render(s);
 }
 
+
+
+// ---- the lottery, launched from here: spin a lot, show the wheel again, unlock a lot ----
+async function api(path, body) {
+  const r = await fetch(path, { method: body ? 'POST' : 'GET', headers: { 'X-Token': token, 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error || 'Erreur ' + r.status);
+  return j;
+}
+function lotActions(p, t, lot) {
+  const note = h('span', { class: 'dim' });
+  if (!lot) return null;
+  if (!lot.unlocked) return h('div', { class: 'lotbar' }, h('span', { class: 'dim' }, '❖ Lot : le palier n’est pas encore débloqué, pas de tirage possible.'));
+  const run = async (fn) => { try { await fn(); } catch (e) { note.textContent = e.message; } };
+  const spin = () => run(async () => {
+    await api('/api/admin/lot-spin', { planetId: p.id, tierId: t.id });
+    const s = await api('/api/state');
+    await refresh(s);
+    if (s.wheel) showWheel(s.wheel);
+  });
+  const reset = () => run(async () => {
+    if (!confirm('Déverrouiller ce lot ? Le gagnant actuel (' + (lot.winnerReal || lot.winnerName) + ') est annulé et la roue pourra être relancée.')) return;
+    await api('/api/admin/lot-reset', { planetId: p.id, tierId: t.id });
+    await refresh(await api('/api/state'));
+  });
+  return h('div', { class: 'lotbar' },
+    lot.drawn
+      ? [h('span', {}, '❖ Lot tiré : ', h('b', {}, (lot.winnerReal || lot.winnerName)), ' (' + lot.winnerName + ')'), h('button', { type: 'button', onclick: spin }, 'Montrer la roue'), h('button', { type: 'button', onclick: reset, title: 'Annule le tirage : le prochain lancement tirera de nouveau' }, 'Déverrouiller')]
+      : [h('span', {}, '❖ ' + lot.participants + ' participant' + (lot.participants > 1 ? 's' : '') + ' sur la roue'), h('button', { type: 'button', class: 'go', onclick: spin, disabled: lot.participants < 1 }, '🎡 Lancer la roue')],
+    note);
+}
+let wheelAnim = 0;
+function showWheel(w) {
+  document.querySelector('dialog.wheeldlg')?.remove(); cancelAnimationFrame(wheelAnim);
+  const canvas = h('canvas', { width: 560, height: 560 }), result = h('div', { class: 'wheel-result' });
+  const dlg = h('dialog', { class: 'wheeldlg' }, h('h2', {}, 'Roue des lots : ', w.planetName), canvas, result, h('button', { type: 'button', onclick: () => dlg.close() }, 'Fermer'));
+  dlg.onclose = () => { cancelAnimationFrame(wheelAnim); dlg.remove(); };
+  document.body.append(dlg); dlg.showModal();
+  const win = w.entries[w.winner], target = wheelTarget(w), total = 7000, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const done = () => { drawWheel(canvas, w.entries, target, w.winner); result.className = 'wheel-result pop'; result.replaceChildren(h('div', { class: 'big' }, '🏆 ', win.label), h('div', { class: 'small' }, win.real)); };
+  if (reduce) return done();
+  result.replaceChildren(h('p', { class: 'dim' }, 'La roue tourne…'));
+  const t0 = performance.now();
+  const step = (now) => { const k = Math.min(1, (now - t0) / total); drawWheel(canvas, w.entries, target * (1 - Math.pow(1 - k, 3))); if (k < 1) wheelAnim = requestAnimationFrame(step); else done(); };
+  wheelAnim = requestAnimationFrame(step);
+}
+// the page is drawn again after an action, the folded and open sections stay as they were
+async function refresh(s) {
+  const open = [...document.querySelectorAll('details[open]')].map((d) => d.dataset.key).filter(Boolean);
+  render(s);
+  for (const d of document.querySelectorAll('details')) if (open.includes(d.dataset.key)) d.open = true;
+  document.getElementById('filter').dispatchEvent(new Event('change'));
+}
+
+function drawWheel(canvas, entries, angle, hi = -1) {
+  const c = canvas.getContext('2d'), W = canvas.width, R = W / 2 - 8, cx = W / 2;
+  c.clearRect(0, 0, W, W);
+  const cols = ['#5a4320', '#7a2a1f', '#3a3f55', '#6b5a2a', '#4a2e3c', '#2f4a3c'];
+  let a0 = angle - Math.PI / 2;
+  entries.forEach((e, i) => {
+    const a1 = a0 + e.share * Math.PI * 2;
+    c.beginPath(); c.moveTo(cx, cx); c.arc(cx, cx, R, a0, a1); c.closePath();
+    c.fillStyle = cols[i % cols.length]; c.fill(); c.strokeStyle = '#e6c36a'; c.lineWidth = 1.5; c.stroke();
+    if (i === hi) { c.save(); c.fillStyle = 'rgba(255,230,160,.22)'; c.fill(); c.shadowColor = '#ffe9a8'; c.shadowBlur = 18; c.strokeStyle = '#fff1c4'; c.lineWidth = 4; c.stroke(); c.restore(); }
+    if (e.share > 0.045) { // the name along the slice, when it fits
+      // the name is written on several lines (never cut): the font shrinks until the lines fit the width of the slice
+      c.save(); c.translate(cx, cx); c.rotate((a0 + a1) / 2); c.textAlign = 'right'; c.fillStyle = '#f4e6c4';
+      const room = R * 0.62, sliceW = e.share * Math.PI * 2 * R * 0.7;
+      let size = Math.max(10, Math.min(17, e.share * 140)), lines;
+      for (;;) {
+        c.font = `${size}px Georgia`; lines = [''];
+        for (const word of String(e.label).split(' ')) {
+          const cur = lines[lines.length - 1], next = cur ? cur + ' ' + word : word;
+          if (!cur || c.measureText(next).width <= room) lines[lines.length - 1] = next; else lines.push(word);
+        }
+        if (size <= 8 || (lines.length * size * 1.15 <= sliceW && lines.every((l) => c.measureText(l).width <= room))) break;
+        size -= 1;
+      }
+      const lh = size * 1.15, y0 = 5 - ((lines.length - 1) * lh) / 2;
+      lines.forEach((l, k) => c.fillText(l, R - 12, y0 + k * lh));
+      c.restore();
+    }
+    a0 = a1;
+  });
+  c.beginPath(); c.arc(cx, cx, 16, 0, 7); c.fillStyle = '#14110c'; c.fill(); c.strokeStyle = '#e6c36a'; c.stroke();
+  c.beginPath(); c.moveTo(cx - 13, 2); c.lineTo(cx + 13, 2); c.lineTo(cx, 30); c.closePath(); c.fillStyle = '#e0452f'; c.fill(); c.strokeStyle = '#000'; c.stroke(); // the pointer, at the top
+}
+// the final angle puts the middle of the winner's slice under the pointer
+function wheelTarget(w) {
+  let before = 0; for (let i = 0; i < w.winner; i++) before += w.entries[i].share;
+  const mid = (before + w.entries[w.winner].share / 2) * Math.PI * 2, jitter = (Math.sin(w.winner * 12.9898 + w.entries.length) * 0.5) * w.entries[w.winner].share * Math.PI * 2 * 0.6;
+  return Math.PI * 2 * 6 - mid + jitter;
+}
+// a short burst of confetti over the dialog when the wheel stops
 
 // ---- the documents as the players read them (ported from the console) ----
 function docKind(fluff) {
@@ -172,9 +273,17 @@ function readerOf(p, t, lot) {
   return el;
 }
 
+// did the other camp reach the tier too? (the totals of the two camps on the world, against the threshold)
+function other(t, st, L, R) {
+  const sides = { loyalist: L, renegade: R };
+  if (!st?.unlocked) return h('span', { class: 'badge no', title: 'Points de chaque camp sur ce monde, contre le seuil' }, 'Loyalistes ' + L + ' / ' + t.threshold + ' · Renégats ' + R + ' / ' + t.threshold);
+  if (!st.winnerSide) return null; // first contact: no race
+  const o = st.winnerSide === 'loyalist' ? 'renegade' : 'loyalist', reached = sides[o] >= t.threshold;
+  return h('span', { class: 'badge ' + (reached ? 'open' : 'no') }, reached ? 'Les ' + SIDE[o] + ' l’ont aussi atteint (' + sides[o] + ' / ' + t.threshold + ')' : 'Les ' + SIDE[o] + ' ne l’ont pas atteint (' + sides[o] + ' / ' + t.threshold + ')');
+}
 function status(t, st) {
   if (!st?.unlocked) return h('span', { class: 'badge no' }, 'Non débloqué');
-  if (st.winnerSide) return h('span', { class: 'badge ' + SIDEC[st.winnerSide] }, 'Débloqué par les ' + SIDE[st.winnerSide]);
+  if (st.winnerSide) return h('span', { class: 'badge ' + SIDEC[st.winnerSide] }, 'Débloqué en premier par les ' + SIDE[st.winnerSide]);
   const camps = (st.camps || []).map((c) => SIDE[c]).filter(Boolean);
   return h('span', { class: 'badge open' }, 'Ouvert (total des deux camps)' + (camps.length ? ' : ' + camps.join(' et ') : ''));
 }
@@ -191,7 +300,7 @@ function render(s) {
     const tiers = [...p.tiers].sort((a, b) => a.threshold - b.threshold);
     const got = tiers.filter((t) => live[t.id]?.unlocked).length;
     won += got; all += tiers.length;
-    const el = h('details', { class: 'planet', 'data-planet': p.id },
+    const el = h('details', { class: 'planet', 'data-planet': p.id, 'data-key': 'p:' + p.id },
       h('summary', {}, p.name,
         h('span', { class: 'meta' }, got + ' / ' + tiers.length + ' paliers'),
         h('span', { class: 'meta gauge' }, h('span', { class: 'ly' }, 'Loyalistes ' + (total[p.id + '-loyalist'] ?? 0)), ' · ', h('span', { class: 'rn' }, 'Renégats ' + (total[p.id + '-renegade'] ?? 0)))));
@@ -200,9 +309,9 @@ function render(s) {
       if (st?.winnerSide === 'loyalist') byLy++; else if (st?.winnerSide === 'renegade') byRn++;
       const tag = !st?.unlocked ? 'lost' : st.winnerSide ? 'won ' + SIDEC[st.winnerSide] : 'won open';
       const lotNode = lot ? h('span', { class: 'lot' }, !lot.unlocked ? '❖ lot non débloqué' : lot.drawn ? '❖ lot tiré : ' + (lot.winnerReal || lot.winnerName) : '❖ lot à tirer (' + lot.participants + ' participant' + (lot.participants > 1 ? 's' : '') + ')') : null;
-      el.append(h('details', { class: 'tier', 'data-tag': tag + (lot ? ' lot' : '') },
-        h('summary', {}, h('span', { class: 'thr' }, t.threshold), h('b', {}, t.label), ' ' + (t.title || ''), status(t, st), lotNode),
-        h('div', { class: 'body' }, readerOf(p, t, lot))));
+      el.append(h('details', { class: 'tier', 'data-key': 't:' + t.id, 'data-tag': tag + (lot ? ' lot' : '') },
+        h('summary', {}, h('span', { class: 'thr' }, t.threshold), h('b', {}, t.label), ' ' + (t.title || ''), status(t, st), other(t, st, total[p.id + '-loyalist'] ?? 0, total[p.id + '-renegade'] ?? 0), lotNode),
+        h('div', { class: 'body' }, lotActions(p, t, lot), readerOf(p, t, lot))));
     }
     box.append(el);
   }

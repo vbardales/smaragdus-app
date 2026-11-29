@@ -661,8 +661,8 @@ test('legion bonus: +25 % on the planet of the legion, nothing elsewhere', async
 test('wheel: no automatic draw; both camps are on the wheel; the result never changes until the admin unlocks the lot', async () => {
   const [lo, re] = [byFaction('loyalist')[7], byFaction('renegade')[3]];
   const leoNeed = firstTier('leo') + 5;
-  await give(lo, leoNeed); await give(re, 10);
-  await invest(re, 'leo-renegade', 10); await invest(lo, 'leo-loyalist', leoNeed);
+  await give(lo, leoNeed); await give(re, leoNeed);
+  await invest(re, 'leo-renegade', leoNeed); await invest(lo, 'leo-loyalist', leoNeed); // both camps discover the tier
   const lots = (await admin('GET', '/api/state')).json.lots;
   const lot = lots.find((x) => x.planetId === 'leo' && x.unlocked);
   assert.ok(lot, 'the unlocked lot is listed for the admin');
@@ -690,6 +690,22 @@ test('wheel: no automatic draw; both camps are on the wheel; the result never ch
   assert.equal((await admin('GET', '/api/state')).json.lots.find((x) => x.tierId === lot.tierId).drawn, false);
   assert.equal((await admin('POST', '/api/admin/lot-spin', { planetId: 'leo', tierId: lot.tierId })).status, 200);
   assert.equal((await admin('GET', '/api/state')).json.lots.find((x) => x.tierId === lot.tierId).drawn, true);
+});
+
+test('wheel: a tier discovered by one camp only is drawn among the contributors of that camp', async () => {
+  const [lo, re] = [byFaction('loyalist')[10], byFaction('renegade')[8]];
+  const cfg = (await admin('GET', '/api/state')).json.config;
+  const prizeTier = cfg.targets.find((x) => x.id === 'unicornis').tiers.find((x) => x.prize || x.docs?.some((d) => d.type === 'prize'));
+  await give(lo, prizeTier.threshold + 5); await give(re, 5);
+  await invest(lo, 'unicornis-loyalist', prizeTier.threshold + 5);
+  await invest(re, 'unicornis-renegade', 5); // far below the threshold: this camp did not discover the tier
+  const lot = (await admin('GET', '/api/state')).json.lots.find((x) => x.tierId === prizeTier.id);
+  assert.ok(lot && lot.unlocked);
+  assert.equal((await admin('POST', '/api/admin/lot-spin', { planetId: 'unicornis', tierId: prizeTier.id })).status, 200);
+  const w = (await admin('GET', '/api/state')).json.wheel;
+  const real = w.entries.map((e) => e.real);
+  assert.ok(real.includes(lo.name), 'the contributor of the winning camp is on the wheel');
+  assert.ok(!real.includes(re.name), 'the camp that did not discover the tier is not');
 });
 
 test('wheel: a lock tier or a tier without lot cannot be drawn', async () => {

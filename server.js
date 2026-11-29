@@ -249,8 +249,11 @@ const natureOf = (planet, viewer) => revealedNature(planet, viewer) || planet.na
 const LOSER_WEIGHT = 0.8;
 const shortName = (p) => String(p.fluffName || p.name).split(',')[0].trim();
 function wheelEntries(planet, pa) {
-  const win = gaugeOf(planet, pa.winnerSide)?.id, lose = gaugeOf(planet, pa.winnerSide === 'loyalist' ? 'renegade' : 'loyalist')?.id;
-  return Object.values(S.players).map((q) => ({ id: q.id, label: shortName(q), real: q.name, w: (q.alloc[win] || 0) + LOSER_WEIGHT * (q.alloc[lose] || 0) })).filter((e) => e.w > 0).sort((x, y) => x.label.localeCompare(y.label));
+  const loseSide = pa.winnerSide === 'loyalist' ? 'renegade' : 'loyalist';
+  const win = gaugeOf(planet, pa.winnerSide)?.id, lose = gaugeOf(planet, loseSide)?.id;
+  // the other camp is on the wheel (discounted) only if it discovered the tier too; otherwise only the contributors of the camp that discovered it draw
+  const loseWeight = sideTotal(planet, loseSide) >= pa.threshold ? LOSER_WEIGHT : 0;
+  return Object.values(S.players).map((q) => ({ id: q.id, label: shortName(q), real: q.name, w: (q.alloc[win] || 0) + loseWeight * (q.alloc[lose] || 0) })).filter((e) => e.w > 0).sort((x, y) => x.label.localeCompare(y.label));
 }
 function drawLot(planet, pa) {
   if (!pa.prize) throw new Error('Ce palier n\'a pas de lot');

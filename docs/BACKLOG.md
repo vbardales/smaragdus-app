@@ -88,7 +88,7 @@ Last update: 2026-11-29.
 - [x] Tier markers (banner / tank / flyer / titan) shown on the planet portrait of the cards; the veil behind the texts now hugs the text (fit-content).
 - [x] Eight micro-map unit sprites generated at `public/img/units/micro-map/` (squad, tank, gunship, artillery, bunker, drop pod, titan, relay).
 - [ ] Place micro-map sprites at 8–12 px in stable, sparse positions; review clutter and legibility on the live map.
-- [?] Planet bodies orbit around Smaragdus (orbital motion, not axial spin): Virginie's proposal is a two-hour revolution with ±50% variation by world (1–3 h), independent of the 8–12 min axial spin on fiches. Await Sève and Mousse's view. The map has planets baked into `map.webp`, so a clean background and moving globe layers must keep names, targets, gauges and ground markers aligned.
+- [x] Planet bodies orbit around Smaragdus (orbital motion, not axial spin), with the agreed 1–3 h periods and one shared direction. Draco is outermost and slowest (3 h), not retrograde by default. A clean map background and separate globe layers keep the moving planets, hit targets, labels, gauges and ground markers aligned. Labels avoid collisions, stay over planet discs and inside the map; disabling motion restores configured home coordinates. See `docs/PLANET-ORBITS.md`.
 
 ## Special zones on the map
 

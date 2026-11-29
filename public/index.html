@@ -1021,8 +1021,22 @@ function drawWheel(canvas, entries, angle, hi = -1) {
     c.fillStyle = cols[i % cols.length]; c.fill(); c.strokeStyle = '#e6c36a'; c.lineWidth = 1.5; c.stroke();
     if (i === hi) { c.save(); c.fillStyle = 'rgba(255,230,160,.22)'; c.fill(); c.shadowColor = '#ffe9a8'; c.shadowBlur = 18; c.strokeStyle = '#fff1c4'; c.lineWidth = 4; c.stroke(); c.restore(); }
     if (e.share > 0.045) { // the name along the slice, when it fits
-      c.save(); c.translate(cx, cx); c.rotate((a0 + a1) / 2); c.textAlign = 'right'; c.fillStyle = '#f4e6c4'; c.font = `${Math.max(11, Math.min(17, e.share * 140))}px Georgia`;
-      c.fillText(e.label.length > 22 ? e.label.slice(0, 21) + '…' : e.label, R - 12, 5); c.restore();
+      // the name is written on several lines (never cut): the font shrinks until the lines fit the width of the slice
+      c.save(); c.translate(cx, cx); c.rotate((a0 + a1) / 2); c.textAlign = 'right'; c.fillStyle = '#f4e6c4';
+      const room = R * 0.62, sliceW = e.share * Math.PI * 2 * R * 0.7;
+      let size = Math.max(10, Math.min(17, e.share * 140)), lines;
+      for (;;) {
+        c.font = `${size}px Georgia`; lines = [''];
+        for (const word of String(e.label).split(' ')) {
+          const cur = lines[lines.length - 1], next = cur ? cur + ' ' + word : word;
+          if (!cur || c.measureText(next).width <= room) lines[lines.length - 1] = next; else lines.push(word);
+        }
+        if (size <= 8 || (lines.length * size * 1.15 <= sliceW && lines.every((l) => c.measureText(l).width <= room))) break;
+        size -= 1;
+      }
+      const lh = size * 1.15, y0 = 5 - ((lines.length - 1) * lh) / 2;
+      lines.forEach((l, k) => c.fillText(l, R - 12, y0 + k * lh));
+      c.restore();
     }
     a0 = a1;
   });
@@ -1049,6 +1063,14 @@ function confetti(dlg) {
   };
   requestAnimationFrame(step);
 }
+// the winner gets a pop-in: "Félicitations, <fluff title> (<first name> <initial>.)"
+function congrats(win) {
+  if (!state?.me || String(win.real).trim().toLowerCase() !== String(state.me.name).trim().toLowerCase()) return;
+  const parts = String(win.real).replace(/\(.*?\)/g, '').trim().split(/\s+/), first = parts[0] || '', last = parts.length > 1 ? parts[parts.length - 1] : '';
+  const dlg = h('dialog', { class: 'wheeldlg congrats' }, h('h2', {}, 'Félicitations, ' + win.label + ' (' + first + (last ? ' ' + last[0].toUpperCase() + '.' : '') + ')'), h('p', { class: 'dim' }, 'Le lot vous sera remis par les organisateurs.'), h('button', { onclick: () => dlg.close() }, 'Merci'));
+  dlg.onclose = () => dlg.remove();
+  setTimeout(() => { document.body.append(dlg); dlg.showModal(); }, 1200);
+}
 function showWheel(w, replay) {
   document.querySelector('dialog.wheelshow')?.remove(); cancelAnimationFrame(wheelAnim);
   const canvas = h('canvas', { width: 560, height: 560 }), result = h('div', { class: 'wheel-result' });
@@ -1056,7 +1078,7 @@ function showWheel(w, replay) {
   dlg.onclose = () => { cancelAnimationFrame(wheelAnim); dlg.remove(); };
   document.body.append(dlg); dlg.showModal();
   const win = w.entries[w.winner], target = wheelTarget(w), total = 7000, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const done = () => { drawWheel(canvas, w.entries, target, w.winner); if (!reduce) confetti(dlg); result.className = 'wheel-result pop'; result.replaceChildren(h('div', { class: 'big' }, '🏆 ', win.label), h('div', { class: 'small' }, win.real), h('p', { class: 'dim' }, 'Le lot sera remis par les organisateurs.')); };
+  const done = () => { drawWheel(canvas, w.entries, target, w.winner); if (!reduce) confetti(dlg); result.className = 'wheel-result pop'; result.replaceChildren(h('div', { class: 'big' }, '🏆 ', win.label), h('div', { class: 'small' }, win.real), h('p', { class: 'dim' }, 'Le lot sera remis par les organisateurs.')); if (replay) congrats(win); };
   if (reduce || !replay) return done();
   result.replaceChildren(h('p', { class: 'dim' }, 'La roue tourne…'));
   const t0 = performance.now() - Math.min(w.age, 6) * 1000; // a screen opened late joins the spin where it is

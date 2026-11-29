@@ -826,7 +826,7 @@ const fitFleet = () => {
 };
 fitFleet();
 let fleetSig = '', lastFleet = null, mapOrbitTimestamp = null;
-let planetLabelAnchors = new Map(), lastPlanetLabelLayout = 0;
+let planetLabelAnchors = new Map(), lastPlanetLabelLayout = 0, planetLabelsAtHome = null;
 window.addEventListener('resize', () => { fitFleet(); lastPlanetLabelLayout = -1e9; if (lastFleet) { fleetSig = ''; drawFleet(lastFleet); } });
 // 30K sprites: /img/units/<kind>-<ly|rn>[-n].webp, probed once; a kind without a file keeps the plain shape
 const UNITS = new Set();
@@ -899,6 +899,13 @@ function positionPlanets(now) {
   const ended = document.body.classList.contains('ended');
   const moving = !ended && !matchMedia('(prefers-reduced-motion: reduce)').matches && !fxOff;
   const home = !moving && (!ended || mapOrbitTimestamp === null);
+  if (planetLabelsAtHome !== home) {
+    // Anchors chosen along the orbit often collide when the planets return home.
+    // Rebuild the stationary layout without the moving layout's anchor bias.
+    planetLabelAnchors.clear();
+    lastPlanetLabelLayout = -1e9;
+    planetLabelsAtHome = home;
+  }
   if (moving) mapOrbitTimestamp = performance.timeOrigin + now;
   else if (home) mapOrbitTimestamp = null;
   const timestamp = mapOrbitTimestamp ?? 0;

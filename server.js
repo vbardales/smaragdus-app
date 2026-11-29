@@ -115,7 +115,7 @@ const logEvt = (text, scope) => { S.log.unshift({ n: S.logSeq = (S.logSeq || 0) 
 // Players invest on a planet's loyalist or renegade gauge (their camp). Neutral players and the Alpha Legion pick the camp
 // at each investment; the other factions are tied to theirs.
 const SIDE_NAME = { loyalist: 'Loyalistes', renegade: 'Renégats' };
-const spent = (p) => S.targets.reduce((n, t) => n + (p.alloc[t.id] || 0), 0);
+const spent = (p) => S.targets.reduce((n, t) => n + (p.alloc[t.id] || 0) + (p.against?.[t.id] || 0), 0);
 const planetOfGauge = (g) => S.targets.find((x) => x.id === g.planetId);
 const gaugeOf = (planet, side) => S.targets.find((g) => g.kind === 'gauge' && g.planetId === planet.id && g.side === side);
 const faction = (p) => S.factions.find((f) => f.id === p.factionId);
@@ -125,7 +125,7 @@ const planetBonus = (p, planet) => (army(p)?.bonus?.planetId === planet.id ? arm
 const sideTotal = (planet, side) => {
   const g = gaugeOf(planet, side);
   if (!g) return 0;
-  const sum = Object.values(S.players).reduce((n, p) => n + (p.alloc[g.id] || 0) * (1 + planetBonus(p, planet) / 100), 0);
+  const sum = Object.values(S.players).reduce((n, p) => n + ((p.alloc[g.id] || 0) - (p.against?.[g.id] || 0)) * (1 + planetBonus(p, planet) / 100), 0);
   return Math.max(0, Math.round((sum * (planet.multiplier || 1) + (g.adjust || 0)) * 1e4) / 1e4); // g.adjust: correction typed by the admin
 };
 const rawSide = (planet, side) => { const g = gaugeOf(planet, side), a = g?.adjust; if (g) g.adjust = 0; const n = sideTotal(planet, side); if (g) g.adjust = a; return n; };
@@ -138,12 +138,25 @@ const wipeSide = (p) => { // the camp whose points the player's legion can destr
   return mine && (mine === 'loyalist' ? 'renegade' : 'loyalist');
 };
 
-function allocate(p, target, amount) {
+function allocate(p, target, amount, against = false) {
   if (S.ended) throw new Error('La campagne est terminée : les investissements sont fermés');
   if (!Number.isInteger(amount) || amount <= 0) throw new Error('Montant invalide');
   if (target.kind !== 'gauge') throw new Error('Choisissez un camp (loyaliste ou renégat)');
   const avail = p.points - spent(p);
   if (amount > avail) throw new Error(`Réserve insuffisante (${avail} point${avail > 1 ? 's' : ''} disponible${avail > 1 ? 's' : ''})`);
+  if (against) { // legion power: the points go against the other camp, only to reach tiers (the wheel ignores them)
+    if (wipeSide(p) !== target.side) throw new Error('Votre légion ne peut pas détruire les points de ce camp');
+    (p.against ??= {})[target.id] = (p.against[target.id] || 0) + amount;
+    const planet = planetOfGauge(target);
+    logEvt(`${p.name} → ${target.name} : −${amount} (détruits)`, p.id);
+    logEvt(`${p.name} (${p.army}) retire ${amount} points des ${SIDE_NAME[target.side]} sur ${planet.name}`, 'admin');
+    logEvt(`${armyLabel(p.army) ? 'Les ' + p.army : 'Des forces ' + (target.side === 'loyalist' ? 'renégates' : 'loyalistes')} s'attaquent aux ${SIDE_NAME[target.side]} sur ${planet.name}`, 'public'); // no name, no figure
+    if (!(S.fx || []).some((x) => x.planetId === planet.id && Date.now() - x.t < 60_000)) (S.fx ??= []).push({ t: Date.now(), type: 'bomb', planetId: planet.id });
+    S.fx.splice(0, Math.max(0, S.fx.length - 20));
+    stimulate('power', { planet, side: fixedSide(p) });
+    settle(planet);
+    return;
+  }
   if (!allowedGauges(p).includes(target.side)) throw new Error('Allégeance incompatible : ce camp vous est fermé');
   p.alloc[target.id] = (p.alloc[target.id] || 0) + amount;
   // the same player, planet and camp within a minute: one entry whose total grows (the register number stays)
@@ -152,7 +165,6 @@ function allocate(p, target, amount) {
   if (m) { prev.text = `${head}${Number(m[1]) + amount} (×${Number(m[2] || 1) + 1})`; prev.t = Date.now(); }
   else logEvt(`${head}${amount}`, p.id);
   const planet = planetOfGauge(target);
-  passiveStrike(p, planet, amount);
   settle(planet);
 }
 
@@ -164,14 +176,13 @@ function settle(planet) {
   const camps = ['loyalist', 'renegade'].map((side) => ({ side, total: sideTotal(planet, side) }));
   for (const pa of planet.tiers) {
     if (pa.shared) { // first contact: unlocked by the planet's total, delivered to the contributors of both camps
-      const mine = Object.values(S.players).filter((q) => ['loyalist', 'renegade'].some((side) => q.alloc[gaugeOf(planet, side)?.id] > 0));
       if (!pa.unlocked && camps[0].total + camps[1].total >= pa.threshold) {
         const first = !planet.tiers.some((x) => x.shared && x.unlocked); // one log line per planet, even with several first-contact archives
         pa.unlocked = true;
         if (first) logEvt(`Premier contact établi sur ${planet.name}`, campScope(camps.filter((c) => c.total > 0).map((c) => c.side))); }
       if (pa.unlocked) {
         for (const c of camps) if (c.total > 0 && !pa.camps.includes(c.side)) pa.camps.push(c.side);
-        deliver(planet, pa, mine); deliverTeasers(planet, pa, mine);
+        deliver(planet, pa, Object.values(S.players).filter((q) => servedBy(q, pa))); // the document is for the whole camp; the bonus only for the contributors (see view)
       }
       continue;
     }
@@ -186,9 +197,7 @@ function settle(planet) {
     }
     const g = pa.winnerSide && gaugeOf(planet, pa.winnerSide);
     if (!g) continue; // tier won before camps existed (old save): nothing to deliver
-    const entries = Object.values(S.players).filter((q) => q.alloc[g.id] > 0);
-    deliver(planet, pa, entries);
-    deliverTeasers(planet, pa, entries);
+    deliver(planet, pa, Object.values(S.players).filter((q) => servedBy(q, pa))); // the whole camp reads the document; only the contributors get the bonus (rules, lot)
   }
 }
 // full report; it replaces a teaser the player already got
@@ -198,17 +207,6 @@ function deliver(planet, pa, players) {
     if (had && !had.teaser) continue;
     if (had) { delete had.teaser; had.t = Date.now(); } else q.inbox.push({ tierId: pa.id, targetId: planet.id, t: Date.now() });
     logEvt(`Transmission reçue : ${planet.name} « ${pa.label} »`, q.id);
-  }
-}
-// short notice for the players tied to a served camp (the winner of a race tier, the camps of the contributors of a shared tier) who have not contributed.
-// Players who pick their camp at each investment (no fixed camp) get the notice of every tier.
-function deliverTeasers(planet, pa, contributors) {
-  if (!pa.teaser.trim()) return;
-  const served = new Set(pa.winnerSide ? [pa.winnerSide] : contributors.map(fixedSide).filter(Boolean));
-  for (const q of Object.values(S.players)) {
-    if (contributors.includes(q) || (fixedSide(q) && !served.has(fixedSide(q))) || q.inbox.some((m) => m.tierId === pa.id)) continue;
-    q.inbox.push({ tierId: pa.id, targetId: planet.id, t: Date.now(), teaser: true });
-    logEvt(`Extrait intercepté : ${planet.name} « ${pa.label} »`, q.id);
   }
 }
 // what the planet is taken to be: the nature of the highest unlocked tier that sets one, else its starting nature
@@ -224,38 +222,8 @@ const campScope = (sides) => (sides.length === 1 ? `camp:${sides[0]}` : 'public'
 const revealedNature = (planet, viewer) => planet.tiers.filter((pa) => pa.unlocked && pa.nature && (!viewer || servedBy(viewer, pa))).sort((a, b) => b.threshold - a.threshold)[0]?.nature || '';
 const natureOf = (planet, viewer) => revealedNature(planet, viewer) || planet.nature || '';
 
-// Legion power (World Eaters, Space Wolves, Collegia Titanica), passive and permanent: for every 2 points the player invests, 1 point is destroyed
-// on the enemy gauge of the same planet, taken at random among the points the other players invested there (every invested point has the same chance).
-// An odd point is carried over to the next investment on that planet. The victims' quota shrinks with it (their available points stay the same).
-// Tiers already won stay won. Returns the number of points destroyed.
-function passiveStrike(p, planet, amount) {
-  const side = wipeSide(p);
-  if (!side) return 0;
-  const carry = ((p.carry ??= {})[planet.id] || 0) + amount;
-  const hits = Math.floor(carry / 2);
-  p.carry[planet.id] = carry % 2;
-  if (!hits) return 0;
-  const g = gaugeOf(planet, side);
-  if (!g) return 0;
-  const pool = Object.values(S.players).filter((q) => q !== p && (q.alloc[g.id] || 0) > 0);
-  const sum = () => pool.reduce((n, q) => n + (q.alloc[g.id] || 0), 0);
-  const used = Math.min(hits, sum()), lost = new Map();
-  for (let i = 0; i < used; i++) {
-    let r = crypto.randomInt(sum());
-    const q = pool.find((x) => (r -= (x.alloc[g.id] || 0)) < 0);
-    q.alloc[g.id]--; if (!q.alloc[g.id]) delete q.alloc[g.id];
-    q.points--; // the victim's available points are unchanged: the invested point and the quota go together
-    lost.set(q, (lost.get(q) || 0) + 1);
-  }
-  if (!used) return 0;
-  for (const [q, n] of lost) logEvt(`Tes ${n} point${n > 1 ? 's' : ''} sur ${planet.name} ${n > 1 ? 'ont' : 'a'} été détruit${n > 1 ? 's' : ''} par ${p.name}`, q.id);
-  logEvt(`${p.name} (${p.army}) détruit des points des ${SIDE_NAME[side]} sur ${planet.name} : ${used} points détruits`, 'admin'); // the detail, for the organizer only
-  logEvt(`${armyLabel(p.army) ? 'Les ' + p.army : 'Des forces ' + (side === 'loyalist' ? 'renégates' : 'loyalistes')} détruisent des points des ${SIDE_NAME[side]} sur ${planet.name}`, 'public'); // what every player may read: no name, no figure
-  if (!(S.fx || []).some((x) => x.planetId === planet.id && Date.now() - x.t < 60_000)) (S.fx ??= []).push({ t: Date.now(), type: 'bomb', planetId: planet.id }); // one bomb per planet and minute
-  S.fx.splice(0, Math.max(0, S.fx.length - 20));
-  stimulate('power', { planet, side: fixedSide(p) });
-  return used;
-}
+// Legion power (World Eaters, Space Wolves, Collegia Titanica): the player may put points against the camp his legion destroys (see allocate, `against`).
+// Those points only weigh on the tier race (they lower that camp's total); they never count for the wheel of lots.
 
 // ---------- the wheel of lots ----------
 // A lot is a physical item for one player: every player who invested on the planet (either camp) is on the wheel, weighed by the points
@@ -324,7 +292,9 @@ function view(role, me) {
         return { teaser: true, fx: t.fx || '', t: m.t, targetId: t.id, tierId: pa.id, targetName: t.name, label: pa.label, title: head.trim(), fluff: rest.join('\n').trim(), docs: [], hasPrize: false, won: false };
       }
       const won = pa.winnerId === me.id;
-      return { t: m.t, fx: t.fx || '', targetId: t.id, tierId: pa.id, targetName: t.name, side: pa.winnerSide, label: pa.label, title: pa.title, fluff: pa.fluff, docs: docsOf(pa), hasPrize: !!pa.prize, won, winnerName: pa.winnerName };
+      // the document (title, text, images) is for the whole camp; the bonus (rules, lot) only for those who invested for the camp that won
+      const contrib = pa.shared ? ['loyalist', 'renegade'].some((side) => me.alloc[gaugeOf(t, side)?.id] > 0) : me.alloc[gaugeOf(t, pa.winnerSide)?.id] > 0;
+      return { t: m.t, fx: t.fx || '', targetId: t.id, tierId: pa.id, targetName: t.name, side: pa.winnerSide, label: pa.label, title: pa.title, fluff: pa.fluff, docs: docsOf(pa).filter((d) => contrib || !['rule', 'prize'].includes(d.type)), hasPrize: contrib && !!pa.prize, won, winnerName: pa.winnerName };
     }).filter(Boolean).reverse();
   }
   if (me || isAdmin) out.wheel = wheelView();
@@ -706,10 +676,6 @@ function importPlayers(list) {
     if (x.discord !== undefined) fields.discord = String(x.discord).trim().slice(0, 60);
     if (x.army !== undefined) fields.army = String(x.army);
     if (x.abilityUsed !== undefined) fields.abilityUsed = !!x.abilityUsed;
-    if (x.carry !== undefined) { // passive-power remainder per planet (0 or 1)
-      if (!x.carry || typeof x.carry !== 'object' || Array.isArray(x.carry)) throw new Error(`${name} : carry doit être un objet { planète: 0|1 }`);
-      fields.carry = Object.fromEntries(Object.entries(x.carry).map(([k, v]) => [k, int(v) ? 1 : 0]));
-    }
     if (x.points !== undefined) {
       const n = int(x.points);
       if (n < 0) throw new Error(`${name} : points négatifs impossibles`);
@@ -717,7 +683,19 @@ function importPlayers(list) {
       fields.points = n;
     }
     // "alloc": { "<gauge id>": points } replaces the player's whole assignment on the planets (checked against the camp and the points)
-    let alloc;
+    let alloc, against;
+    if (x.against !== undefined) { // points put against the camp the legion destroys: { "<gauge id>": points }
+      if (!x.against || typeof x.against !== 'object' || Array.isArray(x.against)) throw new Error(`${name} : against doit être un objet { cible: points }`);
+      const who = { ...(existing || { factionId: 'neutral', army: '' }), ...fields };
+      against = {};
+      for (const [tid, v] of Object.entries(x.against)) {
+        const t = S.targets.find((g) => g.id === tid);
+        if (!t || t.kind !== 'gauge' || wipeSide(who) !== t.side) throw new Error(`${name} : cible interdite pour against (${tid})`);
+        const n = int(v);
+        if (n < 0) throw new Error(`${name} : montant négatif sur ${tid}`);
+        if (n) against[tid] = n;
+      }
+    }
     if (x.alloc !== undefined) {
       if (!x.alloc || typeof x.alloc !== 'object' || Array.isArray(x.alloc)) throw new Error(`${name} : alloc doit être un objet { cible: points }`);
       const who = { ...(existing || { factionId: 'neutral', army: '' }), ...fields };
@@ -730,10 +708,10 @@ function importPlayers(list) {
         if (n < 0) throw new Error(`${name} : montant négatif sur ${tid}`);
         if (n) alloc[tid] = n;
       }
-      const total = Object.values(alloc).reduce((a, n) => a + n, 0), pts = fields.points ?? existing?.points ?? 0;
+      const total = Object.values(alloc).reduce((a, n) => a + n, 0) + Object.values(against || existing?.against || {}).reduce((a, n) => a + n, 0), pts = fields.points ?? existing?.points ?? 0;
       if (total > pts) throw new Error(`${name} : ${total} points assignés pour ${pts} disponibles`);
     }
-    return { x, code, existing, fields, alloc };
+    return { x, code, existing, fields, alloc, against };
   });
   const finalCodes = new Map(Object.values(S.players).map((p) => [p.id, p.code.toLowerCase()])); // every code must stay unique once the import is applied
   prepared.forEach((p, i) => finalCodes.set(p.existing?.id ?? `new-${i}`, p.code));
@@ -741,7 +719,7 @@ function importPlayers(list) {
   for (const code of finalCodes.values()) { if (seen.has(code)) throw new Error(`Le code « ${code} » serait utilisé par deux joueurs`); seen.add(code); }
   let added = 0, updated = 0;
   const planets = new Set();
-  for (const { x, existing, fields, alloc } of prepared) {
+  for (const { x, existing, fields, alloc, against } of prepared) {
     let p = existing;
     if (p) { Object.assign(p, fields); updated++; }
     else {
@@ -749,6 +727,7 @@ function importPlayers(list) {
       p = S.players[id] = { id, factionId: 'neutral', fluffName: '', email: '', army: '', points: 0, abilityUsed: false, ...fields, alloc: {}, inbox: [] };
       added++;
     }
+    if (against) { for (const t of S.targets) if (p.against?.[t.id]) planets.add(t.planetId); p.against = against; for (const tid of Object.keys(against)) planets.add(S.targets.find((g) => g.id === tid).planetId); }
     if (alloc) { // restored as such: no passive strike, no log line per investment; the tiers are settled once at the end
       for (const t of S.targets) if (p.alloc[t.id]) planets.add(t.planetId);
       p.alloc = alloc;
@@ -796,7 +775,7 @@ function importGame(g) {
 }
 // everything needed to rebuild a game with import-players then import-game (or the whole file in the raw config)
 function exportGame() {
-  const players = Object.values(S.players).map(({ id, name, code, factionId, fluffName, email, discord, army, points, alloc, abilityUsed, carry }) => ({ id, name, code, factionId, fluffName, email, discord, army, points, alloc, abilityUsed: !!abilityUsed, carry: carry || {} }));
+  const players = Object.values(S.players).map(({ id, name, code, factionId, fluffName, email, discord, army, points, alloc, against, abilityUsed }) => ({ id, name, code, factionId, fluffName, email, discord, army, points, alloc, against: against || {}, abilityUsed: !!abilityUsed }));
   const planets = S.targets.filter((t) => t.kind === 'planet');
   const tiers = Object.fromEntries(planets.flatMap((t) => t.tiers.map((pa) => [pa.id, { unlocked: pa.unlocked, winnerSide: pa.winnerSide, camps: pa.camps, winnerId: pa.winnerId, winnerName: pa.winnerName, ...(pa.drawn ? { drawn: pa.drawn } : {}) }])));
   const gauges = Object.fromEntries(S.targets.filter((t) => t.kind === 'gauge' && t.adjust).map((t) => [t.id, t.adjust]));
@@ -884,7 +863,7 @@ http.createServer(async (req, res) => {
         if (!p) throw new Error('Joueur inconnu');
         const t = S.targets.find((x) => x.id === b.targetId);
         if (!t) throw new Error('Cible inconnue');
-        allocate(p, t, int(b.amount));
+        allocate(p, t, int(b.amount), !!b.against);
         stimulate('invest', { planet: S.targets.find((x) => x.id === t.planetId) || t, side: t.side });
       } else if (a.role !== 'admin') {
         return send(res, 403, { error: 'Admin requis' });
@@ -1009,7 +988,7 @@ http.createServer(async (req, res) => {
         // Reset game: investments, winners, log. Config is kept.
         for (const t of S.targets) for (const pa of t.tiers) { pa.winnerId = pa.winnerName = pa.winnerSide = null; pa.unlocked = false; pa.camps = []; }
         if (b.deletePlayers) S.players = {};
-        else for (const p of Object.values(S.players)) { p.alloc = {}; p.abilityUsed = false; p.inbox = []; }
+        else for (const p of Object.values(S.players)) { p.alloc = {}; p.against = {}; p.abilityUsed = false; p.inbox = []; }
         S.log = []; S.logSeq = 0; S.wheel = null; S.ended = null; S.fx = []; S.comments = []; S.notes = [];
         for (const t of S.targets) if (t.kind === 'gauge') t.adjust = 0; // score corrections of the admin go too
         logEvt(b.deletePlayers ? 'RESET complet (joueurs supprimés)' : 'RESET : investissements et gagnants effacés');

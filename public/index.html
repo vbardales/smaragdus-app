@@ -1096,7 +1096,8 @@ function investRow(t, sel) {
   if (state.ended) return h('p', { class: 'warn' }, 'La campagne est terminée : les investissements sont fermés.');
   const isAdmin = state.role === 'admin';
   const sides = isAdmin ? ['loyalist', 'renegade'] : state.me.gauges;
-  const camp = sides.length > 1 ? h('select', {}, sides.map((x) => h('option', { value: x }, SIDE[x]))) : null;
+  const wipe = isAdmin ? null : state.me.wipe; // legion power: points may also be put against the other camp (they only count for the tiers)
+  const camp = sides.length > 1 || wipe ? h('select', {}, sides.map((x) => h('option', { value: x }, sides.length > 1 || wipe ? SIDE[x] : SIDE[x])), wipe ? h('option', { value: 'neg:' + wipe }, 'Détruire les ' + SIDE[wipe] + ' (−)') : null) : null;
   const avail = () => (isAdmin ? state.players.find((p) => p.id === sel?.value)?.left : state.me.points) ?? 0;
   // the camp of a player tied to one camp cannot be changed: the select follows the chosen player (free for neutrals and the Alpha Legion)
   const syncCamp = () => {
@@ -1130,7 +1131,7 @@ function investRow(t, sel) {
   btn.onclick = async () => {
     if (!check()) return;
     btn.disabled = true;
-    try { await api('POST', '/api/allocate', { targetId: gaugeOf(t, camp ? camp.value : sides[0]).id, amount: Number(amt.value), playerId: sel?.value }); lastAmount = '1'; amt.blur(); await refresh(); }
+    try { const v = camp ? camp.value : sides[0], against = v.startsWith('neg:'); await api('POST', '/api/allocate', { targetId: gaugeOf(t, against ? v.slice(4) : v).id, amount: Number(amt.value), playerId: sel?.value, ...(against ? { against: true } : {}) }); lastAmount = '1'; amt.blur(); await refresh(); }
     catch (e) { warn.textContent = e.message; btn.disabled = false; }
   };
   check();
@@ -1253,7 +1254,7 @@ function renderMe() {
   const d = h('details', { class: 'ed' }, h('summary', { class: 'hero' }, h('span', { class: 'emblem' }, ...(m.gauges || []).map((g) => h('span', { class: g === 'loyalist' ? 'ly' : 'rn' }, ico(g === 'loyalist' ? 'loyalist' : 'renegade', true)))), h('div', { class: 'names' }, ...title), h('span', { class: 'pts' + (m.points > 0 ? ' some' : ''), title: 'Points à allouer' }, h('b', {}, m.points), ' pt' + (m.points > 1 ? 's' : ''))), ...[
     [m.army, f].filter(Boolean).length ? h('p', {}, m.army ? armyIcon(m.army) : null, [m.army, f].filter(Boolean).join(' - ')) : null,
     h('p', { style: m.points > 0 ? 'font-size:1.5em' : '' }, h('b', {}, `${m.points} point${m.points > 1 ? 's' : ''}`), ' à allouer'),
-    m.wipe ? h('p', { class: 'dim' }, 'Pouvoir de légion, permanent : pour 2 points investis sur un monde, 1 point des ', campName(m.wipe), ' y est détruit, au hasard, sans que vous ayez rien à faire.') : null,
+    m.wipe ? h('p', { class: 'dim' }, 'Pouvoir de légion : vous pouvez placer vos points en positif (votre camp) ou en négatif (détruire les points des ', campName(m.wipe), '). Le négatif ne compte que pour atteindre les paliers, jamais pour la loterie.') : null,
     unlockedTiers()].filter(Boolean));
   try { d.open = localStorage.getItem('smg-me-open') !== '0'; } catch { d.open = true; }
   d.ontoggle = () => { try { localStorage.setItem('smg-me-open', d.open ? '1' : '0'); } catch {} };

@@ -155,14 +155,15 @@ test('player state exposes only the camp share, never raw planet or camp scores'
   assert.equal(gauges.find((g) => g.side === 'renegade').total, 100 - expectedShare, 'the map receives the complementary share');
 });
 
-test('players without a fixed camp get the notice of a won tier, not the full report', async () => {
+test('the document of a won tier is for the whole camp (and free players), the bonus only for those who invested', async () => {
   const free = byFaction('neutral')[0], lo = byFaction('loyalist')[4];
   const need = firstTier('phoenix') + 5;
   await give(lo, need);
   await invest(lo, 'phoenix-loyalist', need); // a tier is won here, whatever the other tests did
   const s = (await api(free.code, 'GET', '/api/state')).json;
-  assert.ok(s.inbox.some((m) => m.teaser), 'a teaser is delivered');
-  assert.ok(s.inbox.every((m) => m.teaser), 'and only teasers (the player has not invested)');
+  assert.ok(s.inbox.some((m) => !m.teaser && m.fluff), 'the full document is delivered');
+  assert.ok(s.inbox.every((m) => !m.teaser), 'no more teasers');
+  assert.ok(s.inbox.every((m) => !m.hasPrize && !m.docs.some((d) => d.type === 'rule' || d.type === 'prize')), 'no rule, no lot without having invested');
 });
 
 test('unlocked tiers stay hidden from players: not even their number is sent', async () => {
@@ -436,40 +437,31 @@ test('investments by one player on one gauge within a minute are one register en
   assert.match(log[0].text, /: \+6 \(×3\)$/);
 });
 
-// ---------- legion powers (passive: 2 points invested destroy 1 enemy point on the same planet) ----------
-test('legion power (World Eaters): for every 2 points invested, 1 enemy point is destroyed at random on the same planet, every time', async () => {
-  const we = roster.find((q) => q.army === 'World Eaters');
-  const [v1, v2] = [byFaction('loyalist')[3], byFaction('loyalist')[4]], re = byFaction('renegade')[2];
-  await give(v1, 10); await give(v2, 6); await give(re, 4); await give(we, 40);
-  await invest(v1, 'draco-loyalist', 4); await invest(v2, 'draco-loyalist', 6); await invest(re, 'draco-renegade', 4);
-  const avail = async (p) => (await api(p.code, 'GET', '/api/state')).json.me.points;
-  const players = async () => (await admin('GET', '/api/state')).json.players;
-  const invested = async () => (await players()).filter((q) => q.id === v1.id || q.id === v2.id).reduce((n, q) => n + (q.alloc['draco-loyalist'] || 0), 0);
-  const a1 = await avail(v1), a2 = await avail(v2);
+// ---------- legion powers (points put against the other camp: they only weigh on the tiers) ----------
+test('legion power (World Eaters): points can be put against the loyalists, they lower that camp and never count for the wheel', async () => {
+  const we = roster.find((q) => q.army === 'World Eaters'), v1 = byFaction('loyalist')[3];
+  await give(v1, 10); await give(we, 40);
+  await invest(v1, 'draco-loyalist', 10);
+  const total = async () => (await admin('GET', '/api/state')).json.targets.find((x) => x.id === 'draco-loyalist').total;
+  const t0 = await total(), left0 = (await api(we.code, 'GET', '/api/state')).json.me.points;
   assert.equal((await api(we.code, 'GET', '/api/state')).json.me.wipe, 'loyalist', 'the player is told which camp his legion hurts');
-  await invest(we, 'draco-renegade', 10);
-  assert.equal(await invested(), 5, '10 points invested destroy 5');
-  assert.equal(await avail(v1), a1, 'victims keep their available points');
-  assert.equal(await avail(v2), a2);
-  await invest(we, 'draco-renegade', 1);
-  assert.equal(await invested(), 5, 'an odd point is carried over, nothing destroyed yet');
-  await invest(we, 'draco-renegade', 1);
-  assert.equal(await invested(), 4, 'and counted with the next one');
-  await invest(we, 'draco-renegade', 20); // more than the enemy has left: it stops at what exists, and it never fails
-  assert.equal(await invested(), 0);
-  const log = (await admin('GET', '/api/state')).json.log;
-  assert.ok(log.some((l) => /détruit des points des Loyalistes sur Draco : \d+ points? détruits?/.test(l.text)), 'public log line');
-  const told = (await api(v1.code, 'GET', '/api/state')).json.log.concat((await api(v2.code, 'GET', '/api/state')).json.log).filter((l) => /sur Draco (a|ont) été détruit/.test(l.text));
-  assert.ok(told.length >= 1, 'the victims are told');
+  const hit = await api(we.code, 'POST', '/api/allocate', { targetId: 'draco-loyalist', amount: 6, against: true });
+  assert.equal(hit.status, 200);
+  assert.ok((await total()) < t0, 'the loyalist total goes down');
+  assert.equal((await api(we.code, 'GET', '/api/state')).json.me.points, left0 - 6, 'the points are spent');
+  const mine = (await admin('GET', '/api/state')).json.players.find((q) => q.id === we.id);
+  assert.equal(mine.alloc['draco-loyalist'] || 0, 0, 'nothing counts for the wheel (alloc untouched)');
+  assert.equal(mine.against['draco-loyalist'], 6);
+  assert.equal((await api(we.code, 'POST', '/api/allocate', { targetId: 'draco-renegade', amount: 1, against: true })).status, 400, 'never against his own camp');
   const pub = (await api('', 'GET', '/api/public')).json;
   assert.ok((pub.fx || []).length > 0, 'a bomb is shown on the visitor map');
-  assert.ok(!JSON.stringify(pub).includes(v1.name), 'the visitor never learns who was hit');
+  assert.ok(!JSON.stringify(pub).includes(v1.name) && !JSON.stringify(pub).includes(we.name), 'visitors learn no name');
 });
 
 test('registry filtering: a power used shows no name nor figure to players, and a one-player legion is not named to visitors', async () => {
   const v1 = byFaction('loyalist')[3], we = roster.find((q) => q.army === 'World Eaters');
   const seen = (await api(v1.code, 'GET', '/api/state')).json.log.map((l) => l.text);
-  const line = seen.find((x) => /détruisent des points des Loyalistes sur Draco/.test(x));
+  const line = seen.find((x) => /s'attaquent aux Loyalistes sur Draco/.test(x));
   assert.ok(line, 'players can read that a power was used');
   assert.ok(!line.includes(we.name) && !/[0-9]/.test(line) && !/World Eaters/.test(line), 'no name, no figure, no one-player legion: ' + line);
   const pub = (await api('', 'GET', '/api/public')).json;
@@ -478,22 +470,19 @@ test('registry filtering: a power used shows no name nor figure to players, and 
   assert.ok(!JSON.stringify(pub.planets.map((p) => p.fleets)).includes('World Eaters'), 'nor in the colours of the fleets');
 });
 
-test('legion power (Collegia Titanica): hits the camp opposed to the player', async () => {
-  const col = roster.find((q) => q.army === 'Collegia Titanica'), v = byFaction('loyalist')[5];
-  await give(v, 3); await invest(v, 'phoenix-loyalist', 3); await give(col, 10);
+test('legion power (Collegia Titanica): only against the camp opposed to the player', async () => {
+  const col = roster.find((q) => q.army === 'Collegia Titanica');
+  await give(col, 10);
   assert.equal((await api(col.code, 'GET', '/api/state')).json.me.wipe, 'loyalist');
-  await invest(col, 'phoenix-renegade', 4);
-  const mine = (await admin('GET', '/api/state')).json.players.find((q) => q.id === v.id).alloc['phoenix-loyalist'] || 0;
-  assert.equal(mine, 1, '4 points invested destroy 2 of the 3');
-  assert.ok((await api(v.code, 'GET', '/api/state')).json.log.some((l) => /Tes 2 points sur Phoenix ont été détruits/.test(l.text)));
+  assert.equal((await api(col.code, 'POST', '/api/allocate', { targetId: 'phoenix-loyalist', amount: 4, against: true })).status, 200);
+  assert.equal((await api(col.code, 'POST', '/api/allocate', { targetId: 'phoenix-renegade', amount: 1, against: true })).status, 400);
 });
 
-test('a legion without the power destroys nothing', async () => {
-  const um = roster.find((q) => q.army === 'Ultramarines'), v = byFaction('renegade')[4];
-  await give(v, 5); await invest(v, 'scorpius-renegade', 5); await give(um, 10);
+test('a legion without the power cannot put points against a camp', async () => {
+  const um = roster.find((q) => q.army === 'Ultramarines');
+  await give(um, 10);
   assert.equal((await api(um.code, 'GET', '/api/state')).json.me.wipe, null);
-  await invest(um, 'scorpius-loyalist', 10);
-  assert.equal((await admin('GET', '/api/state')).json.players.find((q) => q.id === v.id).alloc['scorpius-renegade'], 5);
+  assert.equal((await api(um.code, 'POST', '/api/allocate', { targetId: 'scorpius-renegade', amount: 2, against: true })).status, 400);
 });
 
 test('legion bonus: +25 % on the planet of the legion, nothing elsewhere', async () => {
